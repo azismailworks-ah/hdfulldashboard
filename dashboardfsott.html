@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dashboard operasional FSO untuk tracker VIP, Traffic Deg, dan CTT"><meta name="color-scheme" content="light"><title>FSO Desk · Dashboard Tiket</title><style>:root{font:14px/1.48 'Segoe UI',system-ui,sans-serif;color:#142334;background:#f3f6fa;--nav:#122337;--blue:#087c73;--ink:#142334;--muted:#56687a;--stroke:#dfe6ee;--paper:#fff;--green:#08766d;--shadow:0 12px 42px #13283b1c;--radius:14px}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #0b988d;outline-offset:3px}button, a{-webkit-tap-highlight-color:transparent}h1,h2,h3,p{margin:0}a{color:var(--green)}[hidden]{display:none!important}svg{width:18px;height:18px;display:inline-block;flex:0 0 auto;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}.rail{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;background:var(--nav);color:#fff;padding:26px 17px 15px}.brand{display:flex;gap:11px;align-items:center;font-weight:750;font-size:19px;letter-spacing:-.4px;padding:0 7px}.brandmark{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;color:#b0f9de;background:#14594f}.brandmark svg{width:23px;height:23px}.brand small,.railstatus small{display:block;color:#9bafc3;font-weight:450;font-size:12px;line-height:1.45;letter-spacing:0}.railbody{margin-top:47px}.overline{font-size:11px;font-weight:750;letter-spacing:.13em;color:#a5b8cc;padding:0 10px;margin-bottom:10px}.circles{display:grid;gap:4px}.circle{height:46px;padding:0 10px;width:100%;display:flex;align-items:center;gap:9px;color:#c2d0df;background:none;border:1px solid transparent;border-radius:9px;text-align:left;font-weight:650}.circle:hover{background:#ffffff0c}.circle[aria-current=true]{color:#d0fff1;border-color:#36726d;background:#21443f}.circle .dot{margin-left:auto;width:6px;height:6px;background:#75e4b3;border-radius:50%;visibility:hidden}.circle[aria-current=true] .dot{visibility:visible}.railfoot{margin-top:auto}.railstatus{display:flex;align-items:center;gap:10px;padding:11px 9px;color:#e1e8f1;font-size:13px;border-top:1px solid #ffffff1b}.railstatus i,.stamp i{width:8px;height:8px;border-radius:50%;background:#61dbad;flex:none}.railbutton{display:flex;gap:9px;align-items:center;width:100%;padding:9px;color:#b9c9d9;background:none;border:0;text-align:left;border-radius:8px}.railbutton:hover{background:#ffffff13}.railbutton svg{width:15px;height:15px}
+.top{min-height:65px;border-bottom:1px solid var(--stroke);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px clamp(18px,3.1vw,48px);gap:12px}.crumb,.topactions,.btn{display:flex;align-items:center;gap:9px}.crumb{color:var(--muted);white-space:nowrap}.crumb strong{color:var(--ink);font-weight:700}.crumble{color:#a4b2bc}.btn{border:1px solid var(--stroke);background:#fff;color:#263b4c;padding:8px 12px;min-height:37px;border-radius:8px;justify-content:center;font-weight:650;white-space:nowrap}.btn:hover:not(:disabled){background:#f0f5f7;border-color:#ccd9e0}.btn.soft{background:#eef6f5;color:#15665f;border-color:#dcece8}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover:not(:disabled){background:#065e58;border-color:#065e58}.btn.icon{width:38px;padding:0}.btn svg{width:16px;height:16px}.badge{background:#b84621;color:#fff;border-radius:20px;padding:1px 6px;font-size:11px}.mobile{display:none!important}
+.content{max-width:1660px;margin:0 auto;padding:29px clamp(18px,3.1vw,48px) 16px}.intro{background:#103e40;color:#fff;border-radius:17px;position:relative;overflow:hidden;padding:24px 29px;min-height:154px;display:flex;align-items:center;isolation:isolate;box-shadow:0 6px 15px #0e414217}.intro::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 95% 30%,#1d7764,transparent 64%),linear-gradient(106deg,#102e3b,#13554b)}.intro::after{content:'';position:absolute;z-index:-1;width:49%;height:190%;right:-6%;top:-42%;background:repeating-circle;opacity:.54;transform:rotate(-14deg);background:repeating-radial-gradient(ellipse at 56% 52%,transparent 0 23px,#79d7b746 24px 25px,transparent 26px 41px);mask-image:linear-gradient(90deg,transparent,#000 22%)}.introbody{max-width:100%}.intro .eyebrow{display:inline-flex;align-items:center;gap:7px;color:#c3f6e3;font-size:12px;font-weight:700;letter-spacing:.095em;text-transform:uppercase;margin-bottom:9px}.intro h1{font-size:clamp(29px,3.65vw,48px);font-weight:760;line-height:1.12;letter-spacing:-.045em}.intro p{color:#d0e9e3;margin-top:7px;font-size:14px}.intro.introgate{min-height:260px;padding:30px clamp(18px,4vw,54px)}.introchoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.introchoices button{background:#ffffff15;border-color:#b0efdc70;color:#fff;min-width:84px}.introchoices button:hover:not(:disabled){color:#123939;background:#c6f4e4}.welcomelink{margin-top:14px;background:none;border:0;padding:3px 0;color:#dbf7ee;text-decoration:underline;text-underline-offset:3px}.picker{display:none}.pagefoot{display:flex;justify-content:space-between;gap:15px;color:#5f6e80;font-size:12px;padding:17px 1px 3px}
+.summary{margin-top:20px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:10px}.sectionhead h2{font-size:19px;letter-spacing:-.025em}.sectionhead p{color:var(--muted);font-size:13px}.stamp{display:flex;align-items:center;gap:7px;color:#526778;font-size:12px;white-space:nowrap}.stamp i{background:#1e9d7a}.stamp.warn i{background:#c76932}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.kpi{border:1px solid var(--stroke);border-radius:12px;background:#fff;padding:11px 13px;min-width:0;position:relative}.kpi:first-child{background:#eaf7f3;border-color:#cde8df}.kpi .klabel{display:block;color:#516576;font-size:12px;font-weight:700;white-space:nowrap}.kpi strong{display:block;font-size:28px;line-height:1.14;letter-spacing:-.055em;margin-top:2px;font-variant-numeric:tabular-nums}.kpi:first-child strong{color:#07665c}.kpi.urgent strong{color:#a4372c}.kpi .kicon{position:absolute;right:11px;bottom:11px;color:#66808b}.kpi:first-child .kicon{color:#157f6c}.kpi.urgent .kicon{color:#b55c51}.kpi .kicon svg{width:16px;height:16px}.classes{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.classstat{padding:4px 9px;border:1px solid var(--stroke);border-radius:20px;background:#fff;color:var(--muted);font-size:12px}.classstat strong{color:var(--ink);margin-left:5px}
+.board{margin-top:18px;background:#fff;border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 5px #17283906}.boardhead,.tools,.boardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}.boardhead{border-bottom:1px solid #e8edf2;padding-top:9px;padding-bottom:9px}.tabs{display:flex;gap:3px;padding:3px;background:#f0f3f7;border-radius:9px}.tab{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:7px;padding:6px 11px;background:none;color:#516476;font-weight:650;white-space:nowrap}.tab svg{width:15px;height:15px}.tab[aria-selected=true]{background:#fff;border-color:#e1e7ed;color:#086e65;box-shadow:0 1px 3px #22344910}.tab:hover{color:#086e65}.search{min-width:min(100%,285px);height:37px;border:1px solid var(--stroke);display:flex;gap:8px;align-items:center;border-radius:8px;padding:0 10px;color:#64798a}.search svg,.filterchip svg{width:15px;height:15px}.search input{width:100%;border:0;outline:0;background:none;min-width:0;color:var(--ink)}.search:focus-within{outline:2px solid #128077;outline-offset:1px}.search input:focus-visible{outline:0}.refresh{margin-left:auto}.filters{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:12px}.filterlabel{font-weight:650;color:#4c5f70;margin-right:2px}.filterchip{border:1px solid var(--stroke);background:#fff;color:#41566a;border-radius:20px;min-height:30px;padding:3px 8px}.filterchip[aria-pressed=true]{border-color:#87baae;background:#e5f5ef;color:#075e54;font-weight:700}.tablewrap{overflow:auto;scrollbar-color:#bac8d4 #f6f8fb}.tablewrap:focus-visible{outline-offset:-2px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{white-space:nowrap;text-transform:none;letter-spacing:.01em;font-size:12px;color:#526677;background:#f2f6f9;position:sticky;top:0;z-index:1;font-weight:750}th,td{padding:9px 10px;border-bottom:1px solid #e9eef3;vertical-align:middle}th:first-child,td:first-child{padding-left:15px}th:last-child,td:last-child{padding-right:15px}tbody tr[data-row]{cursor:pointer}tbody tr[data-row]:hover{background:#f2f9f7}tbody tr:nth-child(even){background:#fbfcfd}tbody tr:last-child td{border-bottom:0}.celltext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-width:86px;max-width:380px}.siteid,.tt{white-space:nowrap;color:#166c65;font-weight:700}.tt{max-width:160px;text-overflow:ellipsis;overflow:hidden}.linkbtn{border:0;background:none;padding:0;color:inherit;font-weight:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}.site{min-width:112px;font-weight:650}.pill{display:inline-block;border-radius:7px;padding:3px 7px;background:#edf2f6;color:#40566a;font-size:12px;font-weight:650;white-space:nowrap}.pill.good{background:#e7f6ef;color:#11684f}.pill.amber{background:#fff2df;color:#8d510d}.pill.red{background:#fae8e7;color:#992f28}.pill.medium{background:#edf4ff;color:#315b86}.rowactions{display:flex;gap:5px;justify-content:flex-end}.rowactions .btn{min-height:31px;padding:4px 7px;font-size:12px}.rowactions .icon{width:31px;padding:0}.rowactions svg{width:14px;height:14px}.boardfoot{border-top:1px solid #e8edf2;color:var(--muted);font-size:12px;min-height:52px}.pager{display:flex;align-items:center;gap:8px;white-space:nowrap}.pager .btn{width:28px;min-height:27px}.notice{margin:0 14px 10px;padding:9px 11px;border-radius:8px;background:#fff4e4;color:#75460d;font-size:13px;white-space:pre-line}.notice.inline{margin:0}.empty{text-align:center;height:188px;color:var(--muted);white-space:normal}.empty strong{display:block;color:var(--ink);font-size:15px;margin:7px 0 3px}.empty svg{width:22px;height:22px;color:#398579}
+dialog{padding:0;border:1px solid var(--stroke);color:var(--ink);border-radius:15px;background:#fff;box-shadow:var(--shadow);max-height:calc(100dvh - 30px);max-width:calc(100vw - 24px)}dialog::backdrop{background:#0c203a65}.modal{width:620px}.modal.settings{width:680px}.modalhead{padding:17px 20px;border-bottom:1px solid var(--stroke);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.modalhead h2{font-size:21px;letter-spacing:-.028em}.modalhead p{margin-top:3px;color:var(--muted);font-size:13px}.modalbody{padding:16px 20px;display:grid;gap:13px}.modfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:7px;flex-wrap:wrap}.detailsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.detailbox,.historybox{padding:10px 12px;border:1px solid var(--stroke);border-radius:9px;min-width:0;overflow-wrap:anywhere}.detailbox span,.historybox strong,.field>span{display:block;color:#4c6476;font-size:12px;font-weight:700;margin-bottom:4px}.historybox p{white-space:pre-wrap;max-height:230px;overflow:auto}.field{display:grid;gap:3px}.field input,.field textarea{width:100%;border:1px solid #d3dee7;border-radius:8px;padding:9px 10px;color:var(--ink);background:#fff}.field textarea{min-height:90px;resize:vertical}.help{font-size:13px;color:var(--muted)}.instructions{border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;background:#f5f8fb;font-size:13px}.instructions summary{cursor:pointer;font-weight:700}.instructions ol{padding-left:24px}.instructions li+li{margin-top:5px}.settingsstatus,.formerror{color:#9c332a;white-space:pre-wrap}.formerror:empty{display:none}
+.drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(480px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border-radius:16px 0 0 16px}.drawer[open]{display:flex;flex-direction:column}.drawer .modalhead{flex:none}.drawerbody{flex:1;min-height:0;overflow:auto;padding:13px 16px;background:#f5f8fb}.drawerbody .help{margin-bottom:9px}.threadcard{background:#fff;color:var(--ink);border:1px solid var(--stroke);border-radius:10px;padding:10px 11px;margin-bottom:8px;text-align:left;width:100%;display:grid;gap:3px}.threadcard:hover{border-color:#7eb3a8}.threadcard.pending{border-color:#d89160;box-shadow:0 0 0 2px #e8a66a34;background:#fffaf3;animation:pending 2.6s ease-in-out infinite}.threadcard .byline,.msgtime{font-size:12px;color:var(--muted)}.threadcard .messagepreview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.threadcard .flag{color:#8e431c;font-size:12px;font-weight:700}.message{background:white;border:1px solid var(--stroke);border-radius:11px;margin:0 18px 9px 0;padding:9px 10px;overflow-wrap:anywhere}.message.helpdesk{background:#eaf7f3;border-color:#cbe8df;margin-left:18px;margin-right:0}.message header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px}.message p{white-space:pre-wrap;margin:6px 0}.quote{font-size:12px;color:#486574;margin-top:5px;border-left:2px solid #77a79e;padding-left:7px}.msgbuttons{display:flex;gap:10px}.msgbutton{border:0;background:none;color:#076d64;font-weight:650;padding:3px 0;font-size:12px}.message img{display:block;max-width:100%;max-height:310px;margin:5px 0;border-radius:7px;object-fit:contain}.compose{padding:12px 15px;border-top:1px solid var(--stroke);background:#fff;display:grid;gap:7px}.compose textarea{min-height:60px}.composefoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.compose .replying{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#3f625e;background:#edf7f3;border-radius:7px;padding:4px 8px;font-size:12px}.filelabel{display:inline-flex;gap:5px;align-items:center;cursor:pointer;color:#076d64;font-size:12px;font-weight:650}.filelabel input{width:0;height:0;opacity:0;position:absolute}.filelabel:focus-within{outline:2px solid #0b988d}.toast{position:fixed;right:18px;bottom:18px;z-index:15;background:#142d39;color:#fff;padding:10px 14px;border-radius:9px;box-shadow:var(--shadow);max-width:calc(100% - 36px)}
+@keyframes pending{50%{box-shadow:0 0 0 3px #e8a66a14}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:1120px){.shell{grid-template-columns:175px minmax(0,1fr)}.rail{padding-inline:12px}.tools{flex-wrap:wrap}.search{min-width:200px;flex:1}.kpi .kicon{display:none}.kpi{padding-inline:9px}}
+@media(max-width:780px){.shell{display:block}.rail{display:none}.top{min-height:55px;padding-inline:13px}.mobile{display:flex!important}.crumb>span{display:none}.crumb strong{font-size:14px}.content{padding:13px 12px}.intro{padding:17px 15px;min-height:140px}.picker{display:block;margin-top:10px}.picker select{background:#fff;color:#104a42;border:0;border-radius:7px;padding:6px 10px;max-width:100%}.kpis{gap:5px}.kpi{padding:6px 5px}.kpi .klabel{font-size:10px;white-space:normal}.kpi strong{font-size:22px}.sectionhead{align-items:flex-start}.stamp{font-size:11px}.boardhead,.tools,.boardfoot{padding-inline:8px}.tab{padding:5px 7px}.top .soft{font-size:12px}.boardhead .primary{font-size:12px;padding-inline:7px}.tools .filters{order:3;width:100%}.detailsgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){.tab svg{display:none}.sectionhead p{font-size:11px}.stamp{white-space:normal;text-align:right}.boardhead{gap:4px}.pagefoot{font-size:11px}.introchoices .btn{min-width:67px}}
+@media(max-width:540px){
+  .tablewrap{overflow:visible}.tablewrap table,.tablewrap tbody{display:block}.tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tablewrap tr[data-row]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"name name age" "site tt tt" "finding finding finding" "rca rca rca" "actions actions actions";column-gap:7px;row-gap:4px;padding:10px 11px;border-top:1px solid #e9eef3}
+  .tablewrap tr[data-row]:has(.site-type){grid-template-areas:"name name age" "site tt tt" "finding finding finding" "rca rca type" "actions actions actions"}
+  .tablewrap td{display:block;padding:0!important;border:0;min-width:0}.tablewrap .siteid{grid-area:site}.tablewrap .site{grid-area:name;font-size:14px;align-self:center}.tablewrap .tt{grid-area:tt;max-width:none}.tablewrap .site-finding{grid-area:finding;margin-top:2px}.tablewrap .site-aging{grid-area:age;justify-self:end}.tablewrap .site-rca{grid-area:rca;color:#526677;font-size:12px;align-self:center}.tablewrap .site-type{grid-area:type;justify-self:end}.tablewrap .site-actions{grid-area:actions;margin-top:3px}.tablewrap .empty{padding:32px 10px!important;height:auto}
+  .tablewrap .site-rca .celltext::before{content:'RCA · ';font-weight:650}.tablewrap .celltext{min-width:0;max-width:none}.tablewrap .site .celltext{-webkit-line-clamp:1}
+}
+</style></head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Navigasi wilayah">
+    <div class="brand"><span class="brandmark" data-i="signal"></span><div>FSO Desk<small>Operasi jaringan</small></div></div>
+    <div class="railbody"><p class="overline">CIRCLE</p><nav id="circles" class="circles"></nav></div>
+    <div class="railfoot"><div class="railstatus"><i></i><div id="railStatus">Mode baca<small>Tracker Nasional</small></div></div><button type="button" class="railbutton" data-act="settings" data-i="settings">Pengaturan koneksi</button></div>
+  </aside>
+  <main>
+    <header class="top"><div class="crumb"><span>Operasi</span><span class="crumble">/</span><strong>Dashboard FSO</strong></div><div class="topactions"><button type="button" class="btn soft" data-act="inbox" data-i="inbox">Respons Chat <span id="badge" class="badge" hidden></span></button><button type="button" class="btn icon mobile" aria-label="Pengaturan koneksi" data-act="settings" data-i="settings"></button></div></header>
+    <div class="content">
+      <section id="intro" class="intro"></section>
+      <div id="workspace" hidden>
+        <section class="summary" aria-labelledby="summaryTitle"><div class="sectionhead"><div><h2 id="summaryTitle">Ringkasan tiket</h2><p id="summaryScope"></p></div><div id="sourceStamp" class="stamp"></div></div><div id="kpis" class="kpis"></div></section>
+        <section class="board" aria-label="Daftar tiket FSO">
+          <div class="boardhead"><div class="tabs" id="tabs" role="tablist" aria-label="Jenis tiket"></div><button type="button" id="export" class="btn primary" data-act="export" data-i="download">Ekspor CSV</button></div>
+          <div class="tools"><label class="search"><span data-i="search"></span><input id="search" autocomplete="off" type="search" placeholder="Cari site, TT, atau finding…" aria-label="Cari tiket"></label><div id="filters" class="filters" hidden></div><button class="btn icon refresh" type="button" data-act="refresh" data-i="refresh" title="Muat ulang tracker" aria-label="Muat ulang tracker"></button></div>
+          <div id="sourceWarning" class="notice" role="status" hidden></div>
+          <div class="tablewrap" id="results" role="tabpanel" tabindex="0"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+          <footer class="boardfoot"><span id="count" aria-live="polite"></span><div id="pager" class="pager"></div></footer>
+        </section>
+      </div>
+      <footer class="pagefoot"><span>FSO Desk · Tracker Nasional</span><span>Waktu operasional WIB</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="details" class="modal"></dialog>
+<dialog id="progress" class="modal"></dialog>
+<dialog id="settings" class="modal settings"></dialog>
+<dialog id="drawer" class="drawer"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<iframe id="bridge" title="Penghubung Apps Script" hidden></iframe>
+<script id="backend-source" type="text/plain">Ly8gVGVtcGVsIHNlbHVydWgga29kZSBpbmkga2UgQXBwcyBTY3JpcHQgeWFuZyB0ZXJpa2F0IHBhZGEgc3ByZWFkc2hlZXQgdHJhY2tlci4KLy8gR2FudGkgb3JpZ2luIGRpIGJhd2FoLCBzaW1wYW4sIGxhbHUgamFsYW5rYW4gc2V0dXBEYXNoYm9hcmRfIHNhdHUga2FsaS4KY29uc3QgREFTSEJPQVJEX09SSUdJTiA9ICdodHRwczovL1VTRVJOQU1FLmdpdGh1Yi5pbyc7CmNvbnN0IFJFU1BPTkRfSUQgPSAxMDg5NzAwMjkzOwpjb25zdCBDSEFUX1NIRUVUID0gJ19GU09fQ2hhdCc7CmNvbnN0IFJFVEVOVElPTiA9IDcgKiAyNCAqIDYwICogNjAgKiAxMDAwOwpjb25zdCBDSEFUX0NPTFVNTlMgPSBbJ0lEJywnVGltZXN0YW1wJywnQ2FzZSBLZXknLCdDaXJjbGUnLCdUeXBlJywnVFQnLCdTaXRlIElEJywnU2l0ZSBOYW1lJywnUm9sZScsJ0F1dGhvcicsJ01lc3NhZ2UnLCdSZXBseSBUbycsJ0ltYWdlIElEJywnSW1hZ2UgTUlNRSddOwpjb25zdCBSRVNQT05EX0NPTFVNTlMgPSBbCiAgWydUaWNrZXQgVHlwZScsJ1R5cGUnLCdUaXBlIFRpa2V0JywnVHlwZSBUaWNrZXQnLCdKZW5pcyBUVCcsJ0plbmlzIFRpa2V0JywnVFQgVHlwZScsJ0NhdGVnb3J5J10sCiAgWydUVCcsJ05vIFRUJywnVFQgTnVtYmVyJywnVGlja2V0IE51bWJlcicsJ05vbW9yIFRUJywnVFQvV08nLCdXTycsJ1RURlNPJ10sCiAgWydTaXRlIElEJywnU2l0ZUlEJywnU2l0ZSBDb2RlJ10sWydTaXRlIE5hbWUnLCdTaXRlTmFtZScsJ05hbWEgU2l0ZSddLFsnUmVzcG9uZCcsJ1Jlc3BvbnNlJywnUHJvZ3Jlc3MnLCdVcGRhdGUgUHJvZ3Jlc3MnXQpdOwpmdW5jdGlvbiBwcm9wc18oKSB7IHJldHVybiBQcm9wZXJ0aWVzU2VydmljZS5nZXRTY3JpcHRQcm9wZXJ0aWVzKCk7IH0KZnVuY3Rpb24gc2V0dXBEYXNoYm9hcmRfKCkgewogIGlmICghL15odHRwczpcL1wvW2EtejAtOS4tXSsoPzo6XGQrKT8kL2kudGVzdChEQVNIQk9BUkRfT1JJR0lOKSB8fCAvVVNFUk5BTUUvaS50ZXN0KERBU0hCT0FSRF9PUklHSU4pKSB0aHJvdyBFcnJvcignU2V0ZWwgREFTSEJPQVJEX09SSUdJTiBrZSBvcmlnaW4gR2l0SHViIFBhZ2VzIGF0YXUgZG9tYWluIEFuZGEuJyk7CiAgY29uc3QgYm9vayA9IFNwcmVhZHNoZWV0QXBwLmdldEFjdGl2ZVNwcmVhZHNoZWV0KCk7CiAgaWYgKCFib29rKSB0aHJvdyBFcnJvcignSmFsYW5rYW4gc2V0dXAgZGFyaSBBcHBzIFNjcmlwdCBzcHJlYWRzaGVldCB0cmFja2VyLicpOwogIHByb3BzXygpLnNldFByb3BlcnRpZXMoe0JPT0tfSUQ6Ym9vay5nZXRJZCgpLCBPUklHSU46REFTSEJPQVJEX09SSUdJTn0pOwogIHJlc3BvbmRMYXlvdXRfKGJvb2spOwogIGNvbnN0IHNuYXBzaG90ID0gc291cmNlU25hcHNob3RfKGJvb2spOwogIHNuYXBzaG90LmZhaWx1cmVzLmZvckVhY2goZiA9PiBjb25zb2xlLndhcm4oZi5tZXNzYWdlKSk7CiAgbGV0IGNoYXQgPSBib29rLmdldFNoZWV0QnlOYW1lKENIQVRfU0hFRVQpOwogIGlmICghY2hhdCkgewogICAgY2hhdCA9IGJvb2suaW5zZXJ0U2hlZXQoQ0hBVF9TSEVFVCk7CiAgICBjaGF0LmdldFJhbmdlKDEsMSwxLENIQVRfQ09MVU1OUy5sZW5ndGgpLnNldFZhbHVlcyhbQ0hBVF9DT0xVTU5TXSk7CiAgICBjaGF0LmhpZGVTaGVldCgpOwogIH0KICBpZiAoIXByb3BzXygpLmdldFByb3BlcnR5KCdJTUFHRVMnKSkgcHJvcHNfKCkuc2V0UHJvcGVydHkoJ0lNQUdFUycsRHJpdmVBcHAuY3JlYXRlRm9sZGVyKCdGU08gRGFzaGJvYXJkIC0gTGFtcGlyYW4gQ2hhdCBQcml2YXQnKS5nZXRJZCgpKTsKICBmb3IgKGNvbnN0IHJvbGUgb2YgWy4uLkNJUkNMRVMsJ0hFTFBERVNLJ10pIHsKICAgIGlmICghcHJvcHNfKCkuZ2V0UHJvcGVydHkoJ0tFWV8nICsgcm9sZSkpIHByb3BzXygpLnNldFByb3BlcnR5KCdLRVlfJyArIHJvbGUsVXRpbGl0aWVzLmdldFV1aWQoKSArIFV0aWxpdGllcy5nZXRVdWlkKCkpOwogIH0KICBpZiAoIVNjcmlwdEFwcC5nZXRQcm9qZWN0VHJpZ2dlcnMoKS5zb21lKHQgPT4gdC5nZXRIYW5kbGVyRnVuY3Rpb24oKSA9PT0gJ21haW50ZW5hbmNlXycpKSB7CiAgICBTY3JpcHRBcHAubmV3VHJpZ2dlcignbWFpbnRlbmFuY2VfJykudGltZUJhc2VkKCkuZXZlcnlNaW51dGVzKDUpLmNyZWF0ZSgpOwogIH0KfQpmdW5jdGlvbiBib29rXygpIHsgcmV0dXJuIFNwcmVhZHNoZWV0QXBwLm9wZW5CeUlkKHByb3BzXygpLmdldFByb3BlcnR5KCdCT09LX0lEJykpOyB9CmZ1bmN0aW9uIHRhYl8oYm9vayxpZCkgewogIGNvbnN0IHRhYiA9IGJvb2suZ2V0U2hlZXRzKCkuZmluZChzaGVldCA9PiBzaGVldC5nZXRTaGVldElkKCkgPT09IGlkKTsKICBpZiAoIXRhYikgdGhyb3cgRXJyb3IoJ1RhYiB0cmFja2VyIHRpZGFrIGRpdGVtdWthbiAoZ2lkICcgKyBpZCArICcpLicpOwogIHJldHVybiB0YWI7Cn0KZnVuY3Rpb24gc291cmNlU25hcHNob3RfKGJvb2spIHsKICBjb25zdCByb3dzID0gW10sIGZhaWx1cmVzID0gW107CiAgZm9yIChjb25zdCBzb3VyY2Ugb2YgU09VUkNFUykgewogICAgdHJ5IHsgcm93cy5wdXNoKC4uLm5vcm1hbGl6ZVNvdXJjZSh0YWJfKGJvb2ssc291cmNlLmlkKS5nZXREYXRhUmFuZ2UoKS5nZXREaXNwbGF5VmFsdWVzKCksc291cmNlKSk7IH0KICAgIGNhdGNoIChlcnJvcikgeyBmYWlsdXJlcy5wdXNoKHtuYW1lOnNvdXJjZS5uYW1lLG1lc3NhZ2U6ZXJyb3IubWVzc2FnZX0pOyB9CiAgfQogIHJldHVybiB7cm93cyxmYWlsdXJlc307Cn0KZnVuY3Rpb24gYXV0aF8odG9rZW4pIHsKICBpZiAodHlwZW9mIHRva2VuICE9PSAnc3RyaW5nJyB8fCB0b2tlbi5sZW5ndGggIT09IDcyKSB0aHJvdyBFcnJvcignS3VuY2kgYWtzZXMgdGlkYWsgdmFsaWQuJyk7CiAgY29uc3QgcHJvcGVydGllcyA9IHByb3BzXygpLmdldFByb3BlcnRpZXMoKTsKICBjb25zdCByb2xlID0gWy4uLkNJUkNMRVMsJ0hFTFBERVNLJ10uZmluZChyID0+IHByb3BlcnRpZXNbJ0tFWV8nICsgcl0gPT09IHRva2VuKTsKICBpZiAoIXJvbGUpIHRocm93IEVycm9yKCdLdW5jaSBha3NlcyB0aWRhayB2YWxpZC4nKTsKICByZXR1cm4gcm9sZTsKfQpmdW5jdGlvbiBkb0dldChlKSB7CiAgY29uc3QgY2hhbm5lbCA9IGNsZWFuKGUgJiYgZS5wYXJhbWV0ZXIgJiYgZS5wYXJhbWV0ZXIuY2hhbm5lbCksIG9yaWdpbiA9IHByb3BzXygpLmdldFByb3BlcnR5KCdPUklHSU4nKTsKICBpZiAoIW9yaWdpbiB8fCAhL15bYS1mMC05LV17MzZ9JC8udGVzdChjaGFubmVsKSkgcmV0dXJuIEh0bWxTZXJ2aWNlLmNyZWF0ZUh0bWxPdXRwdXQoJ0ZTTyBEYXNoYm9hcmQgwrcgSHVidW5na2FuIG1lbGFsdWkgaGFsYW1hbiBkYXNoYm9hcmQuJyk7CiAgY29uc3QgaHRtbCA9IGA8c2NyaXB0PgogIGNvbnN0IGNoYW5uZWw9JHtKU09OLnN0cmluZ2lmeShjaGFubmVsKX0sIG9yaWdpbj0ke0pTT04uc3RyaW5naWZ5KG9yaWdpbil9OwogIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdtZXNzYWdlJywgZXZlbnQgPT4gewogICAgY29uc3QgcT1ldmVudC5kYXRhOwogICAgaWYoZXZlbnQub3JpZ2luIT09b3JpZ2luIHx8IGV2ZW50LnNvdXJjZSE9PXdpbmRvdy50b3AgfHwgIXEgfHwgcS5jaGFubmVsIT09Y2hhbm5lbCB8fCB0eXBlb2YgcS5pZCE9PSdzdHJpbmcnKXJldHVybjsKICAgIGNvbnN0IHJlc3BvbmQ9cmVzdWx0PT5ldmVudC5zb3VyY2UucG9zdE1lc3NhZ2Uoe2NoYW5uZWwsaWQ6cS5pZCxyZXN1bHR9LG9yaWdpbik7CiAgICBnb29nbGUuc2NyaXB0LnJ1bi53aXRoU3VjY2Vzc0hhbmRsZXIocmVzcG9uZCkud2l0aEZhaWx1cmVIYW5kbGVyKCgpPT5yZXNwb25kKHtvazpmYWxzZSxlcnJvcjonQXBwcyBTY3JpcHQgdGlkYWsgZGFwYXQgbWVuamFsYW5rYW4gcGVybWludGFhbi4nfSkpLmRhc2hib2FyZFJlcXVlc3QocS5yZXF1ZXN0KTsKICB9KTsKICB3aW5kb3cudG9wLnBvc3RNZXNzYWdlKHtjaGFubmVsLHJlYWR5OnRydWV9LG9yaWdpbik7CiAgPC9zY3JpcHQ+YDsKICByZXR1cm4gSHRtbFNlcnZpY2UuY3JlYXRlSHRtbE91dHB1dChodG1sKS5zZXRYRnJhbWVPcHRpb25zTW9kZShIdG1sU2VydmljZS5YRnJhbWVPcHRpb25zTW9kZS5BTExPV0FMTCk7Cn0KZnVuY3Rpb24gZGFzaGJvYXJkUmVxdWVzdChxKSB7CiAgdHJ5IHsKICAgIGlmICghcSB8fCB0eXBlb2YgcSAhPT0gJ29iamVjdCcpIHRocm93IEVycm9yKCdQZXJtaW50YWFuIHRpZGFrIHZhbGlkLicpOwogICAgY29uc3Qgcm9sZSA9IGF1dGhfKHEudG9rZW4pOwogICAgaWYgKHEub3AgPT09ICdzZXNzaW9uJykgcmV0dXJuIHtvazp0cnVlLHJvbGV9OwogICAgY29uc3QgYm9vayA9IGJvb2tfKCk7CiAgICBpZiAocS5vcCA9PT0gJ3RpY2tldHMnKSB7CiAgICAgIGNvbnN0IHNuYXBzaG90ID0gc291cmNlU25hcHNob3RfKGJvb2spOwogICAgICByZXR1cm4ge29rOnRydWUscm93czphY3RpdmVUaWNrZXRzKHNuYXBzaG90LnJvd3MpLmZpbHRlcih0ID0+IGFsbG93ZWRfKHJvbGUsdC5jaXJjbGUpKSxmYWlsdXJlczpzbmFwc2hvdC5mYWlsdXJlc307CiAgICB9CiAgICBpZiAocS5vcCA9PT0gJ2luYm94JykgewogICAgICBpZiAocm9sZSAhPT0gJ0hFTFBERVNLJykgdGhyb3cgRXJyb3IoJ0luYm94IG5hc2lvbmFsIGhhbnlhIHRlcnNlZGlhIHVudHVrIEhlbHBkZXNrLicpOwogICAgICByZXR1cm4ge29rOnRydWUsdGhyZWFkczppbmJveF8ocmVhZENoYXRfKGJvb2spKX07CiAgICB9CiAgICBpZiAocS5vcCA9PT0gJ3RocmVhZCcgfHwgcS5vcCA9PT0gJ2ltYWdlJykgewogICAgICBjb25zdCB0aHJlYWQgPSByZWFkQ2hhdF8oYm9vaykuZmlsdGVyKG0gPT4gbS5rZXkgPT09IHEua2V5ICYmIGFsbG93ZWRfKHJvbGUsbS5jaXJjbGUpKTsKICAgICAgaWYgKHEub3AgPT09ICd0aHJlYWQnKSByZXR1cm4ge29rOnRydWUsbWVzc2FnZXM6dGhyZWFkLm1hcChwdWJsaWNNZXNzYWdlXyl9OwogICAgICBjb25zdCBpbWFnZSA9IHRocmVhZC5maW5kKG0gPT4gbS5pZCA9PT0gcS5tZXNzYWdlSWQgJiYgbS5pbWFnZSk7CiAgICAgIGlmICghaW1hZ2UpIHRocm93IEVycm9yKCdMYW1waXJhbiBrZWRhbHV3YXJzYSBhdGF1IHRpZGFrIHRlcnNlZGlhLicpOwogICAgICByZXR1cm4ge29rOnRydWUsbWltZTppbWFnZS5taW1lLGRhdGE6VXRpbGl0aWVzLmJhc2U2NEVuY29kZShEcml2ZUFwcC5nZXRGaWxlQnlJZChpbWFnZS5pbWFnZSkuZ2V0QmxvYigpLmdldEJ5dGVzKCkpfTsKICAgIH0KICAgIGlmIChxLm9wID09PSAncHJvZ3Jlc3NSZWFkJyB8fCBxLm9wID09PSAncHJvZ3Jlc3MnIHx8IHEub3AgPT09ICdjaGF0JykgewogICAgICBjb25zdCB3b3JrID0gKCkgPT4gewogICAgICAgIGNvbnN0IHNuYXBzaG90ID0gc291cmNlU25hcHNob3RfKGJvb2spOwogICAgICAgIGNvbnN0IHRpY2tldCA9IGFjdGl2ZVRpY2tldHMoc25hcHNob3Qucm93cykuZmluZCh0ID0+IHQua2V5ID09PSBxLmtleSAmJiBhbGxvd2VkXyhyb2xlLHQuY2lyY2xlKSk7CiAgICAgICAgaWYgKCF0aWNrZXQgJiYgcS5vcCA9PT0gJ2NoYXQnICYmIHJvbGUgPT09ICdIRUxQREVTSycpIHsKICAgICAgICAgIGNvbnN0IHByZXZpb3VzID0gcmVhZENoYXRfKGJvb2spLmZpbHRlcihtID0+IG0ua2V5ID09PSBxLmtleSkucG9wKCk7CiAgICAgICAgICBpZiAocHJldmlvdXMpIHJldHVybiBzYXZlQ2hhdF8oYm9vayxxLHJvbGUscHJldmlvdXMpOwogICAgICAgIH0KICAgICAgICBpZiAoIXRpY2tldCkgdGhyb3cgRXJyb3IoJ1RUIHRpZGFrIGxhZ2kgYWt0aWYsIHRyYWNrZXIgYmVsdW0gdGVyYmFjYSwgYXRhdSBha3NlcyBjaXJjbGUgYmVyYmVkYS4nKTsKICAgICAgICBpZiAocS5vcCA9PT0gJ2NoYXQnKSByZXR1cm4gc2F2ZUNoYXRfKGJvb2sscSxyb2xlLHRpY2tldCk7CiAgICAgICAgcmV0dXJuIHByb2dyZXNzXyhib29rLHEsdGlja2V0KTsKICAgICAgfTsKICAgICAgcmV0dXJuIHEub3AgPT09ICdwcm9ncmVzc1JlYWQnID8gd29yaygpIDogd2l0aExvY2tfKHdvcmspOwogICAgfQogICAgdGhyb3cgRXJyb3IoJ09wZXJhc2kgdGlkYWsgZGlrZW5hbC4nKTsKICB9IGNhdGNoIChlcnJvcikgeyByZXR1cm4ge29rOmZhbHNlLGVycm9yOmVycm9yLm1lc3NhZ2UgfHwgJ1Blcm1pbnRhYW4gZ2FnYWwuJ307IH0KfQpmdW5jdGlvbiBhbGxvd2VkXyhyb2xlLGNpcmNsZSkgeyByZXR1cm4gcm9sZSA9PT0gJ0hFTFBERVNLJyB8fCByb2xlID09PSBjaXJjbGU7IH0KZnVuY3Rpb24gd2l0aExvY2tfKHdvcmspIHsKICBjb25zdCBsb2NrID0gTG9ja1NlcnZpY2UuZ2V0U2NyaXB0TG9jaygpOwogIGlmICghbG9jay50cnlMb2NrKDIwMDAwKSkgdGhyb3cgRXJyb3IoJ1BlbnlpbXBhbmFuIHNlZGFuZyBzaWJ1ay4gQ29iYSBsYWdpLicpOwogIHRyeSB7IGNvbnN0IHJlc3VsdCA9IHdvcmsoKTsgU3ByZWFkc2hlZXRBcHAuZmx1c2goKTsgcmV0dXJuIHJlc3VsdDsgfQogIGZpbmFsbHkgeyBsb2NrLnJlbGVhc2VMb2NrKCk7IH0KfQpmdW5jdGlvbiBlbnN1cmVDb2x1bW5zXyhzaGVldCwgY291bnQpIHsKICBpZiAoc2hlZXQuZ2V0TWF4Q29sdW1ucygpIDwgY291bnQpIHNoZWV0Lmluc2VydENvbHVtbnNBZnRlcihzaGVldC5nZXRNYXhDb2x1bW5zKCksY291bnQgLSBzaGVldC5nZXRNYXhDb2x1bW5zKCkpOwp9CmZ1bmN0aW9uIGVuc3VyZVJvd18oc2hlZXQsIHJvdykgewogIGlmIChyb3cgPiBzaGVldC5nZXRNYXhSb3dzKCkpIHNoZWV0Lmluc2VydFJvd3NBZnRlcihzaGVldC5nZXRNYXhSb3dzKCkscm93IC0gc2hlZXQuZ2V0TWF4Um93cygpKTsKfQpmdW5jdGlvbiByZXNwb25kTGF5b3V0Xyhib29rKSB7CiAgY29uc3Qgc2hlZXQgPSB0YWJfKGJvb2ssUkVTUE9ORF9JRCk7CiAgaWYgKCFzaGVldC5nZXRMYXN0Um93KCkpIHNoZWV0LmdldFJhbmdlKDEsMSwxLDUpLnNldFZhbHVlcyhbUkVTUE9ORF9DT0xVTU5TLm1hcChncm91cCA9PiBncm91cFswXSldKTsKICBjb25zdCBtYXRyaXggPSBzaGVldC5nZXREYXRhUmFuZ2UoKS5nZXREaXNwbGF5VmFsdWVzKCk7CiAgY29uc3QgaGVhZGVyID0gbWF0cml4LnNsaWNlKDAsMjApLmZpbmRJbmRleChyb3cgPT4gUkVTUE9ORF9DT0xVTU5TLmV2ZXJ5KGdyb3VwID0+IGdyb3VwLnNvbWUobmFtZSA9PiByb3cubWFwKG5vcm0pLmluY2x1ZGVzKG5vcm0obmFtZSkpKSkpOwogIGlmIChoZWFkZXIgPCAwKSB0aHJvdyBFcnJvcignUmVzcG9uZDogZGlwZXJsdWthbiBoZWFkZXIgVGlja2V0IFR5cGUsIFRULCBTaXRlIElELCBTaXRlIE5hbWUsIFJlc3BvbmQuJyk7CiAgY29uc3QgbmFtZXMgPSBtYXRyaXhbaGVhZGVyXS5tYXAobm9ybSk7CiAgY29uc3QgW2tpbmQsdHQsc2l0ZSxuYW1lLHJlc3BvbmRdID0gUkVTUE9ORF9DT0xVTU5TLm1hcChncm91cCA9PiBuYW1lcy5maW5kSW5kZXgobiA9PiBncm91cC5zb21lKGsgPT4gbm9ybShrKSA9PT0gbikpKTsKICBsZXQgbWV0YSA9IG5hbWVzLmluZGV4T2YoJ0ZTT0RBU0hNRVRBJyk7CiAgaWYgKG1ldGEgPCAwKSB7CiAgICBtZXRhID0gTWF0aC5tYXgoc2hlZXQuZ2V0TGFzdENvbHVtbigpLG5hbWVzLmxlbmd0aCk7CiAgICBlbnN1cmVDb2x1bW5zXyhzaGVldCxtZXRhICsgMSk7CiAgICBzaGVldC5nZXRSYW5nZShoZWFkZXIrMSxtZXRhKzEpLnNldFZhbHVlKCdfRlNPX0RBU0hfTUVUQScpOwogICAgc2hlZXQuaGlkZUNvbHVtbnMobWV0YSsxKTsKICB9CiAgcmV0dXJuIHtzaGVldCxtYXRyaXgsaGVhZGVyLGtpbmQsdHQsc2l0ZSxuYW1lLHJlc3BvbmQsbWV0YX07Cn0KZnVuY3Rpb24gc2FmZUNlbGxfKHRleHQpIHsgcmV0dXJuIC9eWz0rXC1AJ10vLnRlc3QodGV4dCkgPyAiJyIgKyB0ZXh0IDogdGV4dDsgfQpmdW5jdGlvbiBtZXRhXyhyb3csaW5kZXgpIHsKICB0cnkgeyByZXR1cm4gSlNPTi5wYXJzZShyb3dbaW5kZXhdIHx8ICd7fScpIHx8IHt9OyB9CiAgY2F0Y2ggKF8pIHsgcmV0dXJuIHt9OyB9Cn0KZnVuY3Rpb24gcmVxdWVzdElkXyhxKSB7CiAgY29uc3QgaWQgPSBjbGVhbihxLnJlcXVlc3RJZCk7CiAgaWYgKCEvXlthLWYwLTktXXszNn0kLy50ZXN0KGlkKSkgdGhyb3cgRXJyb3IoJ0lEIHBlcm1pbnRhYW4gdGlkYWsgdmFsaWQuJyk7CiAgcmV0dXJuIGlkOwp9CmZ1bmN0aW9uIHByb2dyZXNzXyhib29rLHEsdGlja2V0KSB7CiAgY29uc3QgciA9IHJlc3BvbmRMYXlvdXRfKGJvb2spOwogIGNvbnN0IGluZGV4ID0gci5tYXRyaXguZmluZEluZGV4KChyb3csaSkgPT4gaSA+IHIuaGVhZGVyICYmIGNhc2VLZXkocm93W3Iua2luZF0scm93W3IudHRdLHJvd1tyLnNpdGVdKSA9PT0gdGlja2V0LmtleSk7CiAgY29uc3Qgcm93ID0gci5tYXRyaXhbaW5kZXhdIHx8IFtdOwogIGNvbnN0IHByZXZpb3VzID0gcm93W3IucmVzcG9uZF0gfHwgJyc7CiAgaWYgKHEub3AgPT09ICdwcm9ncmVzc1JlYWQnKSByZXR1cm4ge29rOnRydWUscHJvZ3Jlc3M6cHJldmlvdXN9OwogIGNvbnN0IGlkID0gcmVxdWVzdElkXyhxKSwgdXBkYXRlID0gY2xlYW4ocS50ZXh0KTsKICBpZiAoIXVwZGF0ZSB8fCB1cGRhdGUubGVuZ3RoID4gMTgwMCkgdGhyb3cgRXJyb3IoJ1Byb2dyZXMgaGFydXMgYmVyaXNpIDHigJMxLjgwMCBrYXJha3Rlci4nKTsKICBjb25zdCBtZXRhZGF0YSA9IG1ldGFfKHJvdyxyLm1ldGEpLCBpZHMgPSBBcnJheS5pc0FycmF5KG1ldGFkYXRhLmlkcykgPyBtZXRhZGF0YS5pZHMgOiBbXTsKICBpZiAoaWRzLmluY2x1ZGVzKGlkKSkgcmV0dXJuIHtvazp0cnVlLHByb2dyZXNzOnByZXZpb3VzfTsKICBjb25zdCBsaW5lID0gVXRpbGl0aWVzLmZvcm1hdERhdGUobmV3IERhdGUoKSwnQXNpYS9KYWthcnRhJywnZC9NL3l5eXkgSEg6bW0nKSArICcgOiAnICsgdXBkYXRlOwogIGNvbnN0IG1lcmdlZCA9IHByZXZpb3VzID8gcHJldmlvdXMgKyAnXG4nICsgbGluZSA6IGxpbmU7CiAgaWYgKG1lcmdlZC5sZW5ndGggPiA0ODAwMCkgdGhyb3cgRXJyb3IoJ1Jpd2F5YXQgcHJvZ3JlcyBtZW5jYXBhaSBiYXRhcyBzZWwgR29vZ2xlIFNoZWV0cy4nKTsKICBjb25zdCBwb3NpdGlvbiA9IGluZGV4IDwgMCA/IHIuc2hlZXQuZ2V0TGFzdFJvdygpKzEgOiBpbmRleCsxOwogIGNvbnN0IG1ldGFkYXRhVGV4dCA9IEpTT04uc3RyaW5naWZ5KHtpZHM6Wy4uLmlkcyxpZF19KTsKICBpZiAoaW5kZXggPCAwKSB7CiAgICBlbnN1cmVSb3dfKHIuc2hlZXQscG9zaXRpb24pOwogICAgY29uc3QgdmFsdWVzID0gQXJyYXkoTWF0aC5tYXgoci5tZXRhLHIua2luZCxyLnR0LHIuc2l0ZSxyLm5hbWUsci5yZXNwb25kKSsxKS5maWxsKCcnKTsKICAgIGZvciAoY29uc3QgW2NvbHVtbix2YWx1ZV0gb2YgW1tyLmtpbmQsdGlja2V0LmtpbmRdLFtyLnR0LHRpY2tldC50dF0sW3Iuc2l0ZSx0aWNrZXQuc2l0ZV0sW3IubmFtZSx0aWNrZXQubmFtZV0sW3IucmVzcG9uZCxtZXJnZWRdLFtyLm1ldGEsbWV0YWRhdGFUZXh0XV0pIHZhbHVlc1tjb2x1bW5dID0gc2FmZUNlbGxfKHZhbHVlKTsKICAgIHIuc2hlZXQuZ2V0UmFuZ2UocG9zaXRpb24sMSwxLHZhbHVlcy5sZW5ndGgpLnNldE51bWJlckZvcm1hdCgnQCcpLnNldFZhbHVlcyhbdmFsdWVzXSk7CiAgfSBlbHNlIHsKICAgIC8vIEtlZHVhbnlhIGRpdHVsaXMgYmVyc2FtYSB1bnR1ayBtZW5naGluZGFyaSBkdXBsaWthc2kgc2FhdCBwZW5naXJpbWFuIGRpdWxhbmcuCiAgICBjb25zdCBmaXJzdCA9IE1hdGgubWluKHIucmVzcG9uZCxyLm1ldGEpLCBsYXN0ID0gTWF0aC5tYXgoci5yZXNwb25kLHIubWV0YSk7CiAgICBjb25zdCByYW5nZSA9IHIuc2hlZXQuZ2V0UmFuZ2UocG9zaXRpb24sZmlyc3QrMSwxLGxhc3QtZmlyc3QrMSk7CiAgICBjb25zdCB2YWx1ZXMgPSByYW5nZS5nZXRWYWx1ZXMoKVswXSwgZm9ybXVsYXMgPSByYW5nZS5nZXRGb3JtdWxhcygpWzBdOwogICAgY29uc3QgY2VsbHMgPSB2YWx1ZXMubWFwKCh2YWx1ZSxpKSA9PiBmb3JtdWxhc1tpXSB8fCAodHlwZW9mIHZhbHVlID09PSAnc3RyaW5nJyA/IHNhZmVDZWxsXyh2YWx1ZSkgOiB2YWx1ZSkpOwogICAgY2VsbHNbci5yZXNwb25kLWZpcnN0XSA9IG1lcmdlZDsKICAgIGNlbGxzW3IubWV0YS1maXJzdF0gPSBtZXRhZGF0YVRleHQ7CiAgICByYW5nZS5zZXRWYWx1ZXMoW2NlbGxzXSk7CiAgfQogIHJldHVybiB7b2s6dHJ1ZSxwcm9ncmVzczptZXJnZWR9Owp9CmZ1bmN0aW9uIGNoYXRUYWJfKGJvb2spIHsKICBjb25zdCBzaGVldCA9IGJvb2suZ2V0U2hlZXRCeU5hbWUoQ0hBVF9TSEVFVCk7CiAgaWYgKCFzaGVldCkgdGhyb3cgRXJyb3IoJ0phbGFua2FuIHNldHVwRGFzaGJvYXJkXyB1bnR1ayBtZW1idWF0IHBlbnlpbXBhbmFuIGNoYXQuJyk7CiAgcmV0dXJuIHNoZWV0Owp9CmZ1bmN0aW9uIHJlYWRDaGF0Xyhib29rLGluY2x1ZGVFeHBpcmVkKSB7CiAgY29uc3Qgc2hlZXQgPSBjaGF0VGFiXyhib29rKSwgY291bnQgPSBzaGVldC5nZXRMYXN0Um93KCk7CiAgaWYgKGNvdW50IDwgMikgcmV0dXJuIFtdOwogIGNvbnN0IGN1dG9mZiA9IERhdGUubm93KCktUkVURU5USU9OOwogIHJldHVybiBzaGVldC5nZXRSYW5nZSgyLDEsY291bnQtMSxDSEFUX0NPTFVNTlMubGVuZ3RoKS5nZXRWYWx1ZXMoKS5tYXAoKHYsaSkgPT4gKHsKICAgIHJvdzppKzIsaWQ6Y2xlYW4odlswXSksdGltZTpOdW1iZXIodlsxXSksa2V5OmNsZWFuKHZbMl0pLGNpcmNsZTpjbGVhbih2WzNdKSxraW5kOmNsZWFuKHZbNF0pLHR0OmNsZWFuKHZbNV0pLHNpdGU6Y2xlYW4odls2XSksbmFtZTpjbGVhbih2WzddKSxyb2xlOmNsZWFuKHZbOF0pLGF1dGhvcjpjbGVhbih2WzldKSx0ZXh0OmNsZWFuKHZbMTBdKSxyZXBseTpjbGVhbih2WzExXSksaW1hZ2U6Y2xlYW4odlsxMl0pLG1pbWU6Y2xlYW4odlsxM10pCiAgfSkpLmZpbHRlcihtID0+IG0uaWQgJiYgbS50aW1lICYmIChpbmNsdWRlRXhwaXJlZCB8fCBtLnRpbWUgPiBjdXRvZmYpKTsKfQpmdW5jdGlvbiBwdWJsaWNNZXNzYWdlXyhtKSB7CiAgcmV0dXJuIHtpZDptLmlkLHRpbWU6bS50aW1lLHJvbGU6bS5yb2xlLGF1dGhvcjptLmF1dGhvcix0ZXh0Om0udGV4dCxyZXBseTptLnJlcGx5LGhhc0ltYWdlOiEhbS5pbWFnZX07Cn0KZnVuY3Rpb24gaW5ib3hfKG1lc3NhZ2VzKSB7CiAgY29uc3QgY2FzZXMgPSBuZXcgTWFwKCk7CiAgZm9yIChjb25zdCBtIG9mIG1lc3NhZ2VzKSB7CiAgICBpZiAoIWNhc2VzLmhhcyhtLmtleSkpIGNhc2VzLnNldChtLmtleSx7a2V5Om0ua2V5LGNpcmNsZTptLmNpcmNsZSxraW5kOm0ua2luZCx0dDptLnR0LHNpdGU6bS5zaXRlLG5hbWU6bS5uYW1lLHBlbmRpbmc6bmV3IFNldCgpfSk7CiAgICBjb25zdCB0aHJlYWQgPSBjYXNlcy5nZXQobS5rZXkpOwogICAgaWYgKG0ucm9sZSA9PT0gJ0ZTTycpIHRocmVhZC5wZW5kaW5nLmFkZChtLmlkKTsKICAgIGVsc2UgaWYgKG0ucmVwbHkpIHRocmVhZC5wZW5kaW5nLmRlbGV0ZShtLnJlcGx5KTsKICAgIGVsc2UgdGhyZWFkLnBlbmRpbmcuY2xlYXIoKTsKICAgIE9iamVjdC5hc3NpZ24odGhyZWFkLHt0aW1lOm0udGltZSx0ZXh0Om0udGV4dCB8fCAnTGFtcGlyYW4gZ2FtYmFyJ30pOwogIH0KICByZXR1cm4gQXJyYXkuZnJvbShjYXNlcy52YWx1ZXMoKSkubWFwKHQgPT4gKHsuLi50LHBlbmRpbmc6dC5wZW5kaW5nLnNpemV9KSkuc29ydCgoYSxiKSA9PiBOdW1iZXIoISFiLnBlbmRpbmcpLU51bWJlcighIWEucGVuZGluZykgfHwgYi50aW1lLWEudGltZSk7Cn0KZnVuY3Rpb24gc2F2ZUNoYXRfKGJvb2sscSxyb2xlLHRpY2tldCkgewogIGNvbnN0IGlkID0gcmVxdWVzdElkXyhxKSwgYXV0aG9yID0gY2xlYW4ocS5hdXRob3IpLCB0ZXh0ID0gY2xlYW4ocS50ZXh0KSwgcmVwbHkgPSBjbGVhbihxLnJlcGx5KTsKICBpZiAoIWF1dGhvciB8fCBhdXRob3IubGVuZ3RoID4gNjAgfHwgdGV4dC5sZW5ndGggPiAxODAwIHx8ICghdGV4dCAmJiAhcS5pbWFnZSkpIHRocm93IEVycm9yKCdJc2kgbmFtYSBkYW4gcGVzYW4sIGF0YXUgbGFtcGlya2FuIGdhbWJhci4nKTsKICBjb25zdCB0aHJlYWQgPSByZWFkQ2hhdF8oYm9vaykuZmlsdGVyKG0gPT4gbS5rZXkgPT09IHRpY2tldC5rZXkgJiYgYWxsb3dlZF8ocm9sZSxtLmNpcmNsZSkpOwogIGlmICh0aHJlYWQuc29tZShtID0+IG0uaWQgPT09IGlkKSkgcmV0dXJuIHtvazp0cnVlLG1lc3NhZ2VzOnRocmVhZC5tYXAocHVibGljTWVzc2FnZV8pfTsKICBpZiAocmVwbHkgJiYgIXRocmVhZC5zb21lKG0gPT4gbS5pZCA9PT0gcmVwbHkpKSB0aHJvdyBFcnJvcignUGVzYW4geWFuZyBkaWJhbGFzIHN1ZGFoIGtlZGFsdXdhcnNhLicpOwogIGxldCBpbWFnZSA9ICcnLCBtaW1lID0gJyc7CiAgaWYgKHEuaW1hZ2UpIHsKICAgIGlmIChyb2xlICE9PSAnSEVMUERFU0snKSB0aHJvdyBFcnJvcignTGFtcGlyYW4gZ2FtYmFyIHRlcnNlZGlhIHVudHVrIEhlbHBkZXNrLicpOwogICAgbWltZSA9IGNsZWFuKHEuaW1hZ2UubWltZSk7CiAgICBjb25zdCBkYXRhID0gY2xlYW4ocS5pbWFnZS5kYXRhKTsKICAgIGlmICghL15pbWFnZVwvKHBuZ3xqcGVnfHdlYnApJC8udGVzdChtaW1lKSB8fCBkYXRhLmxlbmd0aCA+IDI3OTYyMDQgfHwgIS9eW0EtWmEtejAtOSsvXSs9ezAsMn0kLy50ZXN0KGRhdGEpKSB0aHJvdyBFcnJvcignR3VuYWthbiBQTkcsIEpQRUcsIGF0YXUgV2ViUCBoaW5nZ2EgMiBNQi4nKTsKICAgIGNvbnN0IGJ5dGVzID0gVXRpbGl0aWVzLmJhc2U2NERlY29kZShkYXRhKSwgcHJlZml4ID0gYnl0ZXMubWFwKGIgPT4gYiAmIDI1NSkuc2xpY2UoMCwxMik7CiAgICBjb25zdCBzaWduYXR1cmVzID0geydpbWFnZS9wbmcnOlsxMzcsODAsNzgsNzEsMTMsMTAsMjYsMTBdLCdpbWFnZS9qcGVnJzpbMjU1LDIxNiwyNTVdLCdpbWFnZS93ZWJwJzpbODIsNzMsNzAsNzBdfTsKICAgIGlmICghc2lnbmF0dXJlc1ttaW1lXS5ldmVyeSgoYixpKSA9PiBwcmVmaXhbaV0gPT09IGIpIHx8IChtaW1lID09PSAnaW1hZ2Uvd2VicCcgJiYgcHJlZml4LnNsaWNlKDgsMTIpLmpvaW4oKSAhPT0gJzg3LDY5LDY2LDgwJykpIHRocm93IEVycm9yKCdJc2kgZ2FtYmFyIHRpZGFrIGNvY29rIGRlbmdhbiBmb3JtYXQuJyk7CiAgICBpbWFnZSA9IERyaXZlQXBwLmdldEZvbGRlckJ5SWQocHJvcHNfKCkuZ2V0UHJvcGVydHkoJ0lNQUdFUycpKS5jcmVhdGVGaWxlKFV0aWxpdGllcy5uZXdCbG9iKGJ5dGVzLG1pbWUsaWQgKyAnLicgKyBtaW1lLnNwbGl0KCcvJylbMV0pKS5nZXRJZCgpOwogIH0KICBjb25zdCBtZXNzYWdlID0ge2lkLHRpbWU6RGF0ZS5ub3coKSxrZXk6dGlja2V0LmtleSxjaXJjbGU6dGlja2V0LmNpcmNsZSxraW5kOnRpY2tldC5raW5kLHR0OnRpY2tldC50dCxzaXRlOnRpY2tldC5zaXRlLG5hbWU6dGlja2V0Lm5hbWUscm9sZTpyb2xlID09PSAnSEVMUERFU0snID8gcm9sZSA6ICdGU08nLGF1dGhvcix0ZXh0LHJlcGx5LGltYWdlLG1pbWV9OwogIHRyeSB7CiAgICBjb25zdCBzaGVldCA9IGNoYXRUYWJfKGJvb2spOwogICAgY29uc3QgcG9zaXRpb24gPSBzaGVldC5nZXRMYXN0Um93KCkrMTsKICAgIGNvbnN0IHZhbHVlcyA9IE9iamVjdC52YWx1ZXMobWVzc2FnZSkubWFwKHZhbHVlID0+IHR5cGVvZiB2YWx1ZSA9PT0gJ3N0cmluZycgPyBzYWZlQ2VsbF8odmFsdWUpIDogdmFsdWUpOwogICAgZW5zdXJlUm93XyhzaGVldCxwb3NpdGlvbik7CiAgICBzaGVldC5nZXRSYW5nZShwb3NpdGlvbiwxLDEsdmFsdWVzLmxlbmd0aCkuc2V0TnVtYmVyRm9ybWF0KCdAJykuc2V0VmFsdWVzKFt2YWx1ZXNdKTsKICB9IGNhdGNoIChlcnJvcikgewogICAgaWYgKGltYWdlKSBEcml2ZUFwcC5nZXRGaWxlQnlJZChpbWFnZSkuc2V0VHJhc2hlZCh0cnVlKTsKICAgIHRocm93IGVycm9yOwogIH0KICByZXR1cm4ge29rOnRydWUsbWVzc2FnZXM6Wy4uLnRocmVhZCxtZXNzYWdlXS5tYXAocHVibGljTWVzc2FnZV8pfTsKfQpmdW5jdGlvbiBjbGVhbnVwUmVzcG9uZF8oYm9vayxub3cpIHsKICBjb25zdCBzbmFwc2hvdCA9IHNvdXJjZVNuYXBzaG90Xyhib29rKTsKICBjb25zdCB1bmF2YWlsYWJsZSA9IG5ldyBTZXQoc25hcHNob3QuZmFpbHVyZXMubWFwKGYgPT4gU09VUkNFUy5maW5kKHMgPT4gcy5uYW1lID09PSBmLm5hbWUpLmtpbmQpKTsKICBjb25zdCBzdGF0ZXMgPSBuZXcgTWFwKCk7CiAgZm9yIChjb25zdCByb3cgb2Ygc25hcHNob3Qucm93cykgewogICAgY29uc3Qgc3RhdGUgPSBzdGF0ZXMuZ2V0KHJvdy5rZXkpIHx8IHtvcGVuOmZhbHNlLGNsb3NlZDpmYWxzZX07CiAgICBzdGF0ZS5vcGVuID0gc3RhdGUub3BlbiB8fCByb3cub3BlbjsKICAgIHN0YXRlLmNsb3NlZCA9IHN0YXRlLmNsb3NlZCB8fCByb3cuY2xvc2VkOwogICAgc3RhdGVzLnNldChyb3cua2V5LHN0YXRlKTsKICB9CiAgY29uc3QgciA9IHJlc3BvbmRMYXlvdXRfKGJvb2spOwogIGZvciAobGV0IGkgPSByLm1hdHJpeC5sZW5ndGgtMTsgaSA+IHIuaGVhZGVyOyBpLS0pIHsKICAgIGNvbnN0IHJvdyA9IHIubWF0cml4W2ldLCBraW5kID0gdGlja2V0S2luZChyb3dbci5raW5kXSk7CiAgICBpZiAoIWtpbmQgfHwgIXJvd1tyLnR0XSB8fCAhcm93W3Iuc2l0ZV0gfHwgdW5hdmFpbGFibGUuaGFzKGtpbmQpKSBjb250aW51ZTsKICAgIGNvbnN0IGtleSA9IGNhc2VLZXkoa2luZCxyb3dbci50dF0scm93W3Iuc2l0ZV0pLCBzdGF0ZSA9IHN0YXRlcy5nZXQoa2V5KSwgZGF0YSA9IG1ldGFfKHJvdyxyLm1ldGEpOwogICAgaWYgKHN0YXRlICYmIHN0YXRlLmNsb3NlZCAmJiAhc3RhdGUub3BlbikgeyByLnNoZWV0LmRlbGV0ZVJvdyhpKzEpOyBjb250aW51ZTsgfQogICAgaWYgKHN0YXRlKSB7CiAgICAgIGlmIChkYXRhLm1pc3NpbmcpIHsgZGVsZXRlIGRhdGEubWlzc2luZzsgci5zaGVldC5nZXRSYW5nZShpKzEsci5tZXRhKzEpLnNldFZhbHVlKEpTT04uc3RyaW5naWZ5KGRhdGEpKTsgfQogICAgICBjb250aW51ZTsKICAgIH0KICAgIGlmIChkYXRhLm1pc3NpbmcgJiYgbm93LWRhdGEubWlzc2luZyA+PSAyNDAwMDApIHIuc2hlZXQuZGVsZXRlUm93KGkrMSk7CiAgICBlbHNlIGlmICghZGF0YS5taXNzaW5nKSByLnNoZWV0LmdldFJhbmdlKGkrMSxyLm1ldGErMSkuc2V0VmFsdWUoSlNPTi5zdHJpbmdpZnkoey4uLmRhdGEsbWlzc2luZzpub3d9KSk7CiAgfQp9CmZ1bmN0aW9uIG1haW50ZW5hbmNlXygpIHsKICB3aXRoTG9ja18oKCkgPT4gewogICAgY29uc3QgYm9vayA9IGJvb2tfKCksIG5vdyA9IERhdGUubm93KCksIHNoZWV0ID0gY2hhdFRhYl8oYm9vayk7CiAgICBmb3IgKGNvbnN0IG0gb2YgcmVhZENoYXRfKGJvb2ssdHJ1ZSkucmV2ZXJzZSgpKSB7CiAgICAgIGlmIChtLnRpbWUgPiBub3ctUkVURU5USU9OKSBjb250aW51ZTsKICAgICAgaWYgKG0uaW1hZ2UpIHsKICAgICAgICB0cnkgeyBEcml2ZUFwcC5nZXRGaWxlQnlJZChtLmltYWdlKS5zZXRUcmFzaGVkKHRydWUpOyB9CiAgICAgICAgY2F0Y2ggKGVycm9yKSB7IGNvbnNvbGUud2FybignTGFtcGlyYW4ga2VkYWx1d2Fyc2EgZ2FnYWwgZGlwaW5kYWgga2UgU2FtcGFoOiAnICsgbS5pZCk7IGNvbnRpbnVlOyB9CiAgICAgIH0KICAgICAgc2hlZXQuZGVsZXRlUm93KG0ucm93KTsKICAgIH0KICAgIGNsZWFudXBSZXNwb25kXyhib29rLG5vdyk7CiAgfSk7Cn0KCmNvbnN0IFNPVVJDRVMgPSBbCiAge2lkOjAsIG5hbWU6J1ZJUCBKQVlBJywga2luZDonVklQJywgZml4ZWQ6J0pBWUEnfSwKICB7aWQ6MTAwNzk5MDQ2NSwgbmFtZTonVklQIE5PTiBKQVlBJywga2luZDonVklQJ30sCiAge2lkOjEyMzE1ODgxMzcsIG5hbWU6J1RyYWZmaWMgRGVnJywga2luZDonVHJhZmZpYyBEZWcnfSwKICB7aWQ6NTY2MTgzODM2LCBuYW1lOidDVFQnLCBraW5kOidDVFQnfQpdOwpjb25zdCBDSVJDTEVTID0gWydKQVlBJywnSkFWQScsJ0tTTVAnLCdTTVRSJ107CmNvbnN0IEtJTkRTID0gWydWSVAnLCdUcmFmZmljIERlZycsJ0NUVCddOwpjb25zdCBDTEFTU0VTID0gWydWZXJ5IEhpZ2gnLCdIaWdoJywnTWVkaXVtJywnTG93J107CmNvbnN0IGNsZWFuID0gdmFsdWUgPT4gU3RyaW5nKHZhbHVlID09PSBudWxsIHx8IHZhbHVlID09PSB1bmRlZmluZWQgPyAnJyA6IHZhbHVlKS50cmltKCk7CmNvbnN0IG5vcm0gPSB2YWx1ZSA9PiBjbGVhbih2YWx1ZSkudG9VcHBlckNhc2UoKS5yZXBsYWNlKC9bXkEtWjAtOV0vZywnJyk7CmNvbnN0IGV4YWN0ID0gKHJvdywgLi4ubmFtZXMpID0+IG5hbWVzLmZpbmQobmFtZSA9PiByb3dbbm9ybShuYW1lKV0gIT09IHVuZGVmaW5lZCAmJiBjbGVhbihyb3dbbm9ybShuYW1lKV0pICE9PSAnJykgfHwgJyc7CmNvbnN0IHBpY2sgPSAocm93LCAuLi5uYW1lcykgPT4gY2xlYW4ocm93W25vcm0oZXhhY3Qocm93LC4uLm5hbWVzKSldKTsKY29uc3QgdHRGaWVsZHMgPSBzb3VyY2UgPT4gc291cmNlLmtpbmQgPT09ICdWSVAnID8gWydXTycsJ1dPIE51bWJlcicsJ1dPIElEJywnTm8gV08nLCdXb3JrIE9yZGVyJ10gOiBzb3VyY2Uua2luZCA9PT0gJ0NUVCcgPyBbJ1RURlNPJywnVFQgRlNPJywnVFQgVG8gRlNPJywnVFQgTnVtYmVyIEZTTyddIDogWydUVC9XTycsJ1RUIFdPJywnVFQnLCdXTycsJ1RUIE51bWJlciddOwpjb25zdCBzaXRlRmllbGRzID0gWydTaXRlIElEJywnU2l0ZUlEJywnU2l0ZSBDb2RlJywnSUQgU2l0ZScsJ1NpdGUnXTsKY29uc3Qgc3RhdGVGaWVsZHMgPSBbJ1N0YXR1cycsJ1N0YXR1cyBUVCcsJ1RUIFN0YXR1cycsJ1dPIFN0YXR1cycsJ1RpY2tldCBTdGF0dXMnLCdTdGF0dXMgVGlja2V0JywnU3RhdHVzIFdPJywnU3RhdHVzIENhc2UnLCdDYXNlIFN0YXR1cycsJ0NUVCBTdGF0dXMnLCdUcmFmZmljIFN0YXR1cycsJ1N0YXR1cyBFc2thbGFzaScsJ1N0YXR1cyBGU08nLCdUVCBGU08gU3RhdHVzJywnU3RhdHVzIFRUIEZTTycsJ09wZW4vQ2xvc2VkJ107CmNvbnN0IG93bmVyRmllbGRzID0gWydFc2NhbGF0ZSB0bycsJ0VzY2FsYXRlZCB0bycsJ0VzY2FsYXRpb24gdG8nLCdFc2NhbGF0ZSB0byBQSUMnLCdQSUMgRXNjYWxhdGUgdG8nLCdFc2NhbGF0ZScsJ0VzY2FsYXRpb24nLCdQSUMnLCdQSUMgRlNPJywnUElDIEVzY2FsYXRpb24nLCdBc3NpZ24gdG8nLCdBc3NpZ25lZCB0bycsJ0Fzc2lnbm1lbnQnLCdBc3NpZ25lZScsJ093bmVyJywnQ3VycmVudCBQSUMnLCdDdXJyZW50IE93bmVyJywnVGVhbSddOwpjb25zdCBjaXJjbGVNYXAgPSB7SkFZQTonSkFZQScsSkFLQVJUQVJBWUE6J0pBWUEnLEpBS0FSVEE6J0pBWUEnLEpBVkE6J0pBVkEnLEpBV0E6J0pBVkEnLEtTTVA6J0tTTVAnLEtBTElTVU1BUEE6J0tTTVAnLEtBTElNQU5UQU5TVUxBV0VTSU1BUEFQVUE6J0tTTVAnLFNNVFI6J1NNVFInLFNVTUFURVJBOidTTVRSJyxTVU1BVFJBOidTTVRSJ307CmZ1bmN0aW9uIHNpdGVDbGFzcyh2YWx1ZSkgewogIGNvbnN0IHdvcmRzID0gY2xlYW4odmFsdWUpLnRvTG93ZXJDYXNlKCkucmVwbGFjZSgvW15hLXpdKy9nLCcgJykudHJpbSgpOwogIHJldHVybiBDTEFTU0VTLmZpbmQobmFtZSA9PiAoYCAke3dvcmRzfSBgKS5pbmNsdWRlcyhgICR7bmFtZS50b0xvd2VyQ2FzZSgpfSBgKSkgfHwgJyc7Cn0KZnVuY3Rpb24gYWdlQnVja2V0KHZhbHVlKSB7CiAgY29uc3QgdGV4dCA9IGNsZWFuKHZhbHVlKS50b0xvd2VyQ2FzZSgpLnJlcGxhY2UoL1vigJPigJRdL2csJy0nKTsKICBjb25zdCBudW1iZXJzID0gKHRleHQubWF0Y2goL1xkKyg/OlsuLF1cZCspPy9nKSB8fCBbXSkubWFwKHYgPT4gTnVtYmVyKHYucmVwbGFjZSgnLCcsJy4nKSkpOwogIGlmICghbnVtYmVycy5sZW5ndGgpIHJldHVybiAtMTsKICBjb25zdCBuID0gbnVtYmVyc1swXTsKICBpZiAodGV4dC5pbmNsdWRlcygnPCcpICYmIG4gPD0gMikgcmV0dXJuIDA7CiAgaWYgKCh0ZXh0LmluY2x1ZGVzKCc+JykgfHwgdGV4dC5pbmNsdWRlcygnbGViaWggZGFyaScpIHx8IHRleHQuaW5jbHVkZXMoJysnKSkgJiYgbiA+PSA3KSByZXR1cm4gMzsKICBpZiAobnVtYmVycy5sZW5ndGggPiAxICYmIC8tfFxidG9cYnxcYnNhbXBhaVxiLy50ZXN0KHRleHQpKSB7CiAgICBjb25zdCBlbmQgPSBudW1iZXJzWzFdOwogICAgaWYgKG4gPD0gMSAmJiBlbmQgPD0gMSkgcmV0dXJuIDA7CiAgICBpZiAobiA+PSAyICYmIGVuZCA8PSAzKSByZXR1cm4gMTsKICAgIGlmIChuID49IDQgJiYgZW5kIDw9IDcpIHJldHVybiAyOwogICAgcmV0dXJuIG4gPiA3ID8gMyA6IC0xOwogIH0KICByZXR1cm4gbiA8PSAxID8gMCA6IG4gPD0gMyA/IDEgOiBuIDw9IDcgPyAyIDogMzsKfQpmdW5jdGlvbiB0aWNrZXRLaW5kKHZhbHVlKSB7CiAgY29uc3QgbmFtZSA9IG5vcm0odmFsdWUpOwogIGlmIChbJ1ZJUCcsJ1ZJUEpBWUEnLCdWSVBOT05KQVlBJ10uaW5jbHVkZXMobmFtZSkpIHJldHVybiAnVklQJzsKICBpZiAoWydUUkFGRklDREVHJywnVFJBRkZJQ0RFR05BU0lPTkFMJ10uaW5jbHVkZXMobmFtZSkpIHJldHVybiAnVHJhZmZpYyBEZWcnOwogIGlmIChbJ0NUVCcsJ0NUVE5BU0lPTkFMJ10uaW5jbHVkZXMobmFtZSkpIHJldHVybiAnQ1RUJzsKICByZXR1cm4gJyc7Cn0KZnVuY3Rpb24gY2FzZUtleShraW5kLCB0dCwgc2l0ZSkgeyByZXR1cm4gSlNPTi5zdHJpbmdpZnkoW3RpY2tldEtpbmQoa2luZCkgfHwgY2xlYW4oa2luZCksY2xlYW4odHQpLnRvVXBwZXJDYXNlKCksY2xlYW4oc2l0ZSkudG9VcHBlckNhc2UoKV0pOyB9CmZ1bmN0aW9uIHBhcnNlQ3N2KHRleHQpIHsKICBjb25zdCBvdXRwdXQgPSBbXTsgbGV0IHJvdyA9IFtdLCBjZWxsID0gJycsIHF1b3RlZCA9IGZhbHNlOwogIGZvciAobGV0IGkgPSAwOyBpIDwgdGV4dC5sZW5ndGg7IGkrKykgewogICAgY29uc3QgYyA9IHRleHRbaV07CiAgICBpZiAoYyA9PT0gJyInKSB7CiAgICAgIGlmIChxdW90ZWQgJiYgdGV4dFtpICsgMV0gPT09ICciJykgeyBjZWxsICs9ICciJzsgaSsrOyB9CiAgICAgIGVsc2UgaWYgKHF1b3RlZCB8fCAhY2VsbCkgcXVvdGVkID0gIXF1b3RlZDsKICAgICAgZWxzZSBjZWxsICs9IGM7CiAgICB9IGVsc2UgaWYgKCFxdW90ZWQgJiYgKGMgPT09ICcsJyB8fCBjID09PSAnXG4nIHx8IGMgPT09ICdccicpKSB7CiAgICAgIHJvdy5wdXNoKGNlbGwpOyBjZWxsID0gJyc7CiAgICAgIGlmIChjICE9PSAnLCcpIHsgb3V0cHV0LnB1c2gocm93KTsgcm93ID0gW107IGlmIChjID09PSAnXHInICYmIHRleHRbaSArIDFdID09PSAnXG4nKSBpKys7IH0KICAgIH0gZWxzZSBjZWxsICs9IGM7CiAgfQogIGlmIChxdW90ZWQpIHRocm93IEVycm9yKCdDU1YgbWVtaWxpa2kga3V0aXAgeWFuZyBiZWx1bSBkaXR1dHVwLicpOwogIGlmIChyb3cubGVuZ3RoIHx8IGNlbGwpIG91dHB1dC5wdXNoKFsuLi5yb3csY2VsbF0pOwogIHJldHVybiBvdXRwdXQ7Cn0KZnVuY3Rpb24gbm9ybWFsaXplU291cmNlKG1hdHJpeCwgc291cmNlKSB7CiAgY29uc3QgcmVnaW9uRmllbGRzID0gc291cmNlLmtpbmQgPT09ICdWSVAnID8gWydSZWdpb24nLCdDaXJjbGUnLCdDaXJjZWwnLCdBcmVhJ10gOiBbJ0NpcmNsZScsJ0NpcmxlJywnQ2lyY2VsJywnUmVnaW9uJywnQXJlYSddOwogIGNvbnN0IHJlcXVpcmVkID0gW3R0RmllbGRzKHNvdXJjZSksc2l0ZUZpZWxkcyxzdGF0ZUZpZWxkcyxvd25lckZpZWxkc107CiAgaWYgKCFzb3VyY2UuZml4ZWQpIHJlcXVpcmVkLnB1c2gocmVnaW9uRmllbGRzKTsKICBjb25zdCBoZWFkZXIgPSBtYXRyaXguc2xpY2UoMCwzMCkuZmluZEluZGV4KHJvdyA9PiB7CiAgICBjb25zdCBuYW1lcyA9IHJvdy5tYXAobm9ybSk7CiAgICByZXR1cm4gcmVxdWlyZWQuZXZlcnkoZ3JvdXAgPT4gZ3JvdXAuc29tZShmaWVsZCA9PiBuYW1lcy5pbmNsdWRlcyhub3JtKGZpZWxkKSkpKTsKICB9KTsKICBpZiAoaGVhZGVyIDwgMCkgdGhyb3cgRXJyb3IoYCR7c291cmNlLm5hbWV9OiBoZWFkZXIgVFQsIFNpdGUgSUQsIHN0YXR1cywgUElDIGF0YXUgY2lyY2xlIHRpZGFrIGRpa2VuYWxpLmApOwogIGNvbnN0IGNvbHVtbnMgPSBtYXRyaXhbaGVhZGVyXS5tYXAobm9ybSk7CiAgY29uc3QgcmVzdWx0cyA9IFtdOwogIGZvciAoY29uc3QgdmFsdWVzIG9mIG1hdHJpeC5zbGljZShoZWFkZXIgKyAxKSkgewogICAgY29uc3Qgcm93ID0gT2JqZWN0LmNyZWF0ZShudWxsKTsKICAgIGNvbHVtbnMuZm9yRWFjaCgobmFtZSxpKSA9PiB7IGlmIChuYW1lICYmICFjbGVhbihyb3dbbmFtZV0pKSByb3dbbmFtZV0gPSB2YWx1ZXNbaV07IH0pOwogICAgY29uc3Qgc2l0ZSA9IHBpY2socm93LC4uLnNpdGVGaWVsZHMpLCB0dCA9IHBpY2socm93LC4uLnR0RmllbGRzKHNvdXJjZSkpOwogICAgaWYgKCFzaXRlIHx8ICF0dCB8fCAvXlst4oCT4oCUXSQvLnRlc3Qoc2l0ZSkgfHwgL15bLeKAk+KAlF0kLy50ZXN0KHR0KSkgY29udGludWU7CiAgICBjb25zdCBjaXJjbGUgPSBzb3VyY2UuZml4ZWQgfHwgY2lyY2xlTWFwW25vcm0ocGljayhyb3csLi4ucmVnaW9uRmllbGRzKSldIHx8ICcnOwogICAgY29uc3Qgc3RhdHVzID0gcGljayhyb3csLi4uc3RhdGVGaWVsZHMpLCBvd25lciA9IHBpY2socm93LC4uLm93bmVyRmllbGRzKTsKICAgIGNvbnN0IGFnZSA9IHNvdXJjZS5raW5kID09PSAnVklQJyA/IHBpY2socm93LCdDYXRlZ29yeSBBZ2luZycsJ0FnaW5nIENhdGVnb3J5JykgOiBwaWNrKHJvdywnQWdpbmcnLCdBZ2luZyBEYXlzJywnQWdlIERheXMnLCdEYXlzJyk7CiAgICBjb25zdCB0eXBlID0gc291cmNlLmtpbmQgPT09ICdUcmFmZmljIERlZycgPyBwaWNrKHJvdywnVHlwZScsJ1NpdGUgQ2xhc3MnLCdDbGFzcycsJ1NpdGUgVHlwZScpIDogJyc7CiAgICByZXN1bHRzLnB1c2goe2tleTpjYXNlS2V5KHNvdXJjZS5raW5kLHR0LHNpdGUpLCBraW5kOnNvdXJjZS5raW5kLCBzb3VyY2U6c291cmNlLm5hbWUsIGNpcmNsZSwgc3RhdHVzLCBvd25lciwgc2l0ZSwgdHQsCiAgICAgIG9wZW46L15PUEVOJC9pLnRlc3Qoc3RhdHVzKSwgY2xvc2VkOi9eKENMT1NFRHxDTE9TRXxSRVNPTFZFRHxDT01QTEVURUR8VElDS0VUIENMT1NFRHxUVCBDTE9TRUR8V08gQ0xPU0VEKSQvaS50ZXN0KHN0YXR1cyksCiAgICAgIGZzbzovXGJGU09cYi9pLnRlc3Qob3duZXIpLAogICAgICBuYW1lOnBpY2socm93LCdTaXRlIE5hbWUnLCdTaXRlbmFtZScsJ05hbWEgU2l0ZScsJ05hbWUgU2l0ZScpLAogICAgICBmaW5kaW5nOnNvdXJjZS5raW5kID09PSAnVHJhZmZpYyBEZWcnID8gcGljayhyb3csJ1JlbWFya3MnLCdSZW1hcmsnLCdGaW5kaW5nJykgOiBwaWNrKHJvdywnRm91bmRpbmcnLCdGaW5kaW5nJywnRmluZGluZ3MnKSwKICAgICAgcmNhOnNvdXJjZS5raW5kID09PSAnVHJhZmZpYyBEZWcnID8gcGljayhyb3csJ1JDQScsJ1N1c3BlY3QgUkNBJywnUkNBIENhdGVnb3J5JykgOiBwaWNrKHJvdywnUkNBIENhdGVnb3J5JywnQ2F0ZWdvcnkgUkNBJywnU3VzcGVjdCBSQ0EnLCdSQ0EnKSwKICAgICAgaGlzdG9yeTpzb3VyY2Uua2luZCA9PT0gJ1ZJUCcgPyBwaWNrKHJvdywnVGltZSBQZXJpb2RlJywnVGltZSBQZXJpb2QnLCdQcm9ncmVzcyBIaXN0b3J5JywnVGltZSBQZXJpb2RzJykgOiAnJywKICAgICAgYWdlLCBidWNrZXQ6YWdlQnVja2V0KGFnZSksIHR5cGUsIGNsczpzaXRlQ2xhc3ModHlwZSkKICAgIH0pOwogIH0KICByZXR1cm4gcmVzdWx0czsKfQpmdW5jdGlvbiBhY3RpdmVUaWNrZXRzKHJvd3MpIHsgcmV0dXJuIEFycmF5LmZyb20obmV3IE1hcChyb3dzLmZpbHRlcihyb3cgPT4gcm93Lm9wZW4gJiYgcm93LmZzbyAmJiBDSVJDTEVTLmluY2x1ZGVzKHJvdy5jaXJjbGUpKS5tYXAocm93ID0+IFtyb3cua2V5LHJvd10pKS52YWx1ZXMoKSk7IH0K</script>
+<script>const SOURCES = [
+  {id:0, name:'VIP JAYA', kind:'VIP', fixed:'JAYA'},
+  {id:1007990465, name:'VIP NON JAYA', kind:'VIP'},
+  {id:1231588137, name:'Traffic Deg', kind:'Traffic Deg'},
+  {id:566183836, name:'CTT', kind:'CTT'}
+];
+const CIRCLES = ['JAYA','JAVA','KSMP','SMTR'];
+const KINDS = ['VIP','Traffic Deg','CTT'];
+const CLASSES = ['Very High','High','Medium','Low'];
+const clean = value => String(value === null || value === undefined ? '' : value).trim();
+const norm = value => clean(value).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const exact = (row, ...names) => names.find(name => row[norm(name)] !== undefined && clean(row[norm(name)]) !== '') || '';
+const pick = (row, ...names) => clean(row[norm(exact(row,...names))]);
+const ttFields = source => source.kind === 'VIP' ? ['WO','WO Number','WO ID','No WO','Work Order'] : source.kind === 'CTT' ? ['TTFSO','TT FSO','TT To FSO','TT Number FSO'] : ['TT/WO','TT WO','TT','WO','TT Number'];
+const siteFields = ['Site ID','SiteID','Site Code','ID Site','Site'];
+const stateFields = ['Status','Status TT','TT Status','WO Status','Ticket Status','Status Ticket','Status WO','Status Case','Case Status','CTT Status','Traffic Status','Status Eskalasi','Status FSO','TT FSO Status','Status TT FSO','Open/Closed'];
+const ownerFields = ['Escalate to','Escalated to','Escalation to','Escalate to PIC','PIC Escalate to','Escalate','Escalation','PIC','PIC FSO','PIC Escalation','Assign to','Assigned to','Assignment','Assignee','Owner','Current PIC','Current Owner','Team'];
+const circleMap = {JAYA:'JAYA',JAKARTARAYA:'JAYA',JAKARTA:'JAYA',JAVA:'JAVA',JAWA:'JAVA',KSMP:'KSMP',KALISUMAPA:'KSMP',KALIMANTANSULAWESIMAPAPUA:'KSMP',SMTR:'SMTR',SUMATERA:'SMTR',SUMATRA:'SMTR'};
+function siteClass(value) {
+  const words = clean(value).toLowerCase().replace(/[^a-z]+/g,' ').trim();
+  return CLASSES.find(name => (` ${words} `).includes(` ${name.toLowerCase()} `)) || '';
+}
+function ageBucket(value) {
+  const text = clean(value).toLowerCase().replace(/[–—]/g,'-');
+  const numbers = (text.match(/\d+(?:[.,]\d+)?/g) || []).map(v => Number(v.replace(',','.')));
+  if (!numbers.length) return -1;
+  const n = numbers[0];
+  if (text.includes('<') && n <= 2) return 0;
+  if ((text.includes('>') || text.includes('lebih dari') || text.includes('+')) && n >= 7) return 3;
+  if (numbers.length > 1 && /-|\bto\b|\bsampai\b/.test(text)) {
+    const end = numbers[1];
+    if (n <= 1 && end <= 1) return 0;
+    if (n >= 2 && end <= 3) return 1;
+    if (n >= 4 && end <= 7) return 2;
+    return n > 7 ? 3 : -1;
+  }
+  return n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3;
+}
+function ticketKind(value) {
+  const name = norm(value);
+  if (['VIP','VIPJAYA','VIPNONJAYA'].includes(name)) return 'VIP';
+  if (['TRAFFICDEG','TRAFFICDEGNASIONAL'].includes(name)) return 'Traffic Deg';
+  if (['CTT','CTTNASIONAL'].includes(name)) return 'CTT';
+  return '';
+}
+function caseKey(kind, tt, site) { return JSON.stringify([ticketKind(kind) || clean(kind),clean(tt).toUpperCase(),clean(site).toUpperCase()]); }
+function parseCsv(text) {
+  const output = []; let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (quoted || !cell) quoted = !quoted;
+      else cell += c;
+    } else if (!quoted && (c === ',' || c === '\n' || c === '\r')) {
+      row.push(cell); cell = '';
+      if (c !== ',') { output.push(row); row = []; if (c === '\r' && text[i + 1] === '\n') i++; }
+    } else cell += c;
+  }
+  if (quoted) throw Error('CSV memiliki kutip yang belum ditutup.');
+  if (row.length || cell) output.push([...row,cell]);
+  return output;
+}
+function normalizeSource(matrix, source) {
+  const regionFields = source.kind === 'VIP' ? ['Region','Circle','Circel','Area'] : ['Circle','Cirle','Circel','Region','Area'];
+  const required = [ttFields(source),siteFields,stateFields,ownerFields];
+  if (!source.fixed) required.push(regionFields);
+  const header = matrix.slice(0,30).findIndex(row => {
+    const names = row.map(norm);
+    return required.every(group => group.some(field => names.includes(norm(field))));
+  });
+  if (header < 0) throw Error(`${source.name}: header TT, Site ID, status, PIC atau circle tidak dikenali.`);
+  const columns = matrix[header].map(norm);
+  const results = [];
+  for (const values of matrix.slice(header + 1)) {
+    const row = Object.create(null);
+    columns.forEach((name,i) => { if (name && !clean(row[name])) row[name] = values[i]; });
+    const site = pick(row,...siteFields), tt = pick(row,...ttFields(source));
+    if (!site || !tt || /^[-–—]$/.test(site) || /^[-–—]$/.test(tt)) continue;
+    const circle = source.fixed || circleMap[norm(pick(row,...regionFields))] || '';
+    const status = pick(row,...stateFields), owner = pick(row,...ownerFields);
+    const age = source.kind === 'VIP' ? pick(row,'Category Aging','Aging Category') : pick(row,'Aging','Aging Days','Age Days','Days');
+    const type = source.kind === 'Traffic Deg' ? pick(row,'Type','Site Class','Class','Site Type') : '';
+    results.push({key:caseKey(source.kind,tt,site), kind:source.kind, source:source.name, circle, status, owner, site, tt,
+      open:/^OPEN$/i.test(status), closed:/^(CLOSED|CLOSE|RESOLVED|COMPLETED|TICKET CLOSED|TT CLOSED|WO CLOSED)$/i.test(status),
+      fso:/\bFSO\b/i.test(owner),
+      name:pick(row,'Site Name','Sitename','Nama Site','Name Site'),
+      finding:source.kind === 'Traffic Deg' ? pick(row,'Remarks','Remark','Finding') : pick(row,'Founding','Finding','Findings'),
+      rca:source.kind === 'Traffic Deg' ? pick(row,'RCA','Suspect RCA','RCA Category') : pick(row,'RCA Category','Category RCA','Suspect RCA','RCA'),
+      history:source.kind === 'VIP' ? pick(row,'Time Periode','Time Period','Progress History','Time Periods') : '',
+      age, bucket:ageBucket(age), type, cls:siteClass(type)
+    });
+  }
+  return results;
+}
+function activeTickets(rows) { return Array.from(new Map(rows.filter(row => row.open && row.fso && CIRCLES.includes(row.circle)).map(row => [row.key,row])).values()); }
+
+const PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQn0cETv50tOQoSg72YlLMuB0VGw7yf7twG4J3mtZOabrfDsdjlzsqZayZCP4fLKtsq59nqVrYHk-nZ/pub';
+// Administrator dapat mengisi URL /exec di sini sebelum mengunggah index.html.
+const DEFAULT_ENDPOINT = '';
+const NAMES = {JAYA:'Jakarta Raya',JAVA:'Jawa',KSMP:'Kalisumapa',SMTR:'Sumatera'};
+const BUCKETS = ['≤ 1 hari','2–3 hari','4–7 hari','> 7 hari'];
+const PAGE_SIZE = 12;
+const $ = id => document.getElementById(id);
+const html = value => String(value ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const display = value => html(value || '—');
+const paths = {
+  signal:'<path d="M3 19h18M5 15v-3m5 3V8m5 7V5m5 10V3"/>', pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  settings:'<path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/>', inbox:'<path d="M20 16H8l-4 4V5h16z"/><path d="M8 9h8m-8 3h5"/>',
+  chat:'<path d="M20 14a3 3 0 0 1-3 3H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8m-8 3h4"/>',
+  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',refresh:'<path d="M20 7v5h-5M4 17v-5h5m-4-1a7 7 0 0 1 12-4l3 4M4 13l3 4a7 7 0 0 0 12-4"/>',
+  ticket:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 8v1m0 2v2m0 2v1"/>',traffic:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',ctt:'<path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',alert:'<path d="m12 4 9 16H3zM12 9v5m0 3v.1"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>', edit:'<path d="m14 5 5 5M4 20l5-1L20 8l-4-4L5 15z"/>', left:'<path d="m14 6-6 6 6 6"/>',right:'<path d="m10 6 6 6-6 6"/>', image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 3 4-5 4 5"/>'
+};
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
+document.querySelectorAll('[data-i]').forEach(el => el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)));
+const time = (ms, withDate = false) => new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',...(withDate ? {day:'numeric',month:'short'} : {}),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ms).replace('.',':');
+const updateTime = ms => {const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(ms); const get = k => parts.find(p => p.type === k).value; return `${Number(get('day'))}/${Number(get('month'))}/${get('year')} ${get('hour')}:${get('minute')}`;};
+let endpoint = localStorage.getItem('fso-endpoint') || DEFAULT_ENDPOINT;
+let author = localStorage.getItem('fso-author') || '';
+let connection = null, bridge = null, loadVersion = 0, loading = false, toastTimer;
+let circle = '', kind = 'VIP', query = '', classes = new Set(), page = 1;
+let mode = 'public', rows = [], failures = [], loadedAt = 0;
+let demoRole = 'FSO', current = null, threads = [], messages = [], replyId = '', imageChoice = null, imageCache = new Map(), drawerVersion = 0, threadRevision = 0, showingProgress = '';
+const pending = new Map(), demoProgress = new Map(), demoMessages = new Map(), demoImages = new Map();
+const tabIcons = ['ticket','traffic','ctt'];
+const role = () => mode === 'demo' ? demoRole : connection?.role;
+const canWrite = () => mode === 'demo' || !!connection;
+const wordTime = ms => time(ms,true) + ' WIB';
+function toast(message) {
+  $('toast').textContent = message; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true,4000);
+}
+function makeDemo() {
+  const locations = ['Cendana','Merpati','Beringin','Kencana','Jati','Tanjung','Purnama','Sentosa','Cempaka','Anggrek','Nusantara','Diponegoro','Melati','Waringin','Pandan','Semeru'];
+  const findings = ['Intermittent packet loss pada jalur transmisi','Alarm VSWR sektor 2, menunggu pengecekan feeder','Degradasi throughput pada jam sibuk','Link MW flapping dan latency tinggi','Kualitas uplink turun, verifikasi perangkat RRU','Alarm daya DC pada kabinet utama','Availability rendah pada sektor 1','Drop trafik setelah perubahan parameter','Redaman fiber meningkat pada sisi remote'];
+  const rcas = ['Transport','RF / Antena','Kapasitas','Transmisi','Hardware','Power','Kinerja Sel','Konfigurasi','Fiber Optik'];
+  return CIRCLES.flatMap((c,ci) => KINDS.flatMap((k,ki) => Array.from({length:ki===0?15-ci:ki===1?20-ci:8+ci},(_,i) => {
+    const site = `SIM-${c}-${String(101+i).padStart(3,'0')}`, tt = `${['WO','TD','CTT'][ki]}-DEMO-${8401 + ci*1000 + ki*100 + i}`;
+    const days = [1,2,4,9,1,3,5,8,1,2,7,12,3,4,1,6,2,5,1,8][i], index = (i+ci+ki)%findings.length;
+    return {key:caseKey(k,tt,site),circle:c,kind:k,site,tt,name:`${locations[i%locations.length]} ${i>15?'Barat':'-'+(i%3+1)}`,source:k==='VIP'?(c==='JAYA'?'VIP JAYA':'VIP NON JAYA'):k,status:'OPEN',owner:i%5?'FSO':'Helpdesk / FSO',open:true,fso:true,finding:findings[index],rca:rcas[index],age:k==='VIP'?['1 Day','2–3 Days','4–7 Days','>7 Days'][ageBucket(days)]:String(days),bucket:ageBucket(days),type:k==='Traffic Deg'?CLASSES[i%4]:'',cls:k==='Traffic Deg'?CLASSES[i%4]:'',history:k==='VIP'?'1/12/2026 08:20 : WO diteruskan ke tim area.\n1/12/2026 09:15 : Tim NOC menunggu hasil pengecekan lapangan.':''};
+  })));
+}
+function addDemoChat() {
+  if (demoMessages.size) return;
+  const samples = [rows.find(t => t.circle==='JAYA'),rows.find(t => t.circle==='SMTR' && t.kind==='Traffic Deg')];
+  samples.forEach((t,i) => {
+    const first = {id:crypto.randomUUID(),time:Date.now()-600000*(i+1),role:'FSO',author:`Tim ${t.circle}`,text:i?'Mohon cek indikasi loss di jalur backhaul.':'Mohon bantu cek alarm dari sisi NOC. Tim sedang menuju lokasi.',reply:'',hasImage:false};
+    demoMessages.set(t.key,[first]);
+    if (i) demoMessages.get(t.key).push({id:crypto.randomUUID(),time:Date.now()-600000,role:'HELPDESK',author:'Helpdesk Demo',text:'Alarm sedang diverifikasi. Kami pantau dari sisi transport.',reply:first.id,hasImage:false});
+  });
+}
+function setMode(next) {
+  if (next === mode) return;
+  mode = next; ++loadVersion; loading = false; rows = []; failures = []; loadedAt = 0;
+  current = null; threads = []; messages = []; imageCache.clear(); drawerVersion++;
+  $('drawer').close(); $('details').close(); $('progress').close();
+  if (next === 'demo') { rows = makeDemo(); loadedAt = Date.now(); addDemoChat(); }
+  if (connection && connection.role !== 'HELPDESK' && next !== 'demo') circle = connection.role;
+  page = 1; render();
+  if (circle && next !== 'demo') refresh();
+  if (role() === 'HELPDESK') refreshInbox();
+}
+function chooseCircle(next) {
+  if (!CIRCLES.includes(next) || (connection && mode !== 'demo' && connection.role !== 'HELPDESK' && connection.role !== next)) return;
+  circle = next; page = 1; render();
+  if (!loading && !loadedAt && mode !== 'demo') refresh();
+}
+function selectKind(next) { if (!KINDS.includes(next)) return; kind = next; page = 1; render(); }
+function selectedRows() { return rows.filter(t => t.circle === circle && t.kind === kind); }
+function visibleRows() {
+  const q = clean(query).toLowerCase();
+  return selectedRows().filter(t => (kind !== 'Traffic Deg' || !classes.size || classes.has(t.cls)) && (!q || [t.site,t.tt,t.name,t.finding,t.rca,t.type].some(x => x.toLowerCase().includes(q))));
+}
+function sourceFailures() {
+  return failures.filter(f => SOURCES.some(s => s.name === f.name && s.kind === kind && (kind !== 'VIP' || (circle === 'JAYA' ? s.fixed === 'JAYA' : !s.fixed))));
+}
+async function refresh() {
+  if (mode === 'demo') { loadedAt = Date.now(); render(); return; }
+  if (loading) return;
+  const version = ++loadVersion;
+  loading = true; render();
+  try {
+    if (connection) {
+      const result = await api('tickets');
+      if (version !== loadVersion) return;
+      const failed = new Set(result.failures.map(f => f.name));
+      rows = [...rows.filter(t => failed.has(t.source)),...result.rows]; failures = result.failures;
+      if (failures.length < SOURCES.length) loadedAt = Date.now();
+    } else {
+      const results = await Promise.allSettled(SOURCES.map(async source => {
+        const response = await fetch(`${PUB}?gid=${source.id}&single=true&output=csv`,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+        if (!response.ok) throw Error(`HTTP ${response.status}`);
+        const raw = await response.text();
+        if (/^\s*<(?:!doctype|html)/i.test(raw)) throw Error('Google mengembalikan halaman, bukan CSV.');
+        return activeTickets(normalizeSource(parseCsv(raw),source));
+      }));
+      if (version !== loadVersion) return;
+      const fresh = [], issues = [];
+      results.forEach((r,i) => {
+        const name = SOURCES[i].name;
+        if (r.status === 'fulfilled') fresh.push(...r.value);
+        else { issues.push({name,message:r.reason.message}); fresh.push(...rows.filter(t => t.source === name)); }
+      });
+      rows = activeTickets(fresh); failures = issues;
+      if (issues.length < SOURCES.length) loadedAt = Date.now();
+    }
+  } catch (error) {
+    if (version === loadVersion) failures = SOURCES.map(s => ({name:s.name,message:error.message}));
+  } finally { if (version === loadVersion) { loading = false; render(); } }
+}
+function render() {
+  const available = connection && mode !== 'demo' && connection.role !== 'HELPDESK' ? [connection.role] : CIRCLES;
+  $('circles').innerHTML = available.map(c => `<button type="button" class="circle" aria-current="${circle===c}" data-act="circle" data-value="${c}">${icon('pin')} ${c}<span class="dot"></span></button>`).join('');
+  $('railStatus').innerHTML = `${mode === 'demo' ? 'Mode demo' : connection ? (role()==='HELPDESK'?'Helpdesk terhubung':'FSO terhubung') : 'Mode baca'}<small>Tracker Nasional</small>`;
+  $('workspace').hidden = !circle;
+  $('intro').classList.toggle('introgate',!circle);
+  const demoLink = mode === 'demo' ? `<button type="button" class="welcomelink" data-act="leaveDemo">Kembali ke tracker</button>` : `<button type="button" class="welcomelink" data-act="demo">Coba dengan data demo</button>`;
+  $('intro').innerHTML = circle
+    ? `<div class="introbody"><div class="eyebrow">${icon('signal')} ${mode === 'demo' ? 'SIMULASI · ' : ''}Operasi lapangan</div><h1>Dashboard FSO</h1><p>Circle <strong>${circle}</strong> · ${NAMES[circle]}</p><label class="picker"><select id="mobileCircle" aria-label="Pilih circle">${available.map(c=>`<option ${c===circle?'selected':''}>${c}</option>`).join('')}</select></label></div>`
+    : `<div class="introbody"><div class="eyebrow">${icon('signal')} Operasi lapangan</div><h1>Dashboard FSO</h1><p>Pilih circle untuk melihat tiket terbuka di wilayah Anda.</p><div class="introchoices">${available.map(c=>`<button type="button" class="btn" data-act="circle" data-value="${c}">${c}</button>`).join('')}</div>${demoLink}</div>`;
+  renderBadge();
+  if (!circle) return;
+  const scoped = selectedRows(), trouble = sourceFailures();
+  const label = kind === 'VIP' ? (circle === 'JAYA' ? 'VIP JAYA' : 'VIP NON JAYA') : kind;
+  $('summaryScope').textContent = `${label} · Circle ${circle}${kind === 'Traffic Deg' && classes.size ? ' · KPI semua kelas' : ''}`;
+  const stats = [scoped.length,...BUCKETS.map((_,i)=>scoped.filter(t=>t.bucket===i).length)];
+  const unknown = scoped.filter(t=>t.bucket<0).length;
+  $('kpis').innerHTML = ['TT terbuka',...BUCKETS].map((x,i) => `<article class="kpi ${i===4?'urgent':''}"><span class="klabel">${x}</span><strong>${trouble.length || loading && !loadedAt ? '—' : stats[i]}</strong><span class="kicon">${icon(i===0?'ticket':i===4?'alert':'clock')}</span></article>`).join('');
+  let classSummary = $('classSummary');
+  if (!classSummary) { classSummary = document.createElement('div'); classSummary.id = 'classSummary'; classSummary.className = 'classes'; $('kpis').after(classSummary); }
+  classSummary.hidden = kind !== 'Traffic Deg' && !unknown;
+  classSummary.innerHTML = (kind === 'Traffic Deg' ? CLASSES.slice(0,3).map(c=>`<span class="classstat">${c}<strong>${trouble.length || loading && !loadedAt ? '—' : scoped.filter(t=>t.cls===c).length}</strong></span>`).join('') : '') + (unknown ? `<span class="classstat">Aging tak dikenal<strong>${unknown}</strong></span>` : '');
+  const stamp = $('sourceStamp');
+  stamp.classList.toggle('warn',!!trouble.length || !loadedAt);
+  stamp.innerHTML = `<i></i>${mode==='demo'?'Data demo':loading?'Memuat tracker…':trouble.length?'Sumber perlu diperiksa':loadedAt?'Sinkron '+time(loadedAt)+' WIB':'Menunggu tracker'}`;
+  $('tabs').innerHTML = KINDS.map((k,i)=>`<button type="button" id="tab-${i}" class="tab" role="tab" aria-controls="results" aria-selected="${kind===k}" tabindex="${kind===k?0:-1}" data-act="tab" data-value="${k}">${icon(tabIcons[i])}${k}</button>`).join('');
+  $('results').setAttribute('aria-labelledby',`tab-${KINDS.indexOf(kind)}`);
+  $('filters').hidden = kind !== 'Traffic Deg';
+  $('filters').innerHTML = kind === 'Traffic Deg' ? `<span class="filterlabel">Site class</span><button type="button" class="filterchip" aria-pressed="${!classes.size}" data-act="class" data-value="all">Semua</button>${CLASSES.map(x=>`<button type="button" class="filterchip" aria-pressed="${classes.has(x)}" data-act="class" data-value="${x}">${x}</button>`).join('')}` : '';
+  $('sourceWarning').hidden = !trouble.length;
+  $('sourceWarning').innerHTML = trouble.length ? `Sumber ${trouble.map(f=>html(f.name)).join(', ')} belum dapat dimuat.${scoped.length?' Data terakhir masih ditampilkan.':''} <button class="linkbtn" type="button" data-act="settings">Lihat koneksi</button>${mode==='public'?' · <button class="linkbtn" type="button" data-act="demo">Coba demo</button>':''}` : '';
+  $('sourceWarning').title = trouble.map(f=>`${f.name} — ${f.message}`).join('\n');
+  renderTable();
+}
+const columns = () => [ ['Site ID','site'],['Site Name','name'],['TT','tt'],['Finding','finding'],['Aging','age'],['Suspect RCA','rca'],...(kind==='Traffic Deg'?[['Type','type']]:[]) ];
+function ageLabel(t) { return t.age && t.kind!=='VIP' && /^\d+(?:[.,]\d+)?$/.test(t.age) ? `${t.age} hari` : t.age; }
+function renderTable() {
+  const filtered = visibleRows(), total = filtered.length, pages = Math.max(1,Math.ceil(total/PAGE_SIZE));
+  page = Math.min(page,pages);
+  const start = (page-1)*PAGE_SIZE, subset = filtered.slice(start,start+PAGE_SIZE);
+  $('tableHead').innerHTML = `<tr>${columns().map(([label])=>`<th scope="col">${label}</th>`).join('')}<th scope="col">Aksi</th></tr>`;
+  $('tableBody').innerHTML = subset.length ? subset.map(t => {
+    const key = html(t.key), style = t.bucket===3?'red':t.bucket===2?'amber':t.bucket===0?'good':'';
+    const typeStyle = t.cls==='Very High'?'red':t.cls==='High'?'amber':t.cls==='Medium'?'medium':'';
+    return `<tr data-row="${key}"><td class="siteid">${display(t.site)}</td><td class="site"><span class="celltext">${display(t.name)}</span></td><td class="tt"><button type="button" class="linkbtn" data-act="detail" data-value="${key}" title="${html(t.tt)}">${display(t.tt)}</button></td><td class="site-finding"><span class="celltext">${display(t.finding)}</span></td><td class="site-aging"><span class="pill ${style}">${display(ageLabel(t))}</span></td><td class="site-rca"><span class="celltext">${display(t.rca)}</span></td>${kind==='Traffic Deg'?`<td class="site-type"><span class="pill ${typeStyle}">${display(t.type)}</span></td>`:''}<td class="site-actions"><div class="rowactions"><button type="button" class="btn soft" data-act="progress" data-value="${key}" title="Update progres ${html(t.tt)}">${icon('edit')} Update Progress</button><button type="button" class="btn icon" data-act="chat" data-value="${key}" aria-label="Chat Helpdesk untuk ${html(t.tt)}" title="Chat Helpdesk">${icon('chat')}</button></div></td></tr>`;
+  }).join('') : `<tr><td colspan="${columns().length+1}" class="empty">${icon(loading?'refresh':sourceFailures().length?'alert':'ticket')}<strong>${loading?'Memuat tiket…':sourceFailures().length?'Data tracker belum tersedia':query || classes.size && kind==='Traffic Deg'?'Tidak ada tiket yang cocok':'Tidak ada TT terbuka ke FSO'}</strong>${loading?'':sourceFailures().length?'Periksa pengaturan koneksi atau muat ulang.':query || classes.size && kind==='Traffic Deg'?'Coba kata kunci atau filter lainnya.':`Circle ${circle} · ${kind}`}</td></tr>`;
+  $('count').textContent = total ? `${start+1}–${start+subset.length} dari ${total} tiket` : '0 tiket ditampilkan';
+  $('pager').innerHTML = `<button type="button" class="btn icon" data-act="page" data-value="-1" aria-label="Halaman sebelumnya" ${page<=1?'disabled':''}>${icon('left')}</button><span>${page} / ${pages}</span><button type="button" class="btn icon" data-act="page" data-value="1" aria-label="Halaman berikutnya" ${page>=pages?'disabled':''}>${icon('right')}</button>`;
+  $('export').disabled = !total;
+}
+function exportCsv() {
+  const data = visibleRows(); if (!data.length) return;
+  const pts = columns(), cell = value => { const text = String(value ?? ''); return '"' + (/^[\s\uFEFF]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text) ? "'" : '') + text.replace(/"/g,'""') + '"'; };
+  const lines = [pts.map(([label])=>label),...data.map(t=>pts.map(([,field])=>field==='age'?ageLabel(t):t[field]))];
+  download('\ufeff'+lines.map(r=>r.map(cell).join(',')).join('\r\n'),`FSO-${circle}-${kind.replace(' ','-')}-${new Date().toISOString().slice(0,10)}.csv`,'text/csv;charset=utf-8');
+  toast(`${data.length} tiket diekspor.`);
+}
+function download(data,name,mime) {
+  const url = URL.createObjectURL(new Blob([data],{type:mime})), link = document.createElement('a');
+  link.href = url; link.download = name; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function head(title,subtitle='',back=false) {
+  return `<header class="modalhead"><div>${back?`<button type="button" class="msgbutton" data-act="inbox">${icon('left')} Kembali ke inbox</button>`:''}<h2>${html(title)}</h2>${subtitle?`<p>${html(subtitle)}</p>`:''}</div><button type="button" class="btn icon" data-act="close" aria-label="Tutup">${icon('close')}</button></header>`;
+}
+function show(dialog) {
+  dialog.setAttribute('aria-label',dialog.querySelector('h2').textContent);
+  if (!dialog.open) dialog.showModal();
+}
+function findTicket(key) { return rows.find(t => t.key === key); }
+function detail(ticket) {
+  const pane = $('details'), key = html(ticket.key);
+  const fields = [['Site ID',ticket.site],['Site Name',ticket.name],['TT',ticket.tt],['Aging',ageLabel(ticket)],['Suspect RCA',ticket.rca],['Status',ticket.status],['Escalate to',ticket.owner],['Circle',ticket.circle],...(ticket.kind==='Traffic Deg'?[['Type',ticket.type]]:[])];
+  pane.innerHTML = `${head('Detail tiket',`${ticket.source} · ${ticket.tt}`)}<div class="modalbody"><div class="detailsgrid">${fields.map(([k,v])=>`<div class="detailbox"><span>${k}</span><strong>${display(v)}</strong></div>`).join('')}</div><section class="historybox"><strong>Finding</strong><p>${display(ticket.finding)}</p></section>${ticket.kind==='VIP'?`<section class="historybox"><strong>Progress History · Tracker VIP</strong><p>${display(ticket.history)}</p></section>`:''}<div class="modfoot"><button type="button" class="btn soft" data-act="chat" data-value="${key}">${icon('chat')} Chat Helpdesk</button><button type="button" class="btn primary" data-act="progress" data-value="${key}">${icon('edit')} Update Progress</button></div></div>`;
+  show(pane);
+}
+async function progress(ticket) {
+  $('details').close();
+  if (!canWrite()) { settings('Hubungkan Apps Script untuk menyimpan progres ke tab Respond.'); return; }
+  const box = $('progress'); showingProgress = ticket.key;
+  box.innerHTML = `${head('Update Progress',`${ticket.tt} · ${ticket.site} · ${ticket.name}`)}<form id="progressForm" class="modalbody"><section class="historybox"><strong>Riwayat progres FSO</strong><p id="progressLog">Memuat…</p></section><label class="field"><span>Progres terbaru</span><textarea id="progressText" maxlength="1800" required placeholder="Tulis hasil pengecekan atau tindak lanjut…"></textarea></label><p class="help">Tanggal dan jam WIB ditambahkan saat progres disimpan.</p><p class="formerror" role="alert" id="progressError"></p><div class="modfoot"><button type="button" class="btn" data-act="close">Batal</button><button type="submit" class="btn primary">Simpan progres</button></div></form>`;
+  show(box);
+  let lastText, id;
+  $('progressForm').addEventListener('submit',async event => {
+    event.preventDefault();
+    const text = clean($('progressText').value), button = event.submitter;
+    if (!text) { $('progressError').textContent = 'Isi progres terlebih dahulu.'; return; }
+    if (lastText !== text) { lastText = text; id = crypto.randomUUID(); }
+    button.disabled = true; $('progressError').textContent = '';
+    const form = event.currentTarget;
+    try {
+      if (mode === 'demo') {
+        const old = demoProgress.get(ticket.key), line = `${updateTime(Date.now())} : ${text}`;
+        demoProgress.set(ticket.key,old ? `${old}\n${line}` : line);
+      } else await api('progress',{key:ticket.key,text,requestId:id});
+      if (form.isConnected && box.open) box.close();
+      toast(mode==='demo'?'Progres demo tersimpan.':'Progres tersimpan ke Respond.');
+    } catch (error) { if (form.isConnected) $('progressError').textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+  const log = $('progressLog');
+  try {
+    const history = mode==='demo' ? demoProgress.get(ticket.key) : (await api('progressRead',{key:ticket.key})).progress;
+    if (showingProgress === ticket.key) log.textContent = history || 'Belum ada progres FSO.';
+  } catch (error) { log.textContent = error.message; }
+}
+function validEndpoint(value) { return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(value); }
+function stopBridge() {
+  if (bridge?.reject) bridge.reject(Error('Koneksi diganti.'));
+  for (const task of pending.values()) { clearTimeout(task.timer); task.reject(Error('Koneksi diganti.')); }
+  pending.clear(); connection = null; bridge = null; $('bridge').removeAttribute('src');
+}
+window.addEventListener('message',event => {
+  const data = event.data;
+  if (!bridge || !data || data.channel !== bridge.channel) return;
+  if (!/^https:\/\/(?:script\.google\.com|[a-z0-9-]+\.googleusercontent\.com)$/i.test(event.origin)) return;
+  if (data.ready === true && !bridge.source && event.source && event.source !== window) {
+    bridge.source = event.source; bridge.origin = event.origin; bridge.resolve(); return;
+  }
+  if (event.source !== bridge.source || event.origin !== bridge.origin || !pending.has(data.id)) return;
+  const task = pending.get(data.id); pending.delete(data.id); clearTimeout(task.timer);
+  if (data.result?.ok) task.resolve(data.result);
+  else task.reject(Error(data.result?.error || 'Respons Apps Script tidak valid.'));
+});
+function openBridge(url) {
+  return new Promise((resolve,reject) => {
+    const channel = crypto.randomUUID();
+    const timer = setTimeout(()=>reject(Error('Apps Script tidak menjawab. Periksa URL /exec, izin deployment, dan DASHBOARD_ORIGIN.')),16000);
+    bridge = {channel,resolve:()=>{clearTimeout(timer); resolve();},reject:error=>{clearTimeout(timer); reject(error);}};
+    $('bridge').src = `${url}?channel=${encodeURIComponent(channel)}`;
+  });
+}
+function sendRequest(request) {
+  if (!bridge?.source) return Promise.reject(Error('Apps Script belum terhubung.'));
+  const id = crypto.randomUUID();
+  return new Promise((resolve,reject) => {
+    const timer = setTimeout(()=>{pending.delete(id); reject(Error('Waktu respons habis. Coba lagi dengan isi yang sama.'));},45000);
+    pending.set(id,{timer,resolve,reject});
+    bridge.source.postMessage({channel:bridge.channel,id,request},bridge.origin);
+  });
+}
+function api(op,data={}) {
+  if (!connection) return Promise.reject(Error('Hubungkan Apps Script terlebih dahulu.'));
+  return sendRequest({op,token:connection.token,...data});
+}
+function resetLiveView() { ++loadVersion; loading = false; rows = []; failures = []; loadedAt = 0; threads = []; current = null; imageCache.clear(); ++drawerVersion; $('drawer').close(); $('details').close(); $('progress').close(); }
+function settings(message='') {
+  const box = $('settings');
+  box.innerHTML = `${head('Pengaturan koneksi','Google Sheets · Progres dan Helpdesk')}<form id="connectionForm" class="modalbody"><label class="field"><span>URL Web App Apps Script</span><input id="endpoint" type="url" required value="${html(endpoint)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="url"></label><label class="field"><span>Kunci akses circle atau Helpdesk</span><input id="token" type="password" required placeholder="Kunci dari administrator dashboard" autocomplete="off"></label><label class="field"><span>Nama tampilan chat</span><input id="author" maxlength="60" value="${html(author)}" placeholder="Nama atau nama tim" autocomplete="nickname"></label><p id="settingsStatus" class="settingsstatus" role="status">${html(message || (connection ? `Terhubung sebagai ${connection.role}.` : ''))}</p>${failures.length?`<p class="notice inline">${failures.map(f=>html(`${f.name}: ${f.message}`)).join('\n')}</p>`:''}<details class="instructions"><summary>Setup sekali oleh pemilik tracker</summary><ol><li>Buka spreadsheet tracker asli, pilih <strong>Extensions → Apps Script</strong>, lalu tempel kode dari tombol di bawah.</li><li>Setel <code>DASHBOARD_ORIGIN</code> ke origin situs GitHub Pages Anda, misalnya <code>https://akun.github.io</code>. Jalankan <code>setupDashboard_</code> dan berikan izin yang diminta Google.</li><li>Deploy sebagai <strong>Web app</strong>. Pilih <strong>Execute as me</strong> dan akses <strong>Anyone</strong> agar GitHub Pages bisa menjangkaunya. Permintaan dashboard diperiksa dengan kunci circle atau Helpdesk.</li><li>Di <strong>Project Settings → Script properties</strong>, bagikan <code>KEY_JAYA</code>, <code>KEY_JAVA</code>, <code>KEY_KSMP</code>, <code>KEY_SMTR</code>, dan <code>KEY_HELPDESK</code> hanya ke tim terkait. Simpan URL <code>/exec</code> di <code>DEFAULT_ENDPOINT</code> pada HTML jika ingin semua perangkat mendapat URL otomatis.</li><li>Hentikan publikasi tab <strong>Respond</strong> sebelum tim menulis progres di sana. Jika seluruh workbook dipublikasikan, terbitkan ulang hanya tab tracker yang memang perlu publik. Tab chat dan folder lampiran digunakan oleh Apps Script.</li></ol><div class="modfoot"><button class="btn" type="button" data-act="copyBackend">Salin kode Apps Script</button></div></details><div class="modfoot"><button type="button" class="btn" data-act="${mode==='demo'?'leaveDemo':'demo'}">${mode==='demo'?'Keluar dari demo':'Coba demo'}</button>${connection?`<button type="button" class="btn" data-act="disconnect">Putuskan koneksi</button>`:''}<button type="submit" class="btn primary">Hubungkan</button></div></form>`;
+  show(box);
+  $('connectionForm').addEventListener('submit',async event => {
+    event.preventDefault();
+    const url = clean($('endpoint').value), token = clean($('token').value), name = clean($('author').value), output = $('settingsStatus'), button = event.submitter;
+    if (!validEndpoint(url)) { output.textContent = 'Gunakan URL deployment Google Apps Script dengan akhiran /exec.'; return; }
+    if (location.protocol !== 'https:') { output.textContent = 'Buka dashboard dari URL GitHub Pages HTTPS yang dikonfigurasi di Apps Script.'; return; }
+    if (connection) { stopBridge(); resetLiveView(); mode = 'public'; render(); }
+    else stopBridge();
+    button.disabled = true; output.textContent = 'Menghubungkan…';
+    try {
+      await openBridge(url);
+      const result = await sendRequest({op:'session',token});
+      endpoint = url; author = name;
+      localStorage.setItem('fso-endpoint',endpoint); localStorage.setItem('fso-author',author);
+      connection = {role:result.role,token}; resetLiveView(); mode = 'connected';
+      if (role() !== 'HELPDESK') circle = role();
+      else if (!CIRCLES.includes(circle)) circle = '';
+      box.close(); render(); if (circle) refresh(); if (role()==='HELPDESK') refreshInbox();
+      toast(`Terhubung sebagai ${role()}.`);
+    } catch (error) { stopBridge(); output.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+}
+function renderBadge() {
+  const total = threads.filter(x=>x.pending).length;
+  $('badge').textContent = total; $('badge').hidden = role() !== 'HELPDESK' || !total;
+}
+function demoInbox() {
+  return [...demoMessages].map(([key,list]) => {
+    const t = findTicket(key), pending = new Set();
+    for (const m of list) {
+      if (m.role==='FSO') pending.add(m.id);
+      else if (m.reply) pending.delete(m.reply);
+      else pending.clear();
+    }
+    const last = list[list.length-1];
+    return {...t,key,pending:pending.size,time:last.time,text:last.text || 'Lampiran gambar'};
+  }).sort((a,b)=>Number(!!b.pending)-Number(!!a.pending)||b.time-a.time);
+}
+async function refreshInbox() {
+  if (role() !== 'HELPDESK') return;
+  const oldMode = mode, oldConnection = connection, pane = $('drawer');
+  try {
+    const data = mode==='demo' ? demoInbox() : (await api('inbox')).threads;
+    if (mode !== oldMode || connection !== oldConnection || role() !== 'HELPDESK') return;
+    threads = data; renderBadge();
+    if (pane.open && !current) renderInboxList();
+  } catch (error) { if (pane.open && !current && $('drawerBody')) $('drawerBody').textContent = error.message; }
+}
+function renderInboxList() {
+  const box = $('drawerBody'); if (!box) return;
+  box.innerHTML = `<p class="help">Percakapan per TT · 7 hari terakhir</p>${threads.length ? threads.map(t=>`<button type="button" class="threadcard ${t.pending?'pending':''}" data-act="chat" data-value="${html(t.key)}"><strong>${html(t.tt)} · ${html(t.site)}</strong><span class="byline">${html(t.circle)} · ${html(t.kind)} · ${wordTime(t.time)}</span><span class="messagepreview">${html(t.text)}</span>${t.pending?`<span class="flag">${t.pending} pesan menunggu balasan</span>`:''}</button>`).join('') : '<p>Belum ada percakapan.</p>'}`;
+}
+function inbox() {
+  if (mode==='demo' && demoRole!=='HELPDESK') { demoRole = 'HELPDESK'; render(); toast('Mode Helpdesk demo aktif.'); }
+  if (role() !== 'HELPDESK') { settings('Gunakan kunci Helpdesk untuk membuka inbox nasional.'); return; }
+  current = null; drawerVersion++;
+  $('drawer').innerHTML = `${head('Respons Chat','Inbox Helpdesk Nasional')}<div id="drawerBody" class="drawerbody"></div>`;
+  show($('drawer')); renderInboxList(); refreshInbox();
+}
+function renderMessages(forceBottom=false) {
+  const box = $('drawerBody'); if (!box || !current) return;
+  const near = box.scrollHeight-box.scrollTop-box.clientHeight < 70;
+  box.innerHTML = messages.length ? messages.map(m => {
+    const parent = messages.find(x=>x.id===m.reply), image = (mode==='demo'?demoImages:imageCache).get(m.id);
+    return `<article class="message ${m.role==='HELPDESK'?'helpdesk':''}"><header><strong>${html(m.author)} · ${m.role==='HELPDESK'?'Helpdesk':'FSO'}</strong><span class="msgtime">${wordTime(m.time)}</span></header>${m.reply?`<div class="quote">${parent?`${html(parent.author)}: ${html((parent.text || 'Lampiran gambar').slice(0,160))}`:'Pesan sebelumnya kedaluwarsa'}</div>`:''}${m.text?`<p>${html(m.text)}</p>`:''}${image?`<img src="${html(image)}" alt="Lampiran chat dari ${html(m.author)}">`:''}<div class="msgbuttons"><button type="button" class="msgbutton" data-act="reply" data-value="${html(m.id)}">Balas</button>${m.hasImage&&!image?`<button type="button" class="msgbutton" data-act="image" data-value="${html(m.id)}">Lihat gambar</button>`:''}</div></article>`;
+  }).join('') : '<p>Belum ada pesan untuk TT ini.</p>';
+  if (near || forceBottom) box.scrollTop = box.scrollHeight;
+}
+async function syncThread() {
+  if (!current || !$('drawer').open) return;
+  const version = drawerVersion, revision = threadRevision, key = current.key;
+  try {
+    const result = mode==='demo' ? demoMessages.get(key) || [] : (await api('thread',{key})).messages;
+    if (version === drawerVersion && revision === threadRevision && (JSON.stringify(messages)!==JSON.stringify(result) || $('drawerBody')?.dataset.loading)) {
+      delete $('drawerBody').dataset.loading; messages = result; renderMessages();
+    }
+  } catch (error) {
+    const box = $('drawerBody');
+    if (version === drawerVersion && revision === threadRevision && box) {
+      box.dataset.loading = '1';
+      box.textContent = error.message;
+    }
+  }
+}
+function chat(ticket) {
+  $('details').close();
+  if (!canWrite()) { settings('Hubungkan Apps Script untuk memakai chat bersama.'); return; }
+  if (!ticket) return;
+  current = ticket; drawerVersion++; const version = drawerVersion;
+  messages = []; replyId = ''; imageChoice = null;
+  const pane = $('drawer'), isHD = role()==='HELPDESK';
+  pane.innerHTML = `${head('Chat TT',`${ticket.tt} · ${ticket.site} · ${ticket.circle}`,isHD)}<div id="drawerBody" class="drawerbody" data-loading="1">Memuat percakapan…</div><form id="chatForm" class="compose"><div id="replying" class="replying" hidden></div><label class="field"><span>Nama tampilan</span><input id="chatAuthor" maxlength="60" value="${html(author || (mode==='demo'?(isHD?'Helpdesk Demo':`Tim ${ticket.circle}`):''))}" placeholder="Nama atau nama tim" required></label><label class="field"><span>Pesan</span><textarea id="messageText" maxlength="1800" placeholder="Tulis pesan untuk TT ini…"></textarea></label><p class="formerror" id="chatError" role="alert"></p><div class="composefoot"><span>${isHD?`<label class="filelabel">${icon('image')} <span id="imageName">Lampirkan gambar</span><input id="chatFile" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Lampirkan gambar"></label>`:`<span class="help">Riwayat 7 hari</span>`}</span><button type="submit" class="btn primary">Kirim pesan</button></div></form>`;
+  show(pane); syncThread();
+  if (isHD) $('chatFile').addEventListener('change',async event => {
+    const file = event.target.files[0], label = $('imageName'), error = $('chatError');
+    imageChoice = null; label.textContent = 'Lampirkan gambar'; error.textContent = '';
+    if (!file) return;
+    if (file.size > 2097152 || !/^image\/(png|jpeg|webp)$/.test(file.type)) { error.textContent = 'Gunakan PNG, JPEG, atau WebP hingga 2 MB.'; event.target.value = ''; return; }
+    const input = event.target, reader = new FileReader();
+    reader.onload = () => { if (version === drawerVersion && input.files[0] === file) { imageChoice = {mime:file.type,data:reader.result.split(',')[1],name:file.name}; label.textContent = file.name; } };
+    reader.onerror = () => { if (version === drawerVersion) error.textContent = 'Gambar gagal dibaca.'; };
+    reader.readAsDataURL(file);
+  });
+  let lastContent, id;
+  $('chatForm').addEventListener('submit',async event => {
+    event.preventDefault();
+    const text = clean($('messageText').value), name = clean($('chatAuthor').value), button = event.submitter, error = $('chatError'), image = imageChoice;
+    if ($('chatFile')?.files.length && !image) { error.textContent = 'Tunggu hingga gambar selesai dibaca.'; return; }
+    if (!name || !text && !image) { error.textContent = 'Isi nama dan pesan, atau pilih gambar.'; return; }
+    const reply = replyId, content = JSON.stringify([text,name,reply,image?.data]);
+    if (lastContent !== content) { id = crypto.randomUUID(); lastContent = content; }
+    button.disabled = true; error.textContent = '';
+    try {
+      let next;
+      if (mode==='demo') {
+        const fresh = {id,time:Date.now(),role:demoRole,author:name,text,reply,hasImage:!!image};
+        next = [...(demoMessages.get(ticket.key)||[]),fresh]; demoMessages.set(ticket.key,next);
+        if (image) demoImages.set(id,`data:${image.mime};base64,${image.data}`);
+      } else next = (await api('chat',{key:ticket.key,author:name,text,reply,image,requestId:id})).messages;
+      author = name; localStorage.setItem('fso-author',name);
+      if (version === drawerVersion) {
+        threadRevision++;
+        messages = next; lastContent = undefined;
+        $('messageText').value = ''; imageChoice = null; setReply('');
+        if ($('chatFile')) { $('chatFile').value = ''; $('imageName').textContent = 'Lampirkan gambar'; }
+        renderMessages(true);
+      }
+      if (role()==='HELPDESK') refreshInbox();
+    } catch (e) { error.textContent = e.message; }
+    finally { button.disabled = false; }
+  });
+}
+function setReply(id) {
+  const item = messages.find(m => m.id === id), box = $('replying');
+  replyId = item?.id || ''; box.hidden = !replyId;
+  box.innerHTML = item ? `<span>Membalas ${html(item.author)} · ${html((item.text || 'Lampiran gambar').slice(0,80))}</span><button type="button" class="msgbutton" data-act="clearReply" aria-label="Batal membalas">${icon('close')}</button>` : '';
+}
+async function showImage(id,button) {
+  button.disabled = true;
+  try {
+    const result = await api('image',{key:current.key,messageId:id});
+    if (!/^image\/(png|jpeg|webp)$/.test(result.mime) || !/^[A-Za-z0-9+/]+={0,2}$/.test(result.data)) throw Error('Format gambar tidak valid.');
+    imageCache.set(id,`data:${result.mime};base64,${result.data}`); if ($('drawer').open) renderMessages();
+  } catch (error) { if ($('chatError')) $('chatError').textContent = error.message; }
+  finally { button.disabled = false; }
+}
+async function copyBackend() {
+  const bytes = Uint8Array.from(atob($('backend-source').textContent.trim()),c=>c.charCodeAt(0));
+  const code = new TextDecoder().decode(bytes);
+  try { await navigator.clipboard.writeText(code); $('settingsStatus').textContent = 'Kode Apps Script disalin.'; }
+  catch (_) { download(code,'FSO-Dashboard-Code.gs','text/plain;charset=utf-8'); $('settingsStatus').textContent = 'Kode Apps Script diunduh.'; }
+}
+document.addEventListener('click',event => {
+  const button = event.target.closest('button[data-act]');
+  if (!button) { const row = event.target.closest('tr[data-row]'); if (row) {const t = findTicket(row.dataset.row); if (t) detail(t);} return; }
+  const {act,value} = button.dataset;
+  if (act==='circle') { chooseCircle(value); document.querySelector(`.circle[data-value="${value}"]`)?.focus(); }
+  if (act==='tab') { selectKind(value); $(`tab-${KINDS.indexOf(kind)}`)?.focus(); }
+  if (act==='class') {
+    if (value==='all') classes.clear(); else if (classes.has(value)) classes.delete(value); else classes.add(value);
+    page=1; render(); [...$('filters').querySelectorAll('button')].find(node=>node.dataset.value===value)?.focus();
+  }
+  if (act==='page') { page+=Number(value); renderTable(); $('results').focus(); }
+  if (act==='settings') settings();
+  if (act==='inbox') inbox();
+  if (act==='export') exportCsv();
+  if (act==='refresh') refresh();
+  if (act==='close') button.closest('dialog')?.close();
+  if (act==='detail' || act==='progress') { const t = findTicket(value); if (t) (act==='detail'?detail:progress)(t); }
+  if (act==='chat') chat(findTicket(value)||threads.find(t=>t.key===value));
+  if (act==='reply') { setReply(value); $('messageText')?.focus(); }
+  if (act==='clearReply') setReply('');
+  if (act==='image') showImage(value,button);
+  if (act==='copyBackend') copyBackend();
+  if (act==='demo') { $('settings').close(); demoRole='FSO'; setMode('demo'); if (!circle) chooseCircle('JAYA'); }
+  if (act==='leaveDemo') { $('settings').close(); setMode(connection?'connected':'public'); }
+  if (act==='disconnect') {
+    stopBridge(); resetLiveView(); mode = 'public'; $('settings').close(); render(); if (circle) refresh();
+  }
+});
+$('search').addEventListener('input',event => { query=event.target.value; page=1; renderTable(); });
+$('intro').addEventListener('change',event => { if (event.target.id==='mobileCircle') { chooseCircle(event.target.value); $('mobileCircle')?.focus(); } });
+$('tabs').addEventListener('keydown',event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  const index = event.key==='Home'?0:event.key==='End'?2:(KINDS.indexOf(kind)+(event.key==='ArrowLeft'?2:1))%3;
+  selectKind(KINDS[index]); $(`tab-${index}`).focus();
+});
+$('drawer').addEventListener('close',()=>{ if (!$('drawer').open) {current=null; drawerVersion++;} });
+for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click',event => {
+  if (event.target!==dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close();
+});
+setInterval(()=>{ if (!document.hidden && circle && mode!=='demo') refresh(); },120000);
+setInterval(()=>{ if (!document.hidden && canWrite() && $('drawer').open && current && mode!=='demo') syncThread(); },15000);
+setInterval(()=>{ if (!document.hidden && mode!=='demo' && role()==='HELPDESK') refreshInbox(); },30000);
+render();
+</script>
+</body></html>
