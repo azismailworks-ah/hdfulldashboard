@@ -46,9 +46,74 @@
     .panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
     .panel-head h2{font-size:15px;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
     .last{text-align:right}.last small{display:block;font-size:8px;color:var(--muted);letter-spacing:.1em}.last strong{font-size:10px}
-    .progress-area{display:none;padding:11px 17px;background:#0c2928;border-bottom:1px solid #1c5148}
-    .progress-area.show{display:block}.progress-meta{display:flex;justify-content:space-between;color:var(--green);font-size:10px;font-weight:750;margin-bottom:7px}
-    .progress{height:4px;background:#153d39;border-radius:99px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--green);transition:width .35s}
+    .scan {
+      display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
+      color:#d9eae6;
+      transition:grid-template-rows .5s cubic-bezier(.2,.75,.25,1),opacity .3s ease,visibility 0s linear .5s;
+    }
+    .scan.is-open {
+      grid-template-rows:1fr; opacity:1; visibility:visible;
+      transition:grid-template-rows .55s cubic-bezier(.2,.75,.25,1),opacity .38s ease,visibility 0s;
+    }
+    .scan-clip {min-height:0;overflow:hidden}
+    .scan-card {
+      --scan-accent:#79f2c6;
+      position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(270px,.85fr) minmax(0,1.15fr);
+      align-items:center; min-height:306px; overflow:hidden; margin-bottom:15px;
+      border:1px solid #22443f; border-radius:19px;
+      background:radial-gradient(ellipse at 78% 46%,#102c2b 0%,transparent 62%),
+        linear-gradient(118deg,#101e29,#091521 56%,#08151c);
+      box-shadow:inset 0 1px 0 #c0fff010,0 15px 40px #02081066;
+    }
+    .scan[data-state="failed"] .scan-card {--scan-accent:#ff9ca6;border-color:#6b3b47}
+    .scan-info {position:relative;z-index:1;padding:27px 0 27px 30px;min-width:0}
+    .scan-scope {
+      display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;
+      font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--scan-accent);
+    }
+    .scan-scope::before {
+      content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+      box-shadow:0 0 11px currentColor;
+    }
+    .scan-title {margin:0;color:#f0fff9;font-size:clamp(1.72rem,3.2vw,3.25rem);line-height:1.04;letter-spacing:-.055em;font-weight:740}
+    .scan-status {min-height:2.9em;display:flex;align-items:center;margin:7px 0 11px;color:#b2c8cb;font-size:.95rem;line-height:1.45}
+    .scan-meter {display:flex;align-items:center;gap:13px}
+    .scan-track {flex:1;min-width:0;height:5px;border-radius:999px;background:#c1f9ef1a;overflow:hidden}
+    .scan-fill {
+      height:100%;border-radius:inherit;background:linear-gradient(90deg,#27afaa,var(--scan-accent));
+      transform:scaleX(0);transform-origin:left;transition:transform .62s cubic-bezier(.22,.76,.22,1);
+    }
+    .scan[data-state="failed"] .scan-fill {background:linear-gradient(90deg,#a85166,var(--scan-accent))}
+    .scan-number {min-width:4ch;text-align:right;color:var(--scan-accent);font-size:1.1rem;font-variant-numeric:tabular-nums}
+    .scan-steps {
+      list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+      padding:0;margin:18px 0 0;
+    }
+    .scan-steps li {min-width:0;color:#9aafb5;font-size:.76rem;line-height:1.2;transition:color .3s}
+    .scan-steps li::before {
+      content:"";display:block;background:#c1f9ef19;width:100%;height:2px;margin-bottom:8px;border-radius:99px;
+      transition:background .35s,box-shadow .35s;
+    }
+    .scan-steps li[data-step="done"] {color:#b6e4d5}
+    .scan-steps li[data-step="done"]::before {background:#46a88d}
+    .scan-steps li[aria-current] {color:var(--scan-accent);font-weight:700}
+    .scan-steps li[aria-current]::before {background:var(--scan-accent);box-shadow:0 0 9px #79f2c657}
+    .scan-visual {position:relative;height:100%;min-height:306px;overflow:hidden;pointer-events:none}
+    .scan-visual canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+    .scan-search-icon {display:inline-block;animation:scan-breathe 1.55s ease-in-out infinite}
+    @keyframes scan-breathe {50% {opacity:.42;transform:scale(.76)}}
+    @media(max-width:760px) {
+      .scan-card {grid-template-columns:minmax(0,1fr)}
+      .scan-info {padding:19px 19px 18px;grid-row:2}
+      .scan-visual {height:clamp(135px,43vw,215px);min-height:0;grid-row:1}
+      .scan-status {min-height:0;margin:9px 0 13px}
+      .scan-steps {margin-top:13px}
+    }
+    @media(max-width:420px) {.actions{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce) {
+      .scan,.scan.is-open,.scan-fill,.scan-steps li,.scan-steps li::before {transition:none}
+      .scan-search-icon {animation:none}
+    }
     .filters{padding:11px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;background:#091624}
     .search{height:37px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#07111e;border-radius:9px;padding:0 11px;flex:1;max-width:600px}
     .search span{color:var(--muted);font-size:17px}.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%}
@@ -105,7 +170,32 @@
     <div class="actions">
       <button class="btn" id="syncBtn" onclick="loadTickets()"><span>↻</span> Check Open TT</button>
       <button class="btn primary" id="analyzeBtn" onclick="analyzeAll()"><span>✦</span> Analyze Sites</button>
-      <button class="btn selected" id="analyzeSelectedBtn" onclick="analyzeSelected()" disabled><span>✓</span> Analyze Selected <b id="selectedCount">0</b></button>
+      <button class="btn selected" id="analyzeSelectedBtn" onclick="analyzeSelected()" disabled><span aria-hidden="true">✓</span> <span id="analyzeSelectedLabel">Analyze Selected</span> <b id="selectedCount">0</b></button>
+    </div>
+  </section>
+
+  <section class="scan" id="shieldScan" aria-labelledby="scanTitle" inert>
+    <div class="scan-clip">
+      <div class="scan-card">
+        <div class="scan-info">
+          <p class="scan-scope" id="scanScope"></p>
+          <h2 class="scan-title" id="scanTitle">Analyzing site health</h2>
+          <p class="scan-status" id="scanStatus" role="status"></p>
+          <div class="scan-meter">
+            <div class="scan-track" id="scanTrack" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="scan-fill" id="scanFill"></div>
+            </div>
+            <strong class="scan-number" id="scanNumber" aria-hidden="true">0%</strong>
+          </div>
+          <ol class="scan-steps" id="scanSteps" aria-label="Analysis stages">
+            <li>Rules</li>
+            <li>Active alarms</li>
+            <li>Alarm history</li>
+            <li>KPI &amp; verdict</li>
+          </ol>
+        </div>
+        <div class="scan-visual" aria-hidden="true"><canvas id="scanCanvas"></canvas></div>
+      </div>
     </div>
   </section>
 
@@ -121,10 +211,6 @@
     <div class="panel-head">
       <div><h2>Site health queue</h2><p id="statusText">Press Check Open TT to synchronize the bot sheet.</p></div>
       <div class="last"><small>LAST UPDATED</small><strong id="lastUpdated">Not synchronized</strong></div>
-    </div>
-    <div class="progress-area" id="progressArea">
-      <div class="progress-meta"><span id="progressLabel">Preparing analysis…</span><strong id="progressValue">0%</strong></div>
-      <div class="progress"><span id="progressBar"></span></div>
     </div>
     <div class="filters">
       <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search TT, Site ID, Site Name, or ROH…" oninput="render()"></label>
@@ -290,18 +376,294 @@ function notify(message,error=false){
   const el=document.getElementById("toast");el.textContent=message;el.className="toast show"+(error?" error":"");
   clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.className="toast",4200);
 }
-function setBusy(state,type=""){
+function setBusy(state,type="",selectedOnly=false){
   busy=state;document.getElementById("syncBtn").disabled=state;document.getElementById("analyzeBtn").disabled=state||!tickets.length;
   document.getElementById("analyzeSelectedBtn").disabled=state||!selectedTickets.size;
   document.getElementById("syncBtn").innerHTML=state&&type==="sync"?'<span class="spin">↻</span> Synchronizing…':'<span>↻</span> Check Open TT';
-  document.getElementById("analyzeBtn").innerHTML=state&&type==="analyze"?'<span class="spin">✦</span> Analyzing…':'<span>✦</span> Analyze Sites';
+  const analyzing=state&&type==="analyze";
+  const analyzeBtn=document.getElementById("analyzeBtn");
+  analyzeBtn.innerHTML=analyzing&&!selectedOnly?'<span class="scan-search-icon" aria-hidden="true">✦</span> Analyzing…':'<span aria-hidden="true">✦</span> Analyze Sites';
+  document.querySelector("#analyzeSelectedBtn span").classList.toggle("scan-search-icon",analyzing&&selectedOnly);
+  document.getElementById("analyzeSelectedLabel").textContent=analyzing&&selectedOnly?"Analyzing…":"Analyze Selected";
 }
-function progress(value,label){
-  const area=document.getElementById("progressArea");area.classList.toggle("show",value>=0&&value<101);
-  document.getElementById("progressBar").style.width=Math.max(0,Math.min(100,value))+"%";
-  document.getElementById("progressValue").textContent=Math.round(value)+"%";document.getElementById("progressLabel").textContent=label;
-  if(value>=100)setTimeout(()=>area.classList.remove("show"),700);
-}
+const scanView = (() => {
+  const element = document.getElementById("shieldScan");
+  const scope = document.getElementById("scanScope");
+  const title = document.getElementById("scanTitle");
+  const status = document.getElementById("scanStatus");
+  const track = document.getElementById("scanTrack");
+  const fill = document.getElementById("scanFill");
+  const number = document.getElementById("scanNumber");
+  const steps = [...document.getElementById("scanSteps").children];
+  const canvas = document.getElementById("scanCanvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const shield = new Path2D("M0 -57 C19 -46 34 -42 48 -39 L48 -9 C48 23 25 43 0 57 C-25 43 -48 23 -48 -9 L-48 -39 C-34 -42 -19 -46 0 -57 Z");
+  const nodes = [
+    [78, 79,  .03], [120, 150, .45], [66, 217, .27], [170, 247, .72],
+    [522, 70, .60], [565, 140, .15], [550, 208, .86], [471, 246, .36]
+  ];
+  const tau = Math.PI * 2;
+  let frame = 0, closeTimer = 0, started = 0, ended = 0, progress = 0;
+  let width = 0, height = 0, pixelRatio = 1;
+
+  function resize() {
+    if (!ctx) return;
+    const bounds = canvas.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    if (element.classList.contains("is-open") && reducedMotion.matches) draw(performance.now());
+  }
+
+  function dot(x, y, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, tau);
+    ctx.fill();
+  }
+
+  function glow(x, y, radius, color) {
+    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(1, "transparent");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  function draw(now) {
+    if (!ctx || !width || !height) return;
+    const stationary = reducedMotion.matches;
+    const time = stationary ? 1.35 : (now - started) / 1000;
+    const state = element.dataset.state;
+    const running = state === "running";
+    const failed = state === "failed";
+    const settle = running ? 0 : stationary ? 1 : 1 - Math.exp(-Math.max(0, now - ended) / 190);
+    const rgb = failed ? "255, 130, 151" : "110, 248, 204";
+    const color = alpha => `rgba(${rgb}, ${alpha})`;
+    const scale = Math.min(width / 640, height / 310) * .99;
+    const centerY = 144 + Math.sin(time * 1.35) * 5 * (1 - settle);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.translate((width - 640 * scale) / 2, (height - 310 * scale) / 2);
+    ctx.scale(scale, scale);
+
+    const gridFade = ctx.createLinearGradient(0, 150, 0, 306);
+    gridFade.addColorStop(0, color(0));
+    gridFade.addColorStop(.42, color(.15));
+    gridFade.addColorStop(1, color(0));
+    ctx.strokeStyle = gridFade;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let column = -8; column <= 8; column++) {
+      ctx.moveTo(320 + column * 17, 143);
+      ctx.lineTo(320 + column * 55, 313);
+    }
+    for (let row = 1; row <= 9; row++) {
+      const y = 143 + row * row * 2;
+      ctx.moveTo(12, y);
+      ctx.lineTo(628, y);
+    }
+    ctx.stroke();
+
+    glow(320, centerY, 133, color(.16 + settle * .13));
+    ctx.save();
+    ctx.translate(320, 229);
+    ctx.scale(1, .28);
+    glow(0, 0, 139, color(.13));
+    for (const radius of [51, 76, 101, 132]) {
+      ctx.strokeStyle = color(radius === 101 ? .29 : .12);
+      ctx.lineWidth = radius === 101 ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, tau);
+      ctx.stroke();
+    }
+    for (const offset of [0, Math.PI]) {
+      const angle = time * .78 + offset;
+      ctx.strokeStyle = color(.72 - settle * .35);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 101, angle, angle + .46);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    nodes.forEach(([x, y, phase], index) => {
+      const endX = x < 320 ? 288 : 352;
+      const endY = centerY + (index % 4 - 1.5) * 19;
+      const pulse = (time * (.23 + index % 3 * .035) + phase) % 1;
+      const alpha = .52 * (1 - settle) * (.38 + .62 * Math.sin(Math.PI * pulse));
+      const bend = (endX - x) * .54;
+      ctx.strokeStyle = color(.17);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + bend, y, endX - bend, endY, endX, endY);
+      ctx.stroke();
+      const packet = t => {
+        const u = 1 - t;
+        return [
+          u ** 3 * x + 3 * u * u * t * (x + bend) + 3 * u * t * t * (endX - bend) + t ** 3 * endX,
+          (u ** 3 + 3 * u * u * t) * y + (3 * u * t * t + t ** 3) * endY
+        ];
+      };
+      if (alpha > .02) {
+        const [px, py] = packet(pulse);
+        const [tailX, tailY] = packet(Math.max(0, pulse - .14));
+        const tail = ctx.createLinearGradient(tailX, tailY, px, py);
+        tail.addColorStop(0, color(0));
+        tail.addColorStop(1, color(alpha));
+        ctx.strokeStyle = tail;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        glow(px, py, 12, color(alpha * .75));
+        dot(px, py, 2.2, color(alpha + .32));
+      }
+      glow(x, y, 14, color(.25));
+      ctx.strokeStyle = color(.4);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, 6.5, 0, tau);
+      ctx.stroke();
+      dot(x, y, 2.5, color(.85));
+    });
+
+    ctx.save();
+    ctx.translate(320, centerY);
+    ctx.rotate(Math.sin(time * .94) * .046 * (1 - settle));
+    ctx.lineWidth = 2;
+    for (let depth = 7; depth > 0; depth--) {
+      ctx.save();
+      ctx.translate(depth, depth * .55);
+      ctx.fillStyle = "#102b33";
+      ctx.strokeStyle = color(.13);
+      ctx.fill(shield);
+      ctx.stroke(shield);
+      ctx.restore();
+    }
+    const glass = ctx.createLinearGradient(-48, -57, 48, 57);
+    glass.addColorStop(0, "#28675c");
+    glass.addColorStop(.47, "#142f3b");
+    glass.addColorStop(1, "#0e1b2a");
+    ctx.fillStyle = glass;
+    ctx.fill(shield);
+    ctx.save();
+    ctx.clip(shield);
+    const sweep = ((time * 47) % 190) - 95;
+    const light = ctx.createLinearGradient(-12, sweep - 29, 0, sweep + 14);
+    light.addColorStop(0, color(0));
+    light.addColorStop(.7, color(.25 * (1 - settle)));
+    light.addColorStop(1, color(0));
+    ctx.fillStyle = light;
+    ctx.fillRect(-54, -59, 110, 118);
+    glow(-30, -42, 75, color(.15));
+    ctx.restore();
+
+    ctx.save();
+    ctx.scale(.83, .83);
+    ctx.strokeStyle = color(.2);
+    ctx.lineWidth = 1;
+    ctx.stroke(shield);
+    ctx.restore();
+    const rim = ctx.createLinearGradient(-40, -50, 45, 53);
+    rim.addColorStop(0, "#defff3");
+    rim.addColorStop(.55, color(.52));
+    rim.addColorStop(1, color(.24 + settle * .46));
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = 1.75;
+    ctx.stroke(shield);
+
+    ctx.strokeStyle = failed ? "#ffd5dc" : "#ccfff0";
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    if (running) {
+      ctx.moveTo(-24, 2); ctx.lineTo(-13, 2); ctx.lineTo(-7, -8);
+      ctx.lineTo(1, 12); ctx.lineTo(9, -14); ctx.lineTo(16, 2); ctx.lineTo(24, 2);
+    } else if (failed) {
+      ctx.moveTo(0, -14); ctx.lineTo(0, 3);
+      ctx.moveTo(0, 12); ctx.lineTo(0, 12.5);
+    } else {
+      ctx.moveTo(-15, 0); ctx.lineTo(-4, 11); ctx.lineTo(17, -11);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function animate(now) {
+    frame = 0;
+    draw(now);
+    if (!reducedMotion.matches && element.classList.contains("is-open")) {
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  function startAnimation() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!ctx) return;
+    if (reducedMotion.matches) draw(performance.now());
+    else frame = requestAnimationFrame(animate);
+  }
+
+  if (ctx) {
+    new ResizeObserver(resize).observe(canvas);
+    reducedMotion.addEventListener("change", () => {
+      if (element.classList.contains("is-open")) startAnimation();
+    });
+  }
+
+  return {
+    open(total, selectedOnly) {
+      clearTimeout(closeTimer);
+      progress = 0;
+      started = performance.now();
+      element.dataset.state = "running";
+      scope.textContent = `${selectedOnly ? "Selected sites" : "All sites"} · ${total} ${total === 1 ? "site" : "sites"}`;
+      title.textContent = "Analyzing site health";
+      element.inert = false;
+      fill.style.transition = "none";
+      fill.style.transform = "scaleX(0)";
+      element.classList.add("is-open");
+      resize();
+      fill.getBoundingClientRect();
+      fill.style.transition = "";
+      startAnimation();
+    },
+    update(value, message, activeStep) {
+      progress = Math.round(value);
+      track.setAttribute("aria-valuenow", progress);
+      fill.style.transform = `scaleX(${value / 100})`;
+      number.textContent = `${progress}%`;
+      status.textContent = message;
+      steps.forEach((step, index) => {
+        step.toggleAttribute("aria-current", index === activeStep);
+        if (index === activeStep) step.setAttribute("aria-current", "step");
+        step.dataset.step = index < activeStep ? "done" : "";
+      });
+    },
+    finish(succeeded) {
+      ended = performance.now();
+      element.dataset.state = succeeded ? "complete" : "failed";
+      title.textContent = succeeded ? "Analysis complete" : "Analysis interrupted";
+      if (succeeded) this.update(100, "Site health results are ready.", steps.length);
+      else status.textContent = `Stopped at ${progress}%. See the error for details.`;
+      if (reducedMotion.matches) draw(ended);
+      closeTimer = setTimeout(() => {
+        element.classList.remove("is-open");
+        element.inert = true;
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }, succeeded ? 1450 : 2700);
+    }
+  };
+})();
 
 async function loadTickets(){
   if(busy)return;setBusy(true,"sync");document.getElementById("statusText").textContent="Synchronizing open tickets from bot sheet…";
@@ -411,10 +773,14 @@ async function analyzeAll(selectedOnly=false){
   // Satu Site ID dapat mempunyai beberapa TT. Retry satu baris harus
   // memperbarui seluruh TT pada site tersebut agar tidak ada hasil lama.
   const targetTickets=selectedOnly?tickets.filter(t=>selectedSiteIds.has(t.siteId)):tickets;
-  if(busy||!targetTickets.length)return;setBusy(true,"analyze");progress(2,"Loading impact-alarm rules…");
+  if(busy||!targetTickets.length)return;
+  const siteIds=[...new Set(targetTickets.map(t=>t.siteId))];
+  setBusy(true,"analyze",selectedOnly);
   try{
-    const ruleset=await loadRules(),siteIds=[...new Set(targetTickets.map(t=>t.siteId))];
-    progress(8,"Checking active alarms for all sites…");
+    scanView.open(siteIds.length,selectedOnly);
+    scanView.update(2,"Loading the impact-alarm rules…",0);
+    const ruleset=await loadRules();
+    scanView.update(8,"Checking active alarms for sites in this run…",1);
     let activeResponse={success:false,data:{}},activeAlarmError="";
     try{
       activeResponse=await fetchJsonRetry(
@@ -425,7 +791,7 @@ async function analyzeAll(selectedOnly=false){
       );
       if(!activeResponse.success)throw new Error(activeResponse.error||"Active alarm check failed");
     }catch(error){activeAlarmError=error.message;activeResponse={success:false,data:{}}}
-    progress(18,"Loading six-hour alarm history in 2-hour windows…");
+    scanView.update(18,"Retrieving six hours of alarm history…",2);
     const historyResult=await getHistories(siteIds),histories=historyResult.data,kpiBySite={},lookbackBySite={},siteAnchorOpen={};
     siteIds.forEach(siteId=>{
       const opens=targetTickets.filter(t=>t.siteId===siteId).map(t=>parseOpenDate(t.openDate)).filter(Number.isFinite);
@@ -433,10 +799,14 @@ async function analyzeAll(selectedOnly=false){
       siteAnchorOpen[siteId]=earliest;
       lookbackBySite[siteId]=Math.min(60,Math.max(1,Math.ceil((Date.now()-earliest)/86400000)+15));
     });
+    scanView.update(25,`Loading current and baseline KPI · 0 / ${siteIds.length} sites`,3);
     for(let i=0;i<siteIds.length;i+=CONFIG.KPI_CONCURRENCY){
       const batch=siteIds.slice(i,i+CONFIG.KPI_CONCURRENCY),results=await Promise.all(batch.map(id=>analyzeKpi(id,lookbackBySite[id])));
       batch.forEach((id,index)=>kpiBySite[id]=results[index]);
-      progress(25+65*Math.min(1,(i+batch.length)/siteIds.length),`Loading current + baseline KPI · ${Math.min(i+batch.length,siteIds.length)} / ${siteIds.length} sites`);
+      const loaded=Math.min(i+batch.length,siteIds.length);
+      scanView.update(25+65*loaded/siteIds.length,loaded===siteIds.length
+        ?"Correlating KPI and alarms with open tickets…"
+        :`Loading current and baseline KPI · ${loaded} / ${siteIds.length} sites`,3);
     }
     targetTickets.forEach(ticket=>{
       const allActive=Array.isArray(activeResponse.data?.[ticket.siteId])?activeResponse.data[ticket.siteId]:[];
@@ -505,9 +875,9 @@ async function analyzeAll(selectedOnly=false){
         ticket.analysis.reasons=[...new Set([...(ticket.analysis.reasons||[]),message])];
       });
     });
-    progress(100,"Analysis complete");render();document.getElementById("lastUpdated").textContent=formatTime();
+    render();scanView.finish(true);document.getElementById("lastUpdated").textContent=formatTime();
     document.getElementById("statusText").textContent=`Analysis completed for ${siteIds.length} unique sites${selectedOnly?" (selected retry)":""}.`;notify(`${siteIds.length} site analysis completed`);
-  }catch(error){progress(101,"Analysis failed");document.getElementById("statusText").textContent="Analysis could not be completed.";notify(error.message,true)}
+  }catch(error){scanView.finish(false);document.getElementById("statusText").textContent="Analysis could not be completed.";notify(error.message,true)}
   finally{setBusy(false)}
 }
 
