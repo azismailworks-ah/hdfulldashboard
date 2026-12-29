@@ -814,18 +814,27 @@ function zip(files) {
 }
 
 function makeWorkbook() {
+  const workbookColumns=[
+    ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ...caseColumns.slice(4)
+  ];
   const worksheets = keys.map(key=>{
-    const values=[caseColumns.map(([,label])=>label),...casesByAge(key).map(r=>caseColumns.map(([field])=>r[field]))];
-    const columns=[15,25,14,15,18,36,19,29,21,76,31];
+    const values=[workbookColumns.map(([,label])=>label),...casesByAge(key).map(r=>workbookColumns.map(([field])=>r[field]))];
+    const columns=[15,25,14,15,19,17,18,36,19,29,21,76,31];
     return xmlHeader+'<worksheet xmlns="'+sheetNS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+
       columns.map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"/>').join('')+
       '</cols><sheetData>'+values.map((row,i)=>'<row r="'+(i+1)+'"'+(i===0?' ht="23" customHeight="1"':'')+'>'+
         row.map((value,j)=>{
           const cell=String.fromCharCode(65+j)+(i+1);
+          const [field]=workbookColumns[j];
+          if (i>0 && (field==='escalated' || field==='closed')) {
+            if (!value) return '<c r="'+cell+'" s="2"/>';
+            const serial=(Date.parse(value)-Date.UTC(1899,11,31))/dayMs+(value>='1900-03-01'?1:0);
+            return '<c r="'+cell+'" s="2"><v>'+serial+'</v></c>';
+          }
           if (typeof value==='number') return '<c r="'+cell+'"><v>'+value+'</v></c>';
           return '<c r="'+cell+'" t="inlineStr" s="'+(i===0?'1':'0')+'"><is><t xml:space="preserve">'+xml(String(value??'').slice(0,32767))+'</t></is></c>';
         }).join('')+'</row>').join('')+
-      '</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+caseColumns.length)+values.length+'"/></worksheet>';
+      '</sheetData><autoFilter ref="A1:'+String.fromCharCode(64+workbookColumns.length)+values.length+'"/></worksheet>';
   });
   const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
   const contentTypes=xmlHeader+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+
@@ -833,11 +842,12 @@ function makeWorkbook() {
     keys.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+mime+'worksheet+xml"/>').join('')+'</Types>';
   const rel=(id,type,path)=>'<Relationship Id="rId'+id+'" Type="'+officeRel+'/'+type+'" Target="'+path+'"/>';
   const rels=body=>xmlHeader+'<Relationships xmlns="'+packageRel+'">'+body+'</Relationships>';
-  const styles=xmlHeader+'<styleSheet xmlns="'+sheetNS+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts>'+
+  const styles=xmlHeader+'<styleSheet xmlns="'+sheetNS+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts>'+
     '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF153A5B"/><bgColor indexed="64"/></patternFill></fill></fills>'+
     '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
-    '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
-    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>'+
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const workbook=xmlHeader+'<workbook xmlns="'+sheetNS+'" xmlns:r="'+officeRel+'"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'+
     keys.map((key,i)=>'<sheet name="'+xml(sources[key].name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
   return zip({
