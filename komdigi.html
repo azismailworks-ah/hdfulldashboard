@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TT Komdigi Escalation Progress · DIOC</title>
@@ -8,36 +8,40 @@
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #3599e1}[hidden]{display:none!important}
 .shell{width:min(1480px,calc(100% - 56px));margin:auto}.mast{background:var(--navy);color:#fff;border-bottom:3px solid #2c9bcc}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid #29425a}.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:.035em}.mark{height:32px;width:32px;display:grid;place-items:center;background:#173951;border:1px solid #36627b;border-radius:8px;color:#83dcfb;font:700 16px monospace}.brand small{color:#bdd0e0;font-size:11px;font-weight:600;display:block}.sync{color:#d4e5f1;text-align:right;font-size:12px}.sync output{display:block;color:#fff;font-weight:700}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:28px 0 30px}.eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#77d5f9}h1{margin:0;font-size:clamp(27px,3.4vw,51px);line-height:1.08;letter-spacing:-.048em}.hero p:last-child{margin:11px 0 0;color:#bbcfdf}h2,h3,p{margin-top:0}h2{font-size:24px;letter-spacing:-.035em;margin-bottom:3px}h3{font-size:16px;letter-spacing:-.016em;margin-bottom:3px}.actions,.controls,.toolbar,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #cbd9e5;background:white;color:var(--ink);font-weight:700;border-radius:8px;padding:8px 13px;white-space:nowrap}.btn:hover{background:#eaf4fd}.btn:disabled{opacity:.48;cursor:not-allowed}.primary{background:#9ae2fa;border-color:#9ae2fa;color:#0b2940}.primary:hover{background:#c8effc}.dark{background:#173650;color:#fff;border-color:#36536c}.dark:hover{background:#224660}
 main{padding:22px 0 40px}.toolbar{justify-content:space-between;margin-bottom:15px}.source-status{display:flex;flex-wrap:wrap;gap:7px}.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;color:#415871}.dot{width:7px;height:7px;border-radius:50%;background:#8194a7}.pill[data-tone=ok] .dot{background:#0b9475}.pill[data-tone=warn] .dot{background:#cd8519}.pill[data-tone=bad] .dot{background:#c64e43}.notice{padding:11px 13px;border-radius:8px;border:1px solid #e8d6aa;background:#fff8e8;color:#604a20;margin-bottom:16px}.notice button{margin-left:7px}.section{margin:22px 0 28px;scroll-margin-top:14px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.section-head p,.sub{color:var(--muted);font-size:12px;margin:0}.badge{color:var(--blue);font-size:11px;letter-spacing:.11em;font-weight:800;text-transform:uppercase}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:0 0 11px}.metric,.card,.workspace{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 4px #14385209}.metric{padding:12px 15px 14px;border-top:3px solid #6399c5}.metric:nth-child(2){border-top-color:var(--open)}.metric:nth-child(3){border-top-color:var(--closed)}.metric:nth-child(4){border-top-color:#4481b6}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:700}.metric strong{display:block;font-size:36px;line-height:1.1;margin-top:4px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.metric:nth-child(2) strong,.open{color:var(--open)}.metric:nth-child(3) strong,.closed{color:var(--closed)}
-.charts{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:11px}.card{padding:15px 16px;min-width:0}.chart-scroll{overflow-x:auto}.chart{display:block;width:100%;height:auto;margin-top:8px;min-width:390px}.chart-actions{margin-top:6px;color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;min-height:19px;margin-top:7px;color:#334d65;font-size:11px;font-weight:650}.legend span{display:inline-flex;gap:5px;align-items:center}.swatch{width:8px;height:8px;border-radius:2px}.circle-scroll{max-height:270px;overflow:auto;margin-top:10px}.circle-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.circle-table thead th{position:sticky;top:0;background:#f0f5fa;color:#435b72}.circle-table th,.circle-table td{padding:8px 9px;text-align:right;border-bottom:1px solid #ebf0f4;white-space:nowrap}.circle-table :first-child{text-align:left}.circle-table tbody tr:last-child th,.circle-table tbody tr:last-child td{font-weight:800;background:#f6f9fc}.linkbtn{padding:0;border:0;background:none;color:var(--blue);font-weight:750;text-align:left}.linkbtn:hover{text-decoration:underline}
-.workspace{padding:17px}.workspace .section-head{margin-bottom:16px}.tabs{border-bottom:1px solid var(--line);gap:5px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 13px;font-weight:750;color:var(--muted)}.tab[aria-selected=true]{color:var(--blue);border-bottom-color:#1672c1}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:12px 0}.filters label,.source-grid label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#40576d}.filters label:first-child{flex:1;min-width:190px;max-width:510px}input,select,textarea{border:1px solid #cddbe7;border-radius:7px;padding:7px 9px;background:white;color:var(--ink);min-width:0}input::placeholder{color:#63778b}.table-wrap{overflow:auto;max-height:680px;border:1px solid var(--line);border-radius:8px}.cases{border-collapse:separate;border-spacing:0;width:100%;min-width:1250px;font-size:12px}.cases th,.cases td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #e8eff5;overflow-wrap:anywhere}.cases th{white-space:nowrap;position:sticky;top:0;background:#eaf2f9;color:#25445f;z-index:1}.cases td:nth-child(1){font:700 12px/1.5 Consolas,monospace;min-width:110px}.cases td:nth-child(2){min-width:138px}.cases td:nth-child(6){min-width:152px}.cases td:nth-child(10){min-width:265px;white-space:pre-wrap}.cases tbody tr:nth-child(even){background:#f7fafc}.cases tbody tr:hover{background:#eaf5fe}.empty{padding:24px!important;text-align:center!important;font:inherit!important;color:var(--muted)}.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:11px}.pager output{margin-right:auto;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.charts{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:11px}.card{padding:15px 16px;min-width:0}.chart-scroll{overflow-x:auto}.chart{display:block;width:100%;height:auto;margin-top:8px;min-width:390px}.chart-actions{margin-top:6px;color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;min-height:19px;margin-top:7px;color:#334d65;font-size:11px;font-weight:650}.legend span{display:inline-flex;gap:5px;align-items:center}.swatch{width:8px;height:8px;border-radius:2px}.circle-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.circle-table thead th{position:sticky;top:0;background:#f0f5fa;color:#435b72}.circle-table th,.circle-table td{padding:8px 9px;text-align:right;border-bottom:1px solid #ebf0f4;white-space:nowrap}.circle-table :first-child{text-align:left}.circle-table tbody tr:last-child th,.circle-table tbody tr:last-child td{font-weight:800;background:#f6f9fc}.linkbtn{padding:0;border:0;background:none;color:var(--blue);font-weight:750;text-align:left}.linkbtn:hover{text-decoration:underline}
+.workspace{padding:17px}.workspace .section-head{margin-bottom:16px}.tabs{border-bottom:1px solid var(--line);gap:5px}.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 13px;font-weight:750;color:var(--muted)}.tab[aria-selected=true]{color:var(--blue);border-bottom-color:#1672c1}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:12px 0}.filters label,.source-grid label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#40576d}.filters label:first-child{flex:1;min-width:190px;max-width:510px}input,select,textarea{border:1px solid #cddbe7;border-radius:7px;padding:7px 9px;background:white;color:var(--ink);min-width:0}input::placeholder{color:#63778b}.table-wrap{overflow:auto;max-height:680px;border:1px solid var(--line);border-radius:8px}.cases{border-collapse:separate;border-spacing:0;width:100%;min-width:1320px;font-size:12px}.cases th,.cases td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #e8eff5;overflow-wrap:anywhere}.cases th{white-space:nowrap;position:sticky;top:0;background:#eaf2f9;color:#25445f;z-index:1}.cases td:nth-child(1){font:700 12px/1.5 Consolas,monospace;min-width:110px}.cases td:nth-child(2){min-width:138px}.cases td:nth-child(7){min-width:152px}.cases td:nth-child(11){min-width:265px;white-space:pre-wrap}.cases tbody tr:nth-child(even){background:#f7fafc}.cases tbody tr:hover{background:#eaf5fe}.empty{padding:24px!important;text-align:center!important;font:inherit!important;color:var(--muted)}.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:11px}.pager output{margin-right:auto;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 dialog{border:1px solid var(--line);border-radius:15px;width:min(760px,calc(100% - 30px));max-height:92vh;padding:20px;color:var(--ink);box-shadow:0 18px 70px #0c203655}dialog::backdrop{background:#071a2d97}.dialog-head{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:11px}dialog textarea{width:100%;height:min(52vh,520px);resize:vertical;font:13px/1.55 Consolas,monospace;margin:10px 0}.source-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.source-grid fieldset{border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}.source-grid legend{font-weight:750}.source-grid label+label{margin-top:9px}.source-grid input[type=file]{width:100%}.toast{position:fixed;bottom:18px;right:18px;max-width:min(430px,calc(100% - 36px));background:#102b45;color:#fff;border-radius:9px;padding:11px 15px;z-index:5;box-shadow:0 4px 20px #0004}
-@media(max-width:900px){.shell{width:calc(100% - 32px)}.hero{align-items:start;flex-direction:column}.charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:650px){.shell{width:calc(100% - 22px)}.charts,.source-grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}.metric strong{font-size:29px}.hero{padding:23px 0}.sync{font-size:10px}.toolbar,.section-head{align-items:start}.foot,.section-head{flex-wrap:wrap}}@media print{body{background:white}.mast{print-color-adjust:exact}.shell{width:100%}.actions,.controls,.notice,.workspace,.foot,.chart-actions{display:none!important}.card,.kpis{break-inside:avoid}.section{margin:12px 0}.charts{grid-template-columns:1fr 1fr}.circle-scroll,.chart-scroll{overflow:visible;max-height:none}}
+@media(max-width:900px){.shell{width:calc(100% - 32px)}.hero{align-items:start;flex-direction:column}.charts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:650px){.shell{width:calc(100% - 22px)}.charts,.source-grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}.metric strong{font-size:29px}.hero{padding:23px 0}.sync{font-size:10px}.toolbar,.section-head{align-items:start}.foot,.section-head{flex-wrap:wrap}}@media print{body{background:white}.mast{print-color-adjust:exact}.shell{width:100%}.actions,.controls,.notice,.workspace,.foot,.chart-actions{display:none!important}.card,.kpis{break-inside:avoid}.section{margin:12px 0}.charts{grid-template-columns:1fr 1fr}.chart-scroll,.card .rca-scroll{overflow:visible;max-height:none}}
 .cases .case-age{font-weight:750;font-variant-numeric:tabular-nums}.case-state{display:inline-block;padding:2px 7px;border-radius:6px;font-weight:700;background:#eef3f7;color:#40576d}.case-state[data-state=Open]{background:#fcece8;color:#a63931}.case-state[data-state=Closed]{background:#e4f4ed;color:#076858}
+.chart-column{display:grid;gap:11px;align-content:start;min-width:0}.legend .swatch-line{height:3px;width:13px}.circle-breakdown{margin-top:10px}.circle-table th:first-child{white-space:normal;overflow-wrap:anywhere}.circle-row{background:#ecf3fa}.circle-table .team-row th{padding-left:23px;color:#40576d;font-weight:500}.circle-table .team-row td{font-size:12px}.card .rca-scroll{max-height:425px;overflow:auto}
+@media screen and (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}@media (max-width:430px){.circle-table th,.circle-table td{padding:7px 5px}.circle-table .team-row th{padding-left:12px}}
+@media(min-width:651px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card-heading{display:flex;align-items:start;justify-content:space-between;gap:8px;flex-wrap:wrap}.closed-toggle{padding:5px 8px;font-size:11px}
 </style>
 <header class="mast"><div class="shell">
-  <div class="top"><div class="brand"><span class="mark" aria-hidden="true">∿</span><div>DIOC <small>NOC HELP DESK</small></div></div><div class="sync">Terakhir sinkron · WIB <output id="lastSync">Menunggu feed</output></div></div>
-  <div class="hero"><div><p class="eyebrow">Monitoring eskalasi jaringan</p><h1>TT Komdigi Escalation Progress</h1><p>Ringkasan manajemen dan detail operasional TT Komdigi &amp; Repetitive Alarm.</p></div>
-    <div class="actions"><button class="btn dark" id="refresh">↻ Muat ulang</button><button class="btn dark" id="capture" disabled>↓ Capture PNG</button><button class="btn primary" id="wag" disabled>Report WAG</button></div>
+  <div class="top"><div class="brand"><span class="mark" aria-hidden="true">∿</span><div>DIOC <small>NOC HELP DESK</small></div></div><div class="sync">Last Sync · WIB <output id="lastSync">Awaiting feed</output></div></div>
+  <div class="hero"><div><p class="eyebrow">Network Operations</p><h1>TT Komdigi Escalation Progress</h1><p>Ticket status, backlog, and P1 repetitive alarm monitoring.</p></div>
+    <div class="actions"><button class="btn dark" id="refresh">↻ Refresh</button><button class="btn dark" id="capture" disabled>↓ Capture PNG</button><button class="btn primary" id="wag" disabled>WhatsApp Report</button></div>
   </div>
 </div></header>
 <main class="shell">
-  <div class="toolbar"><div class="source-status" id="feeds" role="status"></div><div class="controls"><label for="period">Periode tren</label><select id="period"><option value="7">7 hari</option><option value="14" selected>14 hari</option><option value="30">30 hari</option></select><button class="btn" id="sources">Sumber data</button></div></div>
+  <div class="toolbar"><div class="source-status" id="feeds" role="status"></div><div class="controls"><label for="period">Trend Period</label><select id="period"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select><button class="btn" id="sources">Data Source</button></div></div>
   <div id="notice" class="notice" hidden></div>
   <section class="section" id="tt" aria-label="TT Komdigi"></section>
   <section class="section" id="ra" aria-label="Repetitive Alarm"></section>
   <section class="section workspace" id="operator">
-    <div class="section-head"><div><span class="badge">Operasional</span><h2>Detail kasus</h2><p>Cari temuan NOC, WO, RCA, RMA, atau detail eskalasi.</p></div><button class="btn" id="excel" disabled>↓ Export Excel · 2 sheet</button></div>
-    <div class="tabs" role="tablist" aria-label="Sumber kasus"><button type="button" class="tab" id="tab-tt" role="tab" aria-selected="true" aria-controls="case-panel" data-tab="tt">TT Komdigi</button><button type="button" class="tab" id="tab-ra" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-tab="ra">Repetitive Alarm</button></div>
+    <div class="section-head"><div><span class="badge">NOC Operations</span><h2>Ticket Register</h2><p>Search and filter Komdigi ticket records.</p></div><button class="btn" id="excel" disabled>↓ Export Excel</button></div>
+    <div class="tabs" role="tablist" aria-label="Ticket views"><button type="button" class="tab" id="tab-tt" role="tab" aria-selected="true" aria-controls="case-panel" data-tab="tt">All Komdigi Tickets</button><button type="button" class="tab" id="tab-ra" role="tab" aria-selected="false" aria-controls="case-panel" tabindex="-1" data-tab="ra">P1 Repetitive Alarms</button></div>
     <div id="case-panel" role="tabpanel" aria-labelledby="tab-tt">
-      <div class="filters"><label>Pencarian<input id="query" type="search" placeholder="Contoh: FSO, site ID, atau nomor WO"></label><label>Circle<select id="circle"></select></label><label>Status<select id="status"><option value="">Semua status</option><option>Open</option><option>Closed</option><option value="Other">Status lain / kosong</option></select></label><button class="btn" id="reset">Reset filter</button></div>
-      <div class="table-wrap" tabindex="0" aria-label="Tabel detail kasus"><table class="cases"><thead id="case-head"></thead><tbody id="case-body"></tbody></table></div>
-      <div class="pager"><output id="row-count" aria-live="polite"></output><button class="btn" id="prev" aria-label="Halaman sebelumnya">‹</button><button class="btn" id="next" aria-label="Halaman berikutnya">›</button></div>
+      <div class="filters"><label>Search<input id="query" type="search" placeholder="e.g., FSO, Site ID, or Work Order"></label><label>Circle<select id="circle"></select></label><label>Status<select id="status"><option value="">All Statuses</option><option>Open</option><option>Closed</option><option value="Other">Other / Unspecified</option></select></label><button class="btn" id="reset">Clear Filters</button></div>
+      <div class="table-wrap" tabindex="0" aria-label="Case details"><table class="cases"><thead id="case-head"></thead><tbody id="case-body"></tbody></table></div>
+      <div class="pager"><output id="row-count" aria-live="polite"></output><button class="btn" id="prev" aria-label="Previous page">‹</button><button class="btn" id="next" aria-label="Next page">›</button></div>
     </div>
   </section>
-  <footer class="foot"><span>Google Sheets · sinkron otomatis setiap 2 menit selama dashboard terbuka</span><span>Asia/Jakarta (WIB)</span></footer>
+  <footer class="foot"><span>Google Sheets · Refreshes every 2 minutes while the dashboard is open</span><span>Asia/Jakarta (WIB)</span></footer>
 </main>
-<dialog id="wag-dialog"><div class="dialog-head"><div><h2>Report WhatsApp Group</h2><p class="sub">Salin laporan gabungan untuk dibagikan ke WAG.</p></div><button class="btn" data-close="wag-dialog">Tutup</button></div><textarea id="wag-text" aria-label="Teks laporan WhatsApp" readonly></textarea><div class="actions"><button class="btn primary" id="copy">Salin laporan</button><button class="btn" id="report-download">Unduh TXT</button></div></dialog>
-<dialog id="source-dialog"><div class="dialog-head"><div><h2>Sumber data</h2><p class="sub">Gunakan feed Google Sheets atau impor CSV dari masing-masing tab.</p></div><button class="btn" data-close="source-dialog">Tutup</button></div><div class="source-grid" id="source-fields"></div><p class="sub">CSV impor tetap aktif sampai Anda memilih “Gunakan feed”. Pengaturan format tanggal berlaku untuk tanggal numerik yang ambigu.</p><p id="source-result" class="sub" role="status"></p></dialog>
+<dialog id="wag-dialog"><div class="dialog-head"><div><h2>WhatsApp Group Report</h2><p class="sub">Copy the daily escalation report to share with your WhatsApp group.</p></div><button class="btn" data-close="wag-dialog">Close</button></div><textarea id="wag-text" aria-label="WhatsApp report text" readonly></textarea><div class="actions"><button class="btn primary" id="copy">Copy Report</button><button class="btn" id="report-download">Download TXT</button></div></dialog>
+<dialog id="source-dialog"><div class="dialog-head"><div><h2>Data Source</h2><p class="sub">Use the live Komdigi Ticket feed or import a CSV. Both views use this source.</p></div><button class="btn" data-close="source-dialog">Close</button></div><div class="source-grid" id="source-fields"></div><p class="sub">Imported CSV remains active until you select “Use live feed”. Choose a date order if the source uses ambiguous numeric dates.</p><p id="source-result" class="sub" role="status"></p></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -45,24 +49,27 @@ const $ = id => document.getElementById(id);
 const SOURCE_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRrBXr2c-4I1eVgrbtT2X8m2zp69NS6sl4Sa7GwUyq8cUWDZ5CckFDXcUEA05QbjhygBDcLskubaOFV/pub';
 const sources = {
   tt: {name:'TT Komdigi', gid:'1641420278'},
-  ra: {name:'Repetitive Alarm', gid:'229022451'}
+  ra: {name:'P1 · Repetitive Alarm'}
 };
 const keys = Object.keys(sources);
+const priorities = ['P1','P2'];
 const fields = [
-  ['site','Site ID'], ['name','Site Name'], ['pic','Escalate To'], ['finding','Finding NOC'],
-  ['circle','Circle'], ['wo','WO'], ['rca','RCA'], ['remarks','Summary Remarks'], ['rma','RMA']
+  ['site','Site ID'], ['name','Site Name'], ['pic','Assigned Team (PIC)'], ['finding','NOC Findings'],
+  ['circle','Circle'], ['wo','Work Order'], ['rca','RCA'], ['remarks','Summary Remarks'], ['rma','RMA']
 ];
 const caseColumns = [
-  ...fields.slice(0,2), ['aging','Aging (hari)'], ['statusDisplay','Status'], ...fields.slice(2)
+  ...fields.slice(0,2), ['aging','Aging (days)'], ['statusDisplay','Status'], ['priority','Priority'], ...fields.slice(2)
 ];
 const alias = {
   site:['site id','siteid','id site','site code','kode site','ne id','site number'],
   name:['site name','sitename','nama site','ne name'],
   pic:['escalate to','escalate to pic','escalation to','escalated to','pic','pic handling','pic escalation','assigned to','owner','team'],
   finding:['finding noc','noc finding','findings noc','noc findings','finding','alarm name','alarm','problem','issue'],
+  soc:['finding soc','soc finding','findings soc','soc findings'],
   circle:['circle','circle name','network circle','region circle','regional','region','area'],
   wo:['wo','wo no','wo number','wo id','work order','workorder','work order number'],
   rca:['rca','rca category','category rca','root cause','root cause analysis','root cause category','rca final'],
+  subRca:['sub rca','rca subcategory','rca sub category','root cause subcategory'],
   remarks:['summary remarks','summary remark','remarks summary','summary update','latest update','last update remarks','remarks','remark','summary','follow up','progress'],
   rma:['rma','rma number','no rma','rma no','rma id','rma ticket'],
   status:['status','status tt','tt status','current status','ticket status','case status','alarm status','wo status','status open close','open closed','open close'],
@@ -72,21 +79,20 @@ const alias = {
   aging:['aging days','age days','aging day','aging ticket','aging','age','duration days','days open','open days','days','umur','lama hari','duration day'],
   ticket:['ctt number','ctt no','ctt','tt number','tt no','tt id','ticket number','ticket no','ticket id','incident number','incident id','inc number','no tt','no ticket','trouble ticket']
 };
-const state = Object.fromEntries(keys.map(key => [key,{data:null,error:'',raw:null,mode:'live',dateOrder:'auto',checked:null}]));
-const colors = {open:'#d05b4d',closed:'#117f70',palette:['#216db7','#8260ae','#ae6912','#117f70','#a74373','#57748f','#587032','#8b4d38']};
+const state = {tt:{data:null,error:'',raw:null,mode:'live',dateOrder:'auto',checked:null}};
+const colors = {open:'#be463c',closed:'#087b6c',backlog:'#a36616',total:'#163d75',palette:['#216db7','#8260ae','#ae6912','#117f70','#a74373','#57748f','#587032','#8b4d38']};
 const baseCircles = ['JAYA','JAVA','SUMATERA','KALISUMAPA'];
-const sampleNames = {tt:'TT KOMDIGI',ra:'Repetitive Alarm'};
 const pendingRemarks = 'Under Analysis NOC';
-const int = n => new Intl.NumberFormat('id-ID').format(n);
+const int = n => new Intl.NumberFormat('en-GB').format(n);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const clean = s => String(s ?? '').trim();
 const blank = s => /^(?:|[-–—]+|n\/?a|#n\/a|null)$/i.test(clean(s));
 const dayFormat = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'});
-const dtDate = new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'2-digit',year:'numeric'});
-const dtTime = new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const dtDate = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',day:'2-digit',month:'2-digit',year:'numeric'});
+const dtTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const dayKey = d => dayFormat.formatToParts(d).filter(p=>p.type!=='literal').map(p=>p.value).join('-');
-const timestamp = d => d ? dtDate.format(d)+' · '+dtTime.format(d).replaceAll('.',':')+' WIB' : 'Belum tersedia';
+const timestamp = d => d ? dtDate.format(d)+' · '+dtTime.format(d).replaceAll('.',':')+' WIB' : 'Unavailable';
 const dayMs = 86400000;
 let demo = false;
 let syncBusy = false;
@@ -96,10 +102,11 @@ let page = 0;
 let toastTimer;
 const pageSize = 25;
 const chartModels = {};
+const closedTotals = {tt:false,ra:false};
 
 function parseCsv(input) {
   const text = input.replace(/^\uFEFF/,'');
-  if (/^\s*</.test(text)) throw new Error('Respons Google bukan berkas CSV.');
+  if (/^\s*</.test(text)) throw new Error('Google Sheets returned a response that is not CSV.');
   const lines = [];
   let row = [], cell = '', quoted = false;
   for (let index=0; index<text.length; index++) {
@@ -114,7 +121,7 @@ function parseCsv(input) {
     }
     cell += ch;
   }
-  if (quoted) throw new Error('CSV berakhir di tengah kolom bertanda kutip.');
+  if (quoted) throw new Error('The CSV ends inside a quoted field.');
   if (cell || row.length) lines.push([...row,cell]);
   return lines;
 }
@@ -163,7 +170,7 @@ function transform(raw,dateOrder) {
   }
   const columns = best.columns;
   if (!columns || columns.status<0 || [columns.site,columns.name,columns.ticket,columns.wo].every(i=>i<0)) {
-    throw new Error('Header Status dan identitas kasus (Site ID, Site Name, CTT atau WO) tidak ditemukan.');
+    throw new Error('The CSV must contain Status and at least one ticket identifier (Site ID, Site Name, CTT, or Work Order).');
   }
   const rows = matrix.slice(best.index+1);
   if (dateOrder==='auto') {
@@ -183,21 +190,23 @@ function transform(raw,dateOrder) {
     if (/^(grand total|total|site id)$/.test(norm(value('site') || value('name') || value('ticket') || value('wo')))) continue;
     const record = Object.fromEntries(fields.map(([key])=>[key,value(key)]));
     record.remarks ||= pendingRemarks;
+    record.priority = columns.soc<0 ? '' : /repetitive/i.test(value('soc')) ? 'P1' : 'P2';
+    record.subRca = value('subRca');
     record.ticket = value('ticket');
     record.statusText = value('status');
     record.status = statusOf(record.statusText);
-    record.circle = record.circle.toUpperCase() || 'Tanpa Circle';
+    record.circle = record.circle.toUpperCase() || 'Unassigned Circle';
     record.escalated = parseDay(value('opened') || value('cohort'),dateOrder);
-    record.cohort = parseDay(value('cohort'),dateOrder) || record.escalated;
     record.closed = parseDay(value('closedAt'),dateOrder);
     const age = value('aging').match(/^(\d+(?:[.,]\d+)?)(?:\s*(?:days?|hari))?$/i);
     record.age = age ? Number(age[1].replace(',','.')) : null;
     data.push(record);
   }
   const missingDates = columns.opened<0 && columns.cohort<0;
-  const missingClose = columns.closedAt<0;
-  const missingFields = fields.filter(([field])=>columns[field]<0).map(([,label])=>label);
-  return {rows:data,missingDates,missingClose,missingFields};
+  const missingFields = [...fields,['subRca','Sub RCA']].filter(([field])=>columns[field]<0).map(([,label])=>label);
+  if (columns.closedAt<0) missingFields.push('Closed Date');
+  const missingSoc = columns.soc<0;
+  return {rows:data,missingDates,missingFields,missingSoc};
 }
 
 function sourceUrl(key) {
@@ -218,7 +227,7 @@ async function loadSource(key) {
     Object.assign(item,{raw,data,error:'',checked:new Date()});
   } catch (error) {
     if (item.mode!=='live') return;
-    item.error = error.name==='TimeoutError' ? 'Permintaan melewati batas waktu.' : error.message;
+    item.error = error.name==='TimeoutError' ? 'The feed request timed out.' : error.message;
   }
 }
 
@@ -227,32 +236,32 @@ async function refresh(manual=false) {
   syncBusy = true;
   lastAttempt = Date.now();
   $('refresh').disabled = true;
-  $('refresh').textContent = 'Memuat…';
+  $('refresh').textContent = 'Loading…';
   render();
-  await Promise.all(keys.map(async key=>{
-    await loadSource(key);
-    if (demo && keys.every(k=>state[k].data)) demo = false;
-    render();
-  }));
+  await loadSource('tt');
+  if (demo && state.tt.data) demo = false;
   syncBusy = false;
   $('refresh').disabled = false;
-  $('refresh').textContent = '↻ Muat ulang';
+  $('refresh').textContent = '↻ Refresh';
   render();
-  if (manual) toast(keys.every(key=>state[key].data && !state[key].error) ? 'Data tersedia untuk kedua sumber.' : 'Periksa status masing-masing feed.');
+  if (manual) toast(state.tt.error ? 'Refresh failed. Check the feed status.' : state.tt.mode==='import' ? 'Using the imported CSV.' : 'Komdigi feed refreshed.');
 }
 
 function dateShift(day,offset) { return new Date(Date.parse(day+'T00:00:00Z')+offset*dayMs).toISOString().slice(0,10); }
 const sampleAnchor = dayKey(new Date());
-const demoData = Object.fromEntries(keys.map((key,keyIndex)=>[key,{rows:Array.from({length:keyIndex ? 24 : 116},(_,i)=>{
+const demoData = {rows:Array.from({length:116},(_,i)=>{
   const escalated = dateShift(sampleAnchor,-((i*47+i%5)%13));
-  const status = i%5 < (keyIndex ? 3 : 2) ? 'Open' : 'Closed';
+  const status = i%5 < 2 ? 'Open' : 'Closed';
   const proposed = dateShift(escalated,i%4);
-  return {site:'DEMO-'+String(i+1).padStart(3,'0'),name:'Site Contoh '+(i+1),pic:['FSO','NOC HD','TLP DHost','RO','FLP'][i%5],finding:'Alarm simulasi',circle:baseCircles[i%4],wo:'WO-DEMO-'+i,rca:['Power','HW RAN','Link Degraded','Belum diisi','Force Majeure','Stolen'][i%6],remarks:'Contoh catatan tindak lanjut operator.',rma:'',ticket:'',status,statusText:status,cohort:escalated,escalated,closed:status==='Closed' ? (proposed>sampleAnchor ? sampleAnchor : proposed) : '',age:(Date.parse(sampleAnchor)-Date.parse(escalated))/dayMs};
-})}]));
-const activeData = key => demo ? demoData[key] : state[key].data;
+  return {site:'DEMO-'+String(i+1).padStart(3,'0'),name:'Demo Site '+(i+1),priority:i%4===0?'P1':'P2',pic:['FSO','NOC HD','TLP DHost','RO','FLP'][i%5],finding:'Simulated alarm',circle:baseCircles[i%4],wo:'WO-DEMO-'+i,rca:['Power','HW RAN','Link Degraded','','Force Majeure','Stolen'][i%6],subRca:i%6===0?'Rectifier failure':'',remarks:'Example NOC follow-up.',rma:'',ticket:'',status,statusText:status,escalated,closed:status==='Closed' ? (proposed>sampleAnchor ? sampleAnchor : proposed) : '',age:(Date.parse(sampleAnchor)-Date.parse(escalated))/dayMs};
+})};
+const activeData = key => {
+  const data=demo ? demoData : state.tt.data;
+  if (key==='tt') return data;
+  return data && !data.missingSoc ? {...data,rows:data.rows.filter(row=>row.priority==='P1')} : null;
+};
 const rowsFor = key => activeData(key)?.rows ?? [];
 const range = () => Number($('period').value);
-const trendMode = {tt:'cohort',ra:'cohort'};
 const countBy = (list,get) => {
   const counts = new Map();
   for (const row of list) { const name=get(row); counts.set(name,(counts.get(name)||0)+1); }
@@ -271,7 +280,7 @@ function ageOf(row,reference) {
 }
 
 function casesByAge(key) {
-  const reference=dayKey(state[key].checked||new Date());
+  const reference=dayKey(state.tt.checked||new Date());
   return rowsFor(key).map(row=>({
     ...row,
     aging:ageOf(row,reference),
@@ -280,16 +289,18 @@ function casesByAge(key) {
 }
 const shortDate = day => day.slice(8,10)+'/'+day.slice(5,7);
 const closeRate = stats => stats.total ? Math.round(stats.closed/stats.total*1000)/10 : 0;
-const percent = value => value.toLocaleString('id-ID',{maximumFractionDigits:1})+'%';
+const percent = value => value.toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
 const groupColors = index => colors.palette[index%colors.palette.length];
 
-function trendDays(rows,today,period,cohort) {
+function trendDays(rows,today,period) {
   const windowStart=dateShift(today,1-period);
   let first='';
   for (const row of rows) {
-    for (const day of [row.escalated,...(!cohort && row.status==='Closed' ? [row.closed] : [])]) {
-      if (day>=windowStart && day<=today && (!first || day<first)) first=day;
-    }
+    const day=row.escalated;
+    if (!day || day>today) continue;
+    if (day<windowStart && row.status!=='Open') continue;
+    const visible=day<windowStart ? windowStart : day;
+    if (!first || visible<first) first=visible;
   }
   if (!first) return [];
   const length=(Date.parse(today)-Date.parse(first))/dayMs+1;
@@ -297,54 +308,75 @@ function trendDays(rows,today,period,cohort) {
 }
 
 function trendCaption(model) {
-  if (!model.available) return 'Menunggu data sumber';
-  if (!model.from) return 'Tidak ada aktivitas bertanggal dalam '+range()+' hari terakhir';
+  if (!model.available) return 'Waiting for source data';
+  if (!model.from) return 'No dated activity in the last '+range()+' days';
   const end=model.from===model.to ? '' : '–'+shortDate(model.to);
-  return 'Tren '+shortDate(model.from)+end+' · WIB';
+  return 'Trend Period · '+shortDate(model.from)+end+' WIB';
+}
+
+const picLabel = row => row.pic || 'Unassigned';
+function dailyStatus(rows,days,today) {
+  const dated=rows.filter(row=>row.escalated && row.escalated<=today);
+  const total=countBy(dated,row=>row.escalated);
+  const closed=countBy(dated.filter(row=>row.status==='Closed'),row=>row.escalated);
+  const open=countBy(dated.filter(row=>row.status==='Open'),row=>row.escalated);
+  let backlog=0;
+  for (const [day,count] of open) if (days.length && day<days[0]) backlog+=count;
+  return days.map(day=>{
+    const openOnDay=open.get(day)||0;
+    if (day<today) backlog+=openOnDay;
+    return {total:total.get(day)||0,closed:closed.get(day)||0,backlog,newOpen:day===today?openOnDay:0};
+  });
+}
+
+function rcaBreakdown(rows) {
+  const grouped=Map.groupBy(rows,row=>row.rca || 'Unclassified RCA');
+  return sortCounts(countBy(rows,row=>row.rca || 'Unclassified RCA')).flatMap(([name,count])=>[
+    [name,count,0],...sortCounts(countBy(grouped.get(name),row=>row.subRca || 'Unspecified Sub RCA'))
+      .map(([label,value])=>[label,value,1])
+  ]);
 }
 
 function modelFor(key) {
   const data = activeData(key);
   const rows = data?.rows ?? [];
   const open = rows.filter(r=>r.status==='Open');
-  const opened = rows.filter(r=>['Open','Closed'].includes(r.status));
-  const circles = circleNames(rows).map(name=>({name,...tally(rows.filter(r=>r.circle===name))}));
+  const circles = circleNames(rows).map(name=>{
+    const cases=rows.filter(r=>r.circle===name);
+    const teams=[...Map.groupBy(cases,picLabel)].map(([name,group])=>({name,...tally(group)}))
+      .sort((a,b)=>b.open-a.open||b.total-a.total||a.name.localeCompare(b.name));
+    return {name,...tally(cases),teams};
+  });
   const today = dayKey(new Date());
-  const cohort = trendMode[key]==='cohort';
-  const days = trendDays(opened,today,range(),cohort);
+  const days = trendDays(rows,today,range());
   const from = days[0] || '';
   const inPeriod = from ? open.filter(r=>r.escalated>=from && r.escalated<=today) : [];
-  const stats = tally(rows);
-  const datesNote = data?.missingDates ? 'Kolom tanggal eskalasi tidak tersedia.' : '';
-  const missingOpen = rows.filter(r=>!r.escalated && ['Open','Closed'].includes(r.status)).length;
-  const missingClosed = rows.filter(r=>r.status==='Closed' && !r.closed).length;
-  const picLabel = r=>r.pic || 'Belum ditetapkan';
-  const rcaLabel = r=>r.rca || 'Belum diisi';
-  const totalPIC = countBy(open,picLabel);
-  const totalRCA = sortCounts(countBy(open,rcaLabel));
+  const stats = {...tally(rows),backlog:open.filter(r=>r.escalated && r.escalated<today).length};
+  const datesNote = data?.missingDates ? 'Escalated Date column is unavailable.' : '';
+  const missingDates = rows.filter(r=>!r.escalated).length;
+  const daily=dailyStatus(rows,days,today);
   const dateSeries = (name,color,basis,label,items) => {
     const values = countBy(items,r=>basis(r));
     return {name,color,label,values:days.map(day=>values.get(day)||0)};
   };
   const picture = {
-    daily:{kind:'group',title:cohort ? 'Status harian Open & Closed' : 'Eskalasi & penutupan harian',sub:cohort ? 'Status tiket saat ini per tanggal eskalasi.' : 'Jumlah tiket yang dieskalasi dan ditutup pada tiap tanggal kejadian.',labels:days,series:[
-      dateSeries(cohort ? 'Open' : 'Eskalasi baru',colors.open,r=>r.escalated,'',cohort ? open : opened),
-      dateSeries(cohort ? 'Closed' : 'Penutupan',colors.closed,r=>cohort ? r.escalated : r.closed,'',rows.filter(r=>r.status==='Closed'))
-    ],note:[datesNote,missingOpen ? int(missingOpen)+' tanpa tanggal eskalasi valid.' : '',!cohort && missingClosed ? int(missingClosed)+' Closed tanpa tanggal tutup valid.' : ''].filter(Boolean).join(' ')},
-    circle:{kind:'stack',title:'Trend Open per Circle',sub:'Kasus yang masih Open menurut tanggal eskalasi.',labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>r.escalated,int(c.open)+' Open',inPeriod.filter(r=>r.circle===c.name))),note:datesNote},
-    totals:{kind:'table',title:'Status per Circle',sub:'Seluruh kasus valid dari feed, di luar pilihan periode tren.',rows:circles,stats}
+    daily:{kind:'combo',title:'Daily Ticket Status & Backlog',sub:'Closed and Total TT are grouped by escalation date. Backlog carries forward outstanding tickets.',labels:days,series:[
+      ...[['closed','Closed'],['backlog','Backlog'],['newOpen','New Open']].map(([field,name])=>({
+        name,color:colors[field==='newOpen'?'open':field],values:daily.map(day=>day[field])
+      })),
+      {name:'Total TT',color:colors.total,line:true,values:daily.map(day=>day.total)}
+    ],note:['New Open counts only tickets escalated today that remain open.',datesNote,missingDates ? int(missingDates)+' tickets without an escalation date are excluded from the trend.' : ''].filter(Boolean).join(' ')},
+    circle:{kind:'stack',title:'Open Tickets by Circle',sub:'Currently open tickets grouped by escalation date.',labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>r.escalated,int(c.open)+' Open',inPeriod.filter(r=>r.circle===c.name))),note:datesNote},
+    totals:{kind:'table',title:'Status by Circle and Assigned Team',sub:'Assigned team detail for open tickets.',rows:circles,stats,showClosed:closedTotals[key]}
   };
   if (key==='tt') {
-    const highlighted = sortCounts(countBy(inPeriod,picLabel)).slice(0,6).map(([name])=>name);
-    if (!highlighted.length) highlighted.push(...sortCounts(totalPIC).slice(0,6).map(([name])=>name));
-    const remaining = open.filter(r=>!highlighted.includes(picLabel(r)));
-    picture.pic = {kind:'stack',title:'Trend Open per PIC',sub:'Tanggal eskalasi · legenda menampilkan backlog seluruh feed.',labels:days,series:highlighted.map((name,i)=>dateSeries(name,groupColors(i),r=>r.escalated,int(totalPIC.get(name)),inPeriod.filter(r=>picLabel(r)===name))),note:datesNote};
-    if (remaining.length) picture.pic.series.push(dateSeries('PIC lain','#8395a9',r=>r.escalated,int(remaining.length),remaining));
-    picture.rca = {kind:'rank',title:'RCA kasus Open',sub:'Distribusi RCA dari seluruh backlog saat ini.',items:totalRCA};
+    picture.rca = {kind:'rank',title:'Root Causes of Open Tickets',sub:'Open tickets grouped by RCA and Sub RCA.',items:rcaBreakdown(open)};
   } else {
-    picture.closedCircle={kind:'stack',title:'Trend Closed per Circle',sub:cohort ? 'Kasus Closed menurut tanggal eskalasi.' : 'Penutupan kasus menurut tanggal Closed.',
-      labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>cohort?r.escalated:r.closed,int(c.closed)+' Closed',rows.filter(r=>r.status==='Closed'&&r.circle===c.name))),
-      note:cohort ? datesNote : missingClosed ? int(missingClosed)+' Closed tanpa tanggal tutup valid.' : ''};
+    picture.closedCircle={kind:'stack',title:'Closed Tickets by Circle',sub:'Currently closed tickets grouped by escalation date.',
+      labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>r.escalated,int(c.closed)+' Closed',rows.filter(r=>r.status==='Closed'&&r.circle===c.name))),
+      note:datesNote};
+    picture.balance={kind:'balance',title:'Open vs. Closed by Circle',sub:'Current P1 ticket status by Circle.',
+      rows:circles,series:[{name:'Open',color:colors.open},{name:'Closed',color:colors.closed}]};
   }
   for (const chart of Object.values(picture)) chart.unavailable = !data;
   return {key,stats,picture,from,to:today,available:!!data};
@@ -373,7 +405,7 @@ function fit(ctx,text,width,size=12,weight=650) {
 
 function paintChart(ctx,chart,w,h) {
   if (chart.unavailable) {
-    paintText(ctx,'Menunggu data sumber',w/2,h/2,{align:'center',color:'#526b81'});
+    paintText(ctx,'Waiting for source data',w/2,h/2,{align:'center',color:'#526b81'});
     return;
   }
   if (chart.kind==='balance') {
@@ -394,15 +426,17 @@ function paintChart(ctx,chart,w,h) {
   }
   if (chart.kind==='rank') {
     if (!chart.items.length) {
-      paintText(ctx,'Tidak ada kasus Open',w/2,h/2,{align:'center',color:'#526b81'});
+      paintText(ctx,'No open tickets',w/2,h/2,{align:'center',color:'#526b81'});
       return;
     }
     const start=Math.min(190,w*.38), span=w-start-53, max=chart.items[0][1];
-    chart.items.forEach(([name,value],index)=>{
+    chart.items.forEach(([name,value,depth],index)=>{
       const y=22+index*26;
-      paintText(ctx,fit(ctx,name,start-15),0,y,{size:12,weight:650});
+      if (!depth) { ctx.fillStyle='#f1f6fb'; ctx.fillRect(0,y-11,w,22); }
+      const indent=depth?13:3;
+      paintText(ctx,fit(ctx,name,start-indent-8,12,depth?500:750),indent,y,{size:12,weight:depth?500:750});
       ctx.fillStyle='#eaf0f6'; ctx.fillRect(start,y-6,span,12);
-      ctx.fillStyle=name==='Belum diisi' ? '#8a9aab' : '#216db7';
+      ctx.fillStyle=depth ? '#7197bd' : '#216db7';
       ctx.fillRect(start,y-6,span*value/max,12);
       paintText(ctx,int(value),w-5,y,{size:12,weight:750,align:'right'});
     });
@@ -410,12 +444,14 @@ function paintChart(ctx,chart,w,h) {
   }
   const {labels,series,kind}=chart;
   if (!labels.length) {
-    paintText(ctx,'Tidak ada aktivitas bertanggal pada periode ini',w/2,h/2,{align:'center',color:'#526b81'});
+    paintText(ctx,'No dated activity in this period',w/2,h/2,{align:'center',color:'#526b81'});
     return;
   }
-  const left=42,right=w-9,top=18,bottom=h-38;
+  const left=42,right=w-9,top=24,bottom=h-38;
   const step=(right-left)/labels.length;
-  const heights=labels.map((_,i)=>kind==='stack' ? series.reduce((sum,s)=>sum+s.values[i],0) : Math.max(0,...series.map(s=>s.values[i])));
+  const bars=series.filter(s=>!s.line);
+  const line=series.find(s=>s.line);
+  const heights=labels.map((_,i)=>Math.max(line?.values[i]||0,bars.reduce((sum,s)=>sum+s.values[i],0)));
   const peak=Math.max(0,...heights);
   const interval=Math.max(1,Math.ceil(peak/4));
   const limit=interval*4;
@@ -433,45 +469,81 @@ function paintChart(ctx,chart,w,h) {
     }
     let running=0;
     const totalWidth=Math.min(48,step*.74);
-    series.forEach((s,si)=>{
+    bars.forEach(s=>{
       const value=s.values[index];
       if (!value) return;
-      const width=kind==='stack' ? totalWidth : totalWidth/series.length-1;
-      const x=kind==='stack' ? center-width/2 : center-totalWidth/2+si*(width+1);
-      const end=kind==='stack' ? running : 0;
       ctx.fillStyle=s.color;
-      ctx.fillRect(x,bottom-(end+value)*scale,width,value*scale);
-      if (kind==='group' && step>=34) paintText(ctx,int(value),x+width/2,bottom-value*scale-8,{size:10,weight:750,align:'center',color:s.color});
-      if (kind==='stack' && step>=31 && value*scale>19) paintText(ctx,int(value),center,bottom-(end+value/2)*scale,{size:10,weight:750,align:'center',color:'#fff'});
+      ctx.fillRect(center-totalWidth/2,bottom-(running+value)*scale,totalWidth,value*scale);
+      if (step>=31 && value*scale>16) paintText(ctx,int(value),center,bottom-(running+value/2)*scale,{size:10,weight:750,align:'center',color:'#fff'});
       running+=value;
     });
     if (kind==='stack' && running && step>=31) paintText(ctx,int(running),center,bottom-running*scale-8,{size:10,weight:750,align:'center'});
   }
-  if (!peak) paintText(ctx,'Tidak ada kasus pada periode ini',left+(right-left)/2,h*.47,{size:13,align:'center',color:'#526b81',weight:650});
+  if (line && peak) {
+    const points=line.values.map((value,i)=>[left+step*(i+.5),bottom-value*scale,value]);
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.lineWidth=2.5;ctx.strokeStyle=line.color;ctx.stroke();ctx.lineWidth=1;
+    for (const [x,y,value] of points) {
+      ctx.beginPath();ctx.arc(x,y,3.6,0,2*Math.PI);
+      ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=line.color;ctx.stroke();
+      if (value && step>=31) {
+        rounded(ctx,x-12,y-20,24,13,3,'#fff');
+        paintText(ctx,int(value),x,y-13,{size:10,weight:800,align:'center',color:line.color});
+      }
+    }
+  }
+  if (!peak) paintText(ctx,'No tickets in this period',left+(right-left)/2,h*.47,{size:13,align:'center',color:'#526b81',weight:650});
 }
 
 function legendHtml(series) {
-  return (series||[]).map(s=>'<span><i class="swatch" aria-hidden="true" style="background:'+s.color+'"></i>'+esc(s.name)+(s.label ? ' · '+esc(s.label) : '')+'</span>').join('');
+  return (series||[]).map(s=>'<span><i class="swatch'+(s.line?' swatch-line':'')+'" aria-hidden="true" style="background:'+s.color+'"></i>'+esc(s.name)+(s.label ? ' · '+esc(s.label) : '')+'</span>').join('');
+}
+
+function metricCards(stats) {
+  return [
+    ['Total TT',int(stats.total),colors.total],['Open',int(stats.open),colors.open],
+    ['Closed',int(stats.closed),colors.closed],['Backlog',int(stats.backlog),colors.backlog,'Open tickets escalated before today'],
+    ['Closure Rate',percent(closeRate(stats)),colors.total]
+  ];
+}
+
+function breakdownRows(chart) {
+  return [
+    ...chart.rows.flatMap(circle=>[circle,...circle.teams.filter(team=>team.open>0).map(team=>({...team,detail:true}))]),
+    {name:'Grand Total',...chart.stats,grandTotal:true}
+  ];
+}
+
+function breakdownColumns(chart) {
+  return chart.showClosed
+    ? [['open','Open'],['closed','Closed'],...(chart.stats.other?[['other','Other']]:[]),['total','Total TT']]
+    : [['open','Open']];
+}
+
+function breakdownValue(row,field) {
+  return row.detail && field!=='open' ? '' : int(row[field]);
 }
 
 function circleTable(model,key) {
-  if (model.unavailable) return '<p class="empty">Menunggu data sumber</p>';
-  const other = model.stats.other>0;
-  function values(c) {
-    return '<td class="open">'+int(c.open)+'</td><td class="closed">'+int(c.closed)+'</td>'+
-      (other ? '<td>'+int(c.other)+'</td>' : '')+'<td>'+int(c.total)+'</td>';
-  }
-  return '<div class="circle-scroll"><table class="circle-table"><thead><tr><th>Circle</th><th>Open</th><th>Closed</th>'+
-    (other ? '<th>Lain</th>' : '')+'<th>Total</th></tr></thead><tbody>'+
-    model.rows.map(c=>'<tr><th scope="row"><button class="linkbtn" data-jump="'+key+'" data-circle="'+esc(c.name)+'">'+esc(c.name)+'</button></th>'+values(c)+'</tr>').join('')+
-    '<tr><th scope="row">Total</th>'+values(model.stats)+'</tr></tbody></table></div>';
+  if (model.unavailable) return '<p class="empty">Waiting for source data</p>';
+  const columns=breakdownColumns(model);
+  return '<div class="circle-breakdown" id="circle-breakdown-'+key+'"><table class="circle-table"><thead><tr><th>Circle / Assigned Team</th>'+
+    columns.map(([,label])=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
+    breakdownRows(model).map(row=>{
+      const name=row.detail || row.grandTotal ? esc(row.name) :
+        '<button class="linkbtn" data-jump="'+key+'" data-circle="'+esc(row.name)+'">'+esc(row.name)+'</button>';
+      return '<tr class="'+(row.detail?'team-row':'circle-row')+'"><th scope="row">'+name+'</th>'+
+        columns.map(([field])=>'<td class="'+field+'">'+breakdownValue(row,field)+'</td>').join('')+'</tr>';
+    }).join('')+'</tbody></table></div>';
 }
 
 function chartCard(key,id,chart) {
-  const mode = id==='daily' ? '<div class="chart-actions"><label>Dasar hitung <select data-trend="'+key+'" aria-label="Dasar hitung tren '+esc(sources[key].name)+'"><option value="cohort"'+(trendMode[key]==='cohort'?' selected':'')+'>Status per tanggal eskalasi</option><option value="event"'+(trendMode[key]==='event'?' selected':'')+'>Aktivitas per tanggal kejadian</option></select></label></div>' : '';
-  return '<article class="card"><h3>'+esc(chart.title)+'</h3><p class="sub">'+esc(chart.sub)+'</p>'+
-    (chart.kind==='table' ? circleTable(chart,key) : '<div class="legend">'+legendHtml(chart.series)+'</div><div class="chart-scroll"><canvas class="chart" id="chart-'+key+'-'+id+'" role="img" aria-label="'+esc(chart.title+(chart.items?.length ? ' · '+chart.items.map(([n,v])=>n+' '+v).join(', ') : ''))+'"></canvas></div>')+
-    (chart.note && !chart.unavailable ? '<div class="chart-actions">'+esc(chart.note)+'</div>' : '')+mode+'</article>';
+  const toggle=chart.kind==='table' && !chart.unavailable ? '<button class="btn closed-toggle" data-closed-totals="'+key+'" aria-expanded="'+chart.showClosed+'" aria-controls="circle-breakdown-'+key+'">'+(chart.showClosed?'Hide Closed':'Show Closed')+'</button>' : '';
+  return '<article class="card"><div class="card-heading"><div><h3>'+esc(chart.title)+'</h3><p class="sub">'+esc(chart.sub)+'</p></div>'+toggle+'</div>'+
+    (chart.kind==='table' ? circleTable(chart,key) : '<div class="legend">'+legendHtml(chart.series)+'</div><div class="chart-scroll'+(chart.kind==='rank'?' rca-scroll':'')+'"><canvas class="chart" id="chart-'+key+'-'+id+'" role="img" aria-label="'+esc(chart.title+(chart.items?.length ? ' · '+chart.items.map(([n,v])=>n+' '+v).join(', ') : ''))+'"></canvas></div>')+
+    (chart.note && !chart.unavailable ? '<div class="chart-actions">'+esc(chart.note)+'</div>' : '')+'</article>';
 }
 
 function drawScreenCharts() {
@@ -486,36 +558,41 @@ function drawScreenCharts() {
     const ctx=canvas.getContext('2d');
     ctx.scale(dpr,dpr);
     paintChart(ctx,chart,width,height);
+    if (chart.labels?.length) canvas.onpointermove=event=>{
+      const index=Math.floor((event.offsetX-42)/(width-51)*chart.labels.length);
+      const day=chart.labels[index];
+      canvas.title=day ? shortDate(day)+' · '+chart.series.map(s=>s.name+' '+int(s.values[index])).join(' · ') : '';
+    };
   }
+}
+
+function managementColumns(key) {
+  return key==='tt' ? [['daily','circle','rca'],['totals']] :
+    [['daily','circle','closedCircle'],['totals','balance']];
 }
 
 function renderSection(key) {
   const model=modelFor(key);
   chartModels[key]=model;
   const {stats,available,picture}=model;
-  const cards=[['Total kasus',int(stats.total)],['Open',int(stats.open)],['Closed',int(stats.closed)],['Persentase Closed',percent(closeRate(stats))]];
-  const kpis=cards.map(([label,v])=>'<div class="metric"><span>'+label+'</span><strong>'+(available?v:'—')+'</strong></div>').join('');
+  const kpis=metricCards(stats).map(([label,v,color,description])=>'<div class="metric" style="border-top-color:'+color+'"'+(description?' title="'+esc(description)+'"':'')+'><span>'+label+'</span><strong style="color:'+color+'">'+(available?v:'—')+'</strong></div>').join('');
   const card=id=>chartCard(key,id,picture[id]);
-  $(key).innerHTML='<div class="section-head"><div><span class="badge">'+(key==='tt'?'Trouble ticket':'Alarm berulang')+'</span><h2>'+sources[key].name+'</h2><p>'+trendCaption(model)+(stats.other?' · '+int(stats.other)+' status lain / kosong':'')+'</p></div></div>'+
-    '<div class="kpis">'+kpis+'</div><div class="charts">'+card('daily')+card('totals')+card('circle')+
-    (key==='tt' ? card('rca')+'<div style="grid-column:1/-1">'+card('pic')+'</div>' :
-      '<article class="card"><h3>Open &amp; Closed per Circle</h3><p class="sub">Perbandingan status saat ini dari seluruh kasus valid.</p><div class="legend">'+legendHtml([{name:'Open',color:colors.open},{name:'Closed',color:colors.closed}])+'</div><div class="chart-scroll"><canvas class="chart" id="chart-ra-balance" role="img" aria-label="Open dan Closed per Circle"></canvas></div></article><div style="grid-column:1/-1">'+card('closedCircle')+'</div>')+'</div>';
-  if (key==='ra') {
-    picture.balance={kind:'balance',title:'Open & Closed per Circle',sub:'Perbandingan status saat ini dari seluruh kasus valid.',rows:picture.totals.rows,unavailable:!available};
-  }
+  const columns=managementColumns(key).map(ids=>'<div class="chart-column">'+ids.map(card).join('')+'</div>').join('');
+  $(key).innerHTML='<div class="section-head"><div><span class="badge">'+(key==='tt'?'All Priorities':'Priority Monitoring')+'</span><h2>'+sources[key].name+'</h2><p>'+trendCaption(model)+(stats.other?' · '+int(stats.other)+' with other or unspecified status':'')+'</p></div></div>'+
+    '<div class="kpis">'+kpis+'</div><div class="charts">'+columns+'</div>';
 }
 
 function renderTable() {
   const rows=casesByAge(tab);
   const selected=$('circle').value;
   const circles=circleNames(rows);
-  $('circle').innerHTML='<option value="">Semua Circle</option>'+circles.map(c=>'<option>'+esc(c)+'</option>').join('');
+  $('circle').innerHTML='<option value="">All Circles</option>'+circles.map(c=>'<option>'+esc(c)+'</option>').join('');
   $('circle').value=circles.includes(selected) ? selected : '';
   const circle=$('circle').value,status=$('status').value;
-  const terms=clean($('query').value).toLocaleLowerCase('id').split(/\s+/).filter(Boolean);
+  const terms=clean($('query').value).toLowerCase().split(/\s+/).filter(Boolean);
   const matches=rows.filter(r=>{
     if (circle && r.circle!==circle || status && r.status!==status) return false;
-    const text=[...caseColumns.map(([k])=>r[k]),r.ticket,r.statusText,r.escalated,r.closed].join(' ').toLocaleLowerCase('id');
+    const text=[...caseColumns.map(([k])=>r[k]),r.ticket,r.statusText,r.escalated,r.closed].join(' ').toLowerCase();
     return terms.every(term=>text.includes(term));
   });
   page=Math.min(page,Math.max(0,Math.ceil(matches.length/pageSize)-1));
@@ -523,36 +600,30 @@ function renderTable() {
   $('case-body').innerHTML=shown.length ? shown.map(row=>'<tr>'+caseColumns.map(([k])=>{
     const value=row[k];
     const display=value==null || value==='' ? '—' : value;
-    if (k==='aging') return '<td class="case-age">'+(value==null ? '—' : value.toLocaleString('id-ID'))+'</td>';
+    if (k==='aging') return '<td class="case-age">'+(value==null ? '—' : value.toLocaleString('en-GB'))+'</td>';
     if (k==='statusDisplay') return '<td><span class="case-state" data-state="'+row.status+'">'+esc(display)+'</span></td>';
     return '<td>'+esc(display)+'</td>';
   }).join('')+'</tr>').join('') :
-    '<tr><td colspan="'+caseColumns.length+'" class="empty">'+(activeData(tab)?'Tidak ada kasus untuk filter ini.':'Data sumber belum tersedia.')+'</td></tr>';
-  $('row-count').textContent=matches.length ? int(start+1)+'–'+int(start+shown.length)+' dari '+int(matches.length)+' kasus' : '0 kasus ditampilkan';
+    '<tr><td colspan="'+caseColumns.length+'" class="empty">'+(activeData(tab)?'No tickets match these filters.':'Source data unavailable.')+'</td></tr>';
+  $('row-count').textContent=matches.length ? int(start+1)+'–'+int(start+shown.length)+' of '+int(matches.length)+' tickets' : '0 tickets displayed';
   $('prev').disabled=page===0;
   $('next').disabled=start+pageSize>=matches.length;
 }
 
 function render() {
-  const checked=keys.map(k=>state[k].checked).filter(Boolean).sort((a,b)=>b-a)[0];
-  $('lastSync').textContent=demo ? 'Data simulasi' : checked ? timestamp(checked).replace(' WIB','') : 'Menunggu feed';
-  $('feeds').innerHTML=keys.map(k=>{
-    const s=state[k];
-    const label=demo ? 'Simulasi' : s.mode==='import' ? 'CSV impor' : s.error ? (s.data?'Data terakhir':'Gagal dimuat') : s.data ? 'Terhubung' : syncBusy ? 'Memuat' : 'Menunggu';
-    const tone=demo || s.mode==='import' || s.error && s.data ? 'warn' : s.error ? 'bad' : s.data ? 'ok' : '';
-    return '<span class="pill" data-tone="'+tone+'" title="'+esc([s.checked ? timestamp(s.checked) : '',s.error].filter(Boolean).join(' • '))+'"><i class="dot" aria-hidden="true"></i>'+esc(sources[k].name)+' · '+label+'</span>';
-  }).join('');
-  const errors=keys.filter(k=>state[k].error);
-  const sheetWarnings=keys.filter(k=>state[k].data?.missingFields?.length);
+  const s=state.tt;
+  $('lastSync').textContent=demo ? 'Demo data' : s.checked ? timestamp(s.checked).replace(' WIB','') : 'Awaiting feed';
+  const label=demo ? 'Demo data' : s.mode==='import' ? 'Imported CSV' : s.error ? (s.data?'Last successful sync':'Feed unavailable') : s.data ? 'Connected' : syncBusy ? 'Loading' : 'Awaiting feed';
+  const tone=demo || s.mode==='import' || s.error && s.data ? 'warn' : s.error ? 'bad' : s.data ? 'ok' : '';
+  $('feeds').innerHTML='<span class="pill" data-tone="'+tone+'" title="'+esc([s.checked ? timestamp(s.checked) : '',s.error].filter(Boolean).join(' • '))+'"><i class="dot" aria-hidden="true"></i>Komdigi Ticket Feed · '+label+'</span>';
+  const messages=[];
+  if (s.error) messages.push(s.data ? 'Refresh failed. Showing data from the last successful sync.' : 'The Komdigi Ticket feed is unavailable. Verify the network connection and published CSV, or import a CSV from Data Source.');
+  if (s.data?.missingSoc) messages.push('Finding SOC is missing. Priority classification is unavailable.');
+  if (s.data?.missingFields?.length) messages.push('Missing columns: '+s.data.missingFields.join(', ')+'.');
   const notice=$('notice');
-  notice.hidden=!(demo || errors.length || sheetWarnings.length);
-  if (demo) notice.innerHTML='Anda sedang melihat data simulasi.<button class="btn" data-demo="off">Kembali ke feed</button>';
-  else if (errors.length) {
-    notice.innerHTML=esc(errors.map(k=>sources[k].name).join(' dan '))+' gagal dimuat.'+
-      (errors.some(k=>state[k].data)?' Data terakhir yang berhasil dimuat masih ditampilkan.':'')+
-      (location.protocol==='file:'?' Buka melalui URL GitHub Pages untuk sinkronisasi online, atau impor CSV lewat Sumber data.':' Periksa koneksi internet dan akses publik CSV, atau impor lewat Sumber data.')+
-      (!keys.some(k=>state[k].data)?'<button class="btn" data-demo="on">Lihat contoh</button>':'');
-  } else if (sheetWarnings.length) notice.textContent=sheetWarnings.map(k=>sources[k].name+' — kolom tidak ditemukan: '+state[k].data.missingFields.join(', ')).join(' · ');
+  notice.hidden=!(demo || messages.length);
+  if (demo) notice.innerHTML='Showing demonstration data.<button class="btn" data-demo="off">Return to live feed</button>';
+  else notice.innerHTML=esc(messages.join(' '))+(s.error&&!s.data?'<button class="btn" data-demo="on">View demo</button>':'');
   keys.forEach(renderSection);
   drawScreenCharts();
   renderTable();
@@ -587,56 +658,54 @@ function save(blob,filename) {
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
-const fileTag = () => (demo?'SIMULASI-':'')+dayKey(new Date())+'-'+dtTime.format(new Date()).replace(/\D/g,'');
+const fileTag = () => (demo?'DEMO-':'')+dayKey(new Date())+'-'+dtTime.format(new Date()).replace(/\D/g,'');
 
-function feedLabel(key) {
-  const source=state[key];
-  if (demo) return 'SIMULASI';
-  if (!source.data) return 'Data belum tersedia';
-  if (source.mode==='import') return 'CSV impor '+timestamp(source.checked);
-  return (source.error?'Data terakhir ':'Sinkron ')+timestamp(source.checked);
+function feedLabel() {
+  const source=state.tt;
+  if (demo) return 'DEMO DATA';
+  if (!source.data) return 'Source data unavailable';
+  if (source.mode==='import') return 'CSV imported '+timestamp(source.checked);
+  return (source.error?'Last available data: ':'Last sync: ')+timestamp(source.checked);
 }
 
 function createReport() {
   const divider='━━━━━━━━━━━━━━━━━━';
-  const today=dayKey(new Date());
-  const received=keys.map(k=>state[k].checked).filter(Boolean).sort((a,b)=>b-a)[0];
-  const all=keys.flatMap(rowsFor);
+  const reference=dayKey(demo?new Date():state.tt.checked||new Date());
+  const all=rowsFor('tt');
+  const open=all.filter(row=>row.status==='Open');
   const circles=circleNames(all);
+  const reportGroups=activeData('tt')?.missingSoc ? [{name:'Priority Unavailable',rows:open}] :
+    priorities.map(priority=>({name:priority+' TT',rows:open.filter(row=>row.priority===priority)}));
+  const stats=tally(all);
+  const backlog=open.filter(row=>row.escalated && row.escalated<dayKey(new Date())).length;
   const lines=[
     '*DIOC · DAILY ESCALATION REPORT*',
-    'TT Komdigi & Repetitive Alarm',
-    'Dibuat '+timestamp(new Date()),
-    ...(demo ? ['⚠️ *DATA SIMULASI*'] : keys.map(k=>sources[k].name+' · '+feedLabel(k))),
-    '',divider,'*1. OVERALL TICKET SUMMARY*',divider
+    'TT Komdigi',
+    'Generated '+timestamp(new Date()),
+    demo ? '⚠️ *DEMO DATA*' : feedLabel(),
+    '',divider,'*1. OVERALL TICKET SUMMARY*',divider,
+    'Total TT '+int(stats.total)+'  |  Open '+int(stats.open)+'  |  Closed '+int(stats.closed)+'  |  Backlog '+int(backlog)+(stats.other?'  |  Other '+int(stats.other):''),
+    reportGroups.map(group=>group.name+' '+int(group.rows.length)+' Open').join('  |  ')
   ];
-  for (const key of keys) {
-    const stats=tally(rowsFor(key));
-    lines.push('*'+sampleNames[key]+'*');
-    lines.push(activeData(key) ? 'Total '+int(stats.total)+'  |  🔴 Open '+int(stats.open)+'  |  🟢 Closed '+int(stats.closed)+(stats.other?'  |  Lain '+int(stats.other):'') : 'Data belum tersedia');
-  }
-  lines.push('',divider,'*2. OPEN TICKET BY CIRCLE*',divider);
+  lines.push('',divider,'*2. OPEN TICKETS BY CIRCLE*',divider);
   for (const circle of circles) {
-    const buckets=keys.map(k=>rowsFor(k).filter(r=>r.circle===circle && r.status==='Open'));
-    lines.push('',(buckets.some(group=>group.length)?'🔴 ':'⚪ ')+'*'+circle+'*');
-    keys.forEach((key,index)=>{
-      const group=buckets[index];
-      lines.push('*'+sampleNames[key]+'* — '+(activeData(key)?int(group.length)+' Open':'Data belum tersedia'));
-      for (const [pic,count] of sortCounts(countBy(group,r=>r.pic||'PIC belum ditetapkan'))) lines.push('• '+pic+': '+int(count));
-    });
+    lines.push('',(open.some(row=>row.circle===circle)?'🔴 ':'⚪ ')+'*'+circle+'*');
+    for (const group of reportGroups) {
+      const cases=group.rows.filter(row=>row.circle===circle);
+      lines.push('*'+group.name+'* — '+int(cases.length)+' Open');
+      for (const [pic,count] of sortCounts(countBy(cases,picLabel))) lines.push('• '+pic+': '+int(count));
+    }
   }
-  lines.push('',divider,'*3. HIGHLIGHT ISSUE*',divider);
-  for (const key of keys) {
-    lines.push('','*'+sampleNames[key]+'*');
-    if (!activeData(key)) { lines.push('Data belum tersedia'); continue; }
-    if (!rowsFor(key).some(row=>row.status==='Open')) { lines.push('Tidak ada kasus Open'); continue; }
+  lines.push('',divider,'*3. ISSUE HIGHLIGHTS*',divider);
+  for (const group of reportGroups) {
+    lines.push('','*'+group.name+'*');
+    if (!group.rows.length) { lines.push('No open tickets'); continue; }
     for (const circle of circles) {
-      const reference=demo?today:dayKey(state[key].checked||received||new Date());
-      const open=rowsFor(key).filter(row=>row.circle===circle && row.status==='Open')
+      const cases=group.rows.filter(row=>row.circle===circle)
         .sort((a,b)=>(ageOf(b,reference)??-1)-(ageOf(a,reference)??-1) || a.site.localeCompare(b.site));
-      if (!open.length) continue;
-      lines.push('','🔴 *'+circle+'* · '+int(open.length)+' kasus Open');
-      for (const row of open) {
+      if (!cases.length) continue;
+      lines.push('','🔴 *'+circle+'* · '+int(cases.length)+(cases.length===1?' open ticket':' open tickets'));
+      for (const row of cases) {
         const age=ageOf(row,reference);
         const remarks=row.remarks.replace(/\s+/g,' ').trim();
         lines.push('• '+(row.site||'—')+' - '+(row.name||'—')+' | '+(age===null?'Aging —':age+(age===1?' Day':' Days'))+' | '+remarks);
@@ -656,7 +725,7 @@ function copyReport() {
   (async()=>{
     let copied=false;
     try { await navigator.clipboard.writeText(field.value); copied=true; } catch { copied=legacy(); }
-    toast(copied?'Laporan disalin. Siap ditempel ke WAG.':'Teks dipilih. Tekan Ctrl+C untuk menyalin.');
+    toast(copied?'Report copied. Paste it into your WhatsApp group.':'Report selected. Press Ctrl+C to copy.');
   })();
 }
 
@@ -671,27 +740,56 @@ function legendLines(ctx,series,width) {
   let used=0;
   for (const s of series||[]) {
     const label=fit(ctx,s.name+(s.label?' · '+s.label:''),width-26,12);
-    const space=ctx.measureText(label).width+26;
+    const space=ctx.measureText(label).width+29;
     if (used+space>width && lines.at(-1).length) { lines.push([]); used=0; }
-    lines.at(-1).push({label,color:s.color,space}); used+=space;
+    lines.at(-1).push({label,color:s.color,space,line:s.line}); used+=space;
   }
   return lines[0].length?lines:[];
 }
 
-function paintTable(ctx,chart,x,y,w) {
-  if (chart.unavailable) {
-    paintText(ctx,'Menunggu data sumber',x+w/2,y+55,{align:'center',color:'#526b81'});
+function tableLayout(ctx,chart,w) {
+  if (chart.unavailable) return {height:120,rows:[]};
+  const columns=breakdownColumns(chart);
+  const headings=['Circle / Assigned Team',...columns.map(([,label])=>label)];
+  const positions=headings.map((_,i)=>i===0?10:w-12-(headings.length-1-i)*(w*.60)/(headings.length-1));
+  let height=0;
+  const rows=[{label:headings},...breakdownRows(chart)].map(row=>{
+    const values=row.label || [row.name,...columns.map(([field])=>breakdownValue(row,field))];
+    const labelX=10+(row.detail?12:0);
+    const maxLabelWidth=positions[1]-labelX-55;
+    ctx.font=(row.detail?500:750)+' 12px "Segoe UI",Arial,sans-serif';
+    let remaining=values[0], labels=[];
+    while (ctx.measureText(remaining).width>maxLabelWidth) {
+      let end=remaining.length-1;
+      while (end>1 && ctx.measureText(remaining.slice(0,end)).width>maxLabelWidth) end--;
+      const space=remaining.lastIndexOf(' ',end);
+      if (space>0) end=space;
+      labels.push(remaining.slice(0,end).trimEnd());
+      remaining=remaining.slice(end).trimStart();
+    }
+    labels.push(remaining);
+    const rowHeight=27+(labels.length-1)*14;
+    const result={values,labels,labelX,detail:row.detail,offset:height,height:rowHeight};
+    height+=rowHeight;
+    return result;
+  });
+  return {height,rows,positions};
+}
+
+function paintTable(ctx,layout,x,y,w) {
+  if (!layout.rows.length) {
+    paintText(ctx,'Waiting for source data',x+w/2,y+55,{align:'center',color:'#526b81'});
     return;
   }
-  const other=chart.stats.other>0;
-  const headings=['Circle','Open','Closed',...(other?['Lain']:[]),'Total'];
-  const positions=headings.map((_,i)=>i===0?x+10:x+w-12-(headings.length-1-i)*(w*.60)/(headings.length-1));
-  const lines=[headings,...[...chart.rows,{name:'Total',...chart.stats}].map(r=>[r.name,int(r.open),int(r.closed),...(other?[int(r.other)]:[]),int(r.total)])];
-  lines.forEach((values,index)=>{
-    const rowY=y+index*27;
-    ctx.fillStyle=index===0 || index===lines.length-1 ? '#eaf2f9' : index%2 ? '#fff' : '#f6f9fc';
-    ctx.fillRect(x,rowY,w,27);
-    values.forEach((value,i)=>paintText(ctx,i===0?fit(ctx,value,w*.38):value,positions[i],rowY+13.5,{size:12,weight:700,align:i?'right':'left',color:index && i===1?colors.open:index && i===2?colors.closed:'#25445f'}));
+  layout.rows.forEach((row,index)=>{
+    const rowY=y+row.offset;
+    ctx.fillStyle=row.detail ? '#fff' : '#eaf2f9';
+    ctx.fillRect(x,rowY,w,row.height);
+    const weight=row.detail?500:750;
+    row.labels.forEach((label,i)=>paintText(ctx,label,x+row.labelX,rowY+13.5+i*14,{size:12,weight}));
+    row.values.slice(1).forEach((value,i)=>paintText(ctx,value,x+layout.positions[i+1],rowY+row.height/2,{
+      size:12,weight,align:'right',color:index && i===0?colors.open:index && i===1?colors.closed:'#25445f'
+    }));
   });
 }
 
@@ -700,10 +798,13 @@ function capture() {
   try {
     const canvas=document.createElement('canvas');
     const ctx=canvas.getContext('2d');
-    const width=1240, pad=28, gap=13, cardWidth=(width-2*pad-gap)/2;
+    const width=1240, pad=28, gap=13;
+    const contentWidth=width-2*pad-gap;
+    const chartWidth=Math.round(contentWidth*.60);
+    const tableWidth=contentWidth-chartWidth;
     let y=120;
     const tasks=[];
-    function card(chart,x,y,w,h,legend) {
+    function card(chart,x,y,w,h,legend,table) {
       tasks.push(()=>{
         rounded(ctx,x,y,w,h,11,'#fff','#dce5ee');
         const inner=w-34;
@@ -713,12 +814,12 @@ function capture() {
         for (const line of legend) {
           let col=x+17;
           for (const s of line) {
-            rounded(ctx,col,plotY-4,8,8,2,s.color);
-            paintText(ctx,s.label,col+13,plotY,{size:12,weight:650}); col+=s.space;
+            rounded(ctx,col,plotY-(s.line?1.5:4),s.line?12:8,s.line?3:8,2,s.color);
+            paintText(ctx,s.label,col+15,plotY,{size:12,weight:650}); col+=s.space;
           }
           plotY+=17;
         }
-        if (chart.kind==='table') paintTable(ctx,chart,x+17,plotY,inner);
+        if (table) paintTable(ctx,table,x+17,plotY,inner);
         else {
           ctx.save(); ctx.translate(x+17,plotY+3);
           paintChart(ctx,chart,inner,barHeight(chart));ctx.restore();
@@ -726,12 +827,17 @@ function capture() {
         }
       });
     }
-    function row(charts) {
-      const w=charts.length===1?width-2*pad:cardWidth;
-      const captions=charts.map(chart=>legendLines(ctx,chart.series ?? (chart.kind==='balance' ? [{name:'Open',color:colors.open},{name:'Closed',color:colors.closed}] : []),w-34));
-      const h=Math.max(...charts.map((chart,i)=>82+captions[i].length*17+(chart.kind==='table'?(chart.rows.length+2)*27:barHeight(chart))+(chart.note?15:0)));
-      charts.forEach((chart,i)=>card(chart,pad+i*(w+gap),y,w,h,captions[i]));
-      y+=h+gap;
+    function paintColumn(charts,x,w,top) {
+      let nextY=top;
+      for (const chart of charts) {
+        const legend=legendLines(ctx,chart.series,w-34);
+        const table=chart.kind==='table' ? tableLayout(ctx,chart,w-34) : null;
+        const bodyHeight=table?.height ?? barHeight(chart);
+        const h=82+legend.length*17+bodyHeight+(chart.note?15:0);
+        card(chart,x,nextY,w,h,legend,table);
+        nextY+=h+gap;
+      }
+      return nextY;
     }
     for (const key of keys) {
       const model=chartModels[key];
@@ -739,9 +845,9 @@ function capture() {
       const sectionY=y;
       tasks.push(()=>{
         paintText(ctx,sources[key].name,pad,sectionY+14,{size:25,weight:800});
-        paintText(ctx,feedLabel(key)+' · '+trendCaption(model),width-pad,sectionY+14,{size:12,align:'right',color:'#526b81'});
-        const cards=[['Total kasus',int(stats.total),'#216db7'],['Open',int(stats.open),colors.open],['Closed',int(stats.closed),colors.closed],['Persentase Closed',percent(closeRate(stats)),'#216db7']];
-        const w=(width-2*pad-3*gap)/4;
+        paintText(ctx,feedLabel()+' · '+trendCaption(model),width-pad,sectionY+14,{size:12,align:'right',color:'#526b81'});
+        const cards=metricCards(stats);
+        const w=(width-2*pad-(cards.length-1)*gap)/cards.length;
         cards.forEach(([label,value,color],index)=>{
           const x=pad+index*(w+gap);
           rounded(ctx,x,sectionY+36,w,73,10,'#fff','#dce5ee');
@@ -750,10 +856,8 @@ function capture() {
         });
       });
       y+=121;
-      row([picture.daily,picture.totals]);
-      row([picture.circle,key==='tt'?picture.rca:picture.balance]);
-      row([key==='tt'?picture.pic:picture.closedCircle]);
-      y+=10;
+      const [left,right]=managementColumns(key).map(ids=>ids.map(id=>picture[id]));
+      y=Math.max(paintColumn(left,pad,chartWidth,y),paintColumn(right,pad+chartWidth+gap,tableWidth,y))+10;
     }
     y+=21;
     const scale=Math.min(2.25,Math.sqrt(14500000/(width*y)),7600/y);
@@ -762,19 +866,19 @@ function capture() {
     ctx.fillStyle='#edf2f7';ctx.fillRect(0,0,width,y);
     ctx.fillStyle='#0c2036';ctx.fillRect(0,0,width,103);
     ctx.fillStyle='#2c9bcc';ctx.fillRect(0,100,width,3);
-    paintText(ctx,'DIOC · NOC HELP DESK'+(demo?' · DATA SIMULASI':''),pad,25,{size:13,weight:800,color:'#9ae2fa'});
+    paintText(ctx,'DIOC · NOC HELP DESK'+(demo?' · DEMO DATA':''),pad,25,{size:13,weight:800,color:'#9ae2fa'});
     paintText(ctx,'TT Komdigi Escalation Progress',pad,60,{size:34,weight:800,color:'#fff'});
     paintText(ctx,timestamp(new Date()),width-pad,64,{size:13,color:'#d4e5f1',align:'right'});
     tasks.forEach(paint=>paint());
     paintText(ctx,'DIOC  ·  Google Sheets  ·  Asia/Jakarta',pad,y-18,{size:11,weight:700,color:'#526b81'});
     canvas.toBlob(blob=>{
       button.disabled=false;
-      if (blob) { save(blob,'Komdigi-trends-'+fileTag()+'.png');toast('Capture seluruh tren berhasil.'); }
-      else toast('PNG gagal dibuat.');
+      if (blob) { save(blob,'Komdigi-trends-'+fileTag()+'.png');toast('Dashboard snapshot downloaded.'); }
+      else toast('PNG export failed.');
     },'image/png');
   } catch (error) {
     button.disabled=false;
-    toast('PNG gagal dibuat: '+error.message);
+    toast('PNG export failed: '+error.message);
   }
 }
 
@@ -815,11 +919,11 @@ function zip(files) {
 
 function makeWorkbook() {
   const workbookColumns=[
-    ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ...caseColumns.slice(4)
+    ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ['ticket','CTT Number'], ...caseColumns.slice(4)
   ];
   const worksheets = keys.map(key=>{
     const values=[workbookColumns.map(([,label])=>label),...casesByAge(key).map(r=>workbookColumns.map(([field])=>r[field]))];
-    const columns=[15,25,14,15,19,17,18,36,19,29,21,76,31];
+    const columns=[15,25,14,15,19,17,23,12,23,36,19,29,21,76,31];
     return xmlHeader+'<worksheet xmlns="'+sheetNS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+
       columns.map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"/>').join('')+
       '</cols><sheetData>'+values.map((row,i)=>'<row r="'+(i+1)+'"'+(i===0?' ht="23" customHeight="1"':'')+'>'+
@@ -862,20 +966,20 @@ function makeWorkbook() {
 }
 
 function sourceFields() {
-  $('source-fields').innerHTML=keys.map(key=>'<fieldset><legend>'+sources[key].name+'</legend><p class="sub">'+esc(feedLabel(key))+'</p>'+
+  const key='tt';
+  $('source-fields').innerHTML='<fieldset><legend>Komdigi Ticket Feed</legend><p class="sub">'+esc(feedLabel())+'</p>'+
     (state[key].error ? '<p class="sub">'+esc(state[key].error)+'</p>' : '')+
-    '<p><a href="'+esc(sourceUrl(key))+'" target="_blank" rel="noopener">Buka CSV Google Sheets</a></p>'+
-    '<label>Impor CSV<input type="file" accept=".csv,text/csv" data-import="'+key+'"></label>'+
-    '<label>Format tanggal<select data-format="'+key+'">'+[['auto','Deteksi otomatis (default MM/DD)'],['mdy','MM/DD/YYYY'],['dmy','DD/MM/YYYY']].map(([v,name])=>'<option value="'+v+'"'+(state[key].dateOrder===v?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'+
-    '<p style="margin:10px 0 0"><button class="btn" data-live="'+key+'">Gunakan feed</button></p></fieldset>').join('');
+    '<p><a href="'+esc(sourceUrl(key))+'" target="_blank" rel="noopener">Open Google Sheets CSV</a></p>'+
+    '<label>Import CSV<input type="file" accept=".csv,text/csv" data-import="'+key+'"></label>'+
+    '<label>Source Date Format<select data-format="'+key+'">'+[['auto','Auto-detect (default MM/DD)'],['mdy','MM/DD/YYYY'],['dmy','DD/MM/YYYY']].map(([v,name])=>'<option value="'+v+'"'+(state[key].dateOrder===v?' selected':'')+'>'+name+'</option>').join('')+'</select></label>'+
+    '<p style="margin:10px 0 0"><button class="btn" data-live="'+key+'">Use live feed</button></p></fieldset>';
 }
 
 $('refresh').addEventListener('click',()=>refresh(true));
 $('capture').addEventListener('click',capture);
 $('excel').addEventListener('click',()=>{
   save(makeWorkbook(),'Komdigi-cases-'+fileTag()+'.xlsx');
-  const missing=keys.filter(key=>!activeData(key));
-  toast(missing.length ? 'Excel diunduh. Sheet '+missing.map(k=>sources[k].name).join(' dan ')+' kosong karena data tidak tersedia.' : 'Excel dua sheet berhasil diunduh.');
+  toast(activeData('ra') ? 'Excel workbook downloaded.' : 'Excel downloaded. P1 classification is unavailable.');
 });
 $('wag').addEventListener('click',()=>{ $('wag-text').value=createReport(); $('wag-dialog').showModal(); });
 $('copy').addEventListener('click',copyReport);
@@ -896,8 +1000,16 @@ document.querySelector('.tabs').addEventListener('keydown',event=>{
 document.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if (!button) return;
-  const {tab:key,jump,circle,close,demo:example,live}=button.dataset;
+  const {tab:key,jump,circle,close,demo:example,live,closedTotals:summaryKey}=button.dataset;
   if (key) setTab(key);
+  if (summaryKey) {
+    const chart=chartModels[summaryKey].picture.totals;
+    closedTotals[summaryKey]=!closedTotals[summaryKey];
+    chart.showClosed=closedTotals[summaryKey];
+    $('circle-breakdown-'+summaryKey).outerHTML=circleTable(chart,summaryKey);
+    button.textContent=chart.showClosed?'Hide Closed':'Show Closed';
+    button.setAttribute('aria-expanded',String(chart.showClosed));
+  }
   if (jump) {
     setTab(jump); $('query').value=''; $('status').value=''; $('circle').value=circle;renderTable();
     $('operator').scrollIntoView({block:'start',behavior:'smooth'});
@@ -912,12 +1024,7 @@ document.addEventListener('click',event=>{
   }
 });
 document.addEventListener('change',async event=>{
-  const {trend,import:key,format}=event.target.dataset;
-  if (trend) {
-    trendMode[trend]=event.target.value;
-    renderSection(trend);drawScreenCharts();
-    document.querySelector('[data-trend="'+trend+'"]').focus();
-  }
+  const {import:key,format}=event.target.dataset;
   if (format) {
     const s=state[format];
     s.dateOrder=event.target.value;
@@ -930,8 +1037,8 @@ document.addEventListener('change',async event=>{
       const raw=await file.text(),data=transform(raw,state[key].dateOrder);
       Object.assign(state[key],{mode:'import',raw,data,error:'',checked:new Date()});
       demo=false;page=0;render();sourceFields();
-      $('source-result').textContent=file.name+' dimuat · '+int(data.rows.length)+' kasus.';
-    } catch (error) { $('source-result').textContent='Impor gagal · '+error.message; }
+      $('source-result').textContent=file.name+' imported · '+int(data.rows.length)+' tickets.';
+    } catch (error) { $('source-result').textContent='Import failed · '+error.message; }
   }
 });
 let resizeFrame;
@@ -942,7 +1049,7 @@ document.addEventListener('visibilitychange',()=>{
   if (!document.hidden && Date.now()-lastAttempt>=refreshInterval) refresh();
 });
 window.addEventListener('online',()=>refresh());
-$('case-head').innerHTML='<tr>'+caseColumns.map(([key,label])=>'<th scope="col"'+(key==='aging'?' aria-sort="descending" title="Diurutkan dari aging tertinggi"':'')+'>'+esc(label)+(key==='aging'?' <span aria-hidden="true">↓</span>':'')+'</th>').join('')+'</tr>';
+$('case-head').innerHTML='<tr>'+caseColumns.map(([key,label])=>'<th scope="col"'+(key==='aging'?' aria-sort="descending" title="Sorted by highest aging"':'')+'>'+esc(label)+(key==='aging'?' <span aria-hidden="true">↓</span>':'')+'</th>').join('')+'</tr>';
 refresh();
 </script>
 </html>
