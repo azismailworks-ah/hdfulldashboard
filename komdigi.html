@@ -190,7 +190,8 @@ function transform(raw,dateOrder) {
     if (/^(grand total|total|site id)$/.test(norm(value('site') || value('name') || value('ticket') || value('wo')))) continue;
     const record = Object.fromEntries(fields.map(([key])=>[key,value(key)]));
     record.remarks ||= pendingRemarks;
-    record.priority = columns.soc<0 ? '' : /repetitive/i.test(value('soc')) ? 'P1' : 'P2';
+    record.soc = value('soc');
+    record.priority = columns.soc<0 ? '' : /repetitive/i.test(record.soc) ? 'P1' : 'P2';
     record.subRca = value('subRca');
     record.ticket = value('ticket');
     record.statusText = value('status');
@@ -920,11 +921,15 @@ function zip(files) {
 function makeWorkbook() {
   const workbookColumns=[
     ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ['ticket','CTT Number'],
-    ...caseColumns.slice(4).flatMap(column=>column[0]==='rca'?[column,['subRca','Sub RCA']]:[column])
+    ...caseColumns.slice(4).flatMap(column=>{
+      if (column[0]==='finding') return [['soc','Finding SOC'],column];
+      if (column[0]==='rca') return [column,['subRca','Sub RCA']];
+      return [column];
+    })
   ];
   const worksheets = keys.map(key=>{
     const values=[workbookColumns.map(([,label])=>label),...casesByAge(key).map(r=>workbookColumns.map(([field])=>r[field]))];
-    const columns=[15,25,14,15,19,17,23,12,23,36,19,29,21,26,76,31];
+    const columns=[15,25,14,15,19,17,23,12,23,38,36,19,29,21,26,76,31];
     return xmlHeader+'<worksheet xmlns="'+sheetNS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+
       columns.map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"/>').join('')+
       '</cols><sheetData>'+values.map((row,i)=>'<row r="'+(i+1)+'"'+(i===0?' ht="23" customHeight="1"':'')+'>'+
