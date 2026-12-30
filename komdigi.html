@@ -919,11 +919,12 @@ function zip(files) {
 
 function makeWorkbook() {
   const workbookColumns=[
-    ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ['ticket','CTT Number'], ...caseColumns.slice(4)
+    ...caseColumns.slice(0,4), ['escalated','Escalated Date'], ['closed','Closed Date'], ['ticket','CTT Number'],
+    ...caseColumns.slice(4).flatMap(column=>column[0]==='rca'?[column,['subRca','Sub RCA']]:[column])
   ];
   const worksheets = keys.map(key=>{
     const values=[workbookColumns.map(([,label])=>label),...casesByAge(key).map(r=>workbookColumns.map(([field])=>r[field]))];
-    const columns=[15,25,14,15,19,17,23,12,23,36,19,29,21,76,31];
+    const columns=[15,25,14,15,19,17,23,12,23,36,19,29,21,26,76,31];
     return xmlHeader+'<worksheet xmlns="'+sheetNS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+
       columns.map((width,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+width+'" customWidth="1"/>').join('')+
       '</cols><sheetData>'+values.map((row,i)=>'<row r="'+(i+1)+'"'+(i===0?' ht="23" customHeight="1"':'')+'>'+
