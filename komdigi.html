@@ -17,11 +17,14 @@ dialog{border:1px solid var(--line);border-radius:15px;width:min(760px,calc(100%
 @media screen and (max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}@media (max-width:430px){.circle-table th,.circle-table td{padding:7px 5px}.circle-table .team-row th{padding-left:12px}}
 @media(min-width:651px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .card-heading{display:flex;align-items:start;justify-content:space-between;gap:8px;flex-wrap:wrap}.closed-toggle{padding:5px 8px;font-size:11px}
+.rca-filter{display:grid;gap:3px;color:var(--muted);font-size:11px;font-weight:700}.rca-filter select{padding:4px 7px;font-size:12px}
+.progress-dialog{width:min(1620px,calc(100vw - 30px));max-height:calc(100dvh - 28px);padding:0;background:#eef3f9}.progress-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 20px;color:#fff;background:#122549;border-bottom:3px solid #32a6d0}.progress-header h2{margin:0;color:#fff}.progress-header .sub{color:#c3d4e7}.progress-tools{display:flex;align-items:end;flex-wrap:wrap;gap:6px}.progress-tools label{font-size:11px;font-weight:700;display:grid;gap:2px;color:#dbe9f6}.progress-tools .btn,.progress-tools input{min-height:36px}.progress-tools .close-progress{margin-left:5px}.progress-body{padding:14px;display:grid;grid-template-columns:minmax(320px, .85fr) minmax(0,1.15fr);gap:12px;align-items:start}.progress-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.progress-panel-head{background:#1b315b;color:#fff;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:9px 12px}.progress-panel-head h3{margin:0;font-size:16px}.progress-panel-head span{font-size:12px}.progress-matrix .progress-panel-head{background:#83176b}.progress-panel-body{padding:11px}.progress-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:8px}.progress-metric{min-width:0;border-radius:6px;padding:7px 5px;text-align:center;background:var(--metric-bg);color:var(--metric-ink,#fff)}.progress-metric strong,.progress-metric span,.progress-metric small{display:block}.progress-metric strong{font-size:clamp(17px,2vw,31px);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.progress-metric span{font-size:11px;font-weight:800}.progress-metric small{font-size:10px;line-height:1.25;margin-top:3px}.progress-change{padding:7px 8px;margin:0 0 10px;background:#edf4fa;line-height:1.45;font-size:11px;border-radius:5px;color:#294663}.progress-subhead{margin-top:11px;border-top:1px solid var(--line);padding-top:9px}.progress-subhead h4{margin:0;font-size:14px}.progress-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#405871;margin:5px 0}.progress-legend span{display:inline-flex;align-items:center;gap:5px}.progress-legend i{width:8px;height:8px;border-radius:2px}.progress-circle{display:grid;grid-template-columns:minmax(76px,.65fr) repeat(2,minmax(0,1fr));gap:7px;padding:5px 0;border-top:1px solid #edf1f6;align-items:start;font-size:11px}.progress-circle-head{font-size:10px;font-weight:800;color:#466079;text-transform:uppercase;border:0}.progress-circle-label strong,.progress-circle-label small{display:block}.progress-circle-label strong{overflow-wrap:anywhere}.progress-circle-label small{font-size:10px;color:var(--muted)}.progress-bar-row{display:grid;grid-template-columns:minmax(0,1fr) 27px;align-items:center;gap:3px;font-size:10px;line-height:14px;font-variant-numeric:tabular-nums}.progress-bar{display:flex;height:7px;background:#edf2f7;border-radius:2px;overflow:hidden}.progress-bar i{height:100%;display:block;flex:none}.progress-rca-row{display:grid;grid-template-columns:minmax(81px,.95fr) minmax(0,1.5fr) 62px;gap:6px;align-items:center;margin:6px 0;font-size:11px;font-variant-numeric:tabular-nums}.progress-rca-row .progress-bar{height:12px}.progress-rca-row strong{text-align:right}.progress-rca-row .count-open{color:#8a5806}.progress-rca-row .count-closed{color:#00675a}.progress-matrix-scroll{overflow-x:auto}.progress-table{width:100%;min-width:650px;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}.progress-table th,.progress-table td{padding:4px 5px;border-bottom:1px solid #e1e8f0;text-align:right}.progress-table thead th{text-align:center;white-space:nowrap;background:#e7edf6;color:#233e5c}.progress-table thead .open-group{background:#ffd466;color:#4d3300}.progress-table thead .closed-group{background:#087b70;color:#fff}.progress-table tbody th:last-of-type{text-align:left;font-weight:550;min-width:132px}.progress-table .priority-tag{font-size:12px;font-weight:800;text-align:center;background:#bc1e78;color:#fff;vertical-align:middle}.progress-table .priority-tag[data-priority=P2]{background:#76276e}.progress-table .priority-tag[data-priority=Unclassified]{background:#536a83}.progress-table td.total{font-weight:800}.progress-table .subtotal th,.progress-table .subtotal td,.progress-table tfoot th,.progress-table tfoot td{background:#e7edf6;font-weight:800}.progress-table .subtotal th,.progress-table tfoot th{text-align:left}.progress-table tfoot th,.progress-table tfoot td{background:#d9e5f3}.progress-note{margin:0 14px 13px;padding:8px 10px;border-radius:5px;background:#fff;color:#4b6179;font-size:11px}.progress-note:empty{display:none}
+@media(max-width:1000px){.progress-body{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.progress-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}.progress-header{padding:9px 10px}.progress-body{padding:8px;gap:8px}.progress-panel-body{padding:8px}.progress-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.progress-tools .btn{padding:5px 8px}}
 </style>
 <header class="mast"><div class="shell">
   <div class="top"><div class="brand"><span class="mark" aria-hidden="true">∿</span><div>DIOC <small>NOC HELP DESK</small></div></div><div class="sync">Last Sync · WIB <output id="lastSync">Awaiting feed</output></div></div>
   <div class="hero"><div><p class="eyebrow">Network Operations</p><h1>TT Komdigi Escalation Progress</h1><p>Ticket status, backlog, and P1 repetitive alarm monitoring.</p></div>
-    <div class="actions"><button class="btn dark" id="refresh">↻ Refresh</button><button class="btn dark" id="capture" disabled>↓ Capture PNG</button><button class="btn primary" id="wag" disabled>WhatsApp Report</button></div>
+    <div class="actions"><button class="btn dark" id="refresh">↻ Refresh</button><button class="btn dark" id="capture" disabled>↓ Capture PNG</button><button class="btn primary" id="wag" disabled>WhatsApp Report</button><button class="btn dark" id="progress" disabled>Dashboard</button></div>
   </div>
 </div></header>
 <main class="shell">
@@ -42,6 +45,21 @@ dialog{border:1px solid var(--line);border-radius:15px;width:min(760px,calc(100%
 </main>
 <dialog id="wag-dialog"><div class="dialog-head"><div><h2>WhatsApp Group Report</h2><p class="sub">Copy the daily escalation report to share with your WhatsApp group.</p></div><button class="btn" data-close="wag-dialog">Close</button></div><textarea id="wag-text" aria-label="WhatsApp report text" readonly></textarea><div class="actions"><button class="btn primary" id="copy">Copy Report</button><button class="btn" id="report-download">Download TXT</button></div></dialog>
 <dialog id="source-dialog"><div class="dialog-head"><div><h2>Data Source</h2><p class="sub">Use the live Komdigi Ticket feed or import a CSV. Both views use this source.</p></div><button class="btn" data-close="source-dialog">Close</button></div><div class="source-grid" id="source-fields"></div><p class="sub">Imported CSV remains active until you select “Use live feed”. Choose a date order if the source uses ambiguous numeric dates.</p><p id="source-result" class="sub" role="status"></p></dialog>
+<dialog class="progress-dialog" id="progress-dialog" aria-labelledby="progress-title">
+  <div class="progress-header">
+    <div><h2 id="progress-title">Handling Progress Dashboard</h2><p class="sub" id="progress-asof" aria-live="polite">Daily ticket handling · WIB</p><output class="sub" id="progress-export-status" role="status"></output></div>
+    <div class="progress-tools">
+      <button class="btn dark" id="progress-prev" aria-label="Previous reporting date">‹</button>
+      <label>Reporting Date · WIB<input id="progress-date" type="date"></label>
+      <button class="btn dark" id="progress-next" aria-label="Next reporting date">›</button>
+      <button class="btn dark" id="progress-yesterday">Yesterday</button>
+      <button class="btn primary" id="progress-download" disabled>↓ Download PNG</button>
+      <button class="btn close-progress" data-close="progress-dialog">Close</button>
+    </div>
+  </div>
+  <div class="progress-body" id="progress-body"></div>
+  <p class="progress-note" id="progress-note"></p>
+</dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -103,6 +121,9 @@ let toastTimer;
 const pageSize = 25;
 const chartModels = {};
 const closedTotals = {tt:false,ra:false};
+const rcaCircles = {tt:'',ra:''};
+let progressReport=null;
+let progressExporting=false;
 
 function parseCsv(input) {
   const text = input.replace(/^\uFEFF/,'');
@@ -338,6 +359,191 @@ function rcaBreakdown(rows) {
   ]);
 }
 
+const progressDateFormat = new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'2-digit',month:'short'});
+const progressDayLabel = day => progressDateFormat.format(new Date(day+'T00:00:00Z'));
+const compareColors = ['#7799be','#be267b','#1f3c71'];
+
+function handlingTotals(records) {
+  const stats=tally(records);
+  const fromBacklog=records.filter(row=>row.carryIn && row.status==='Closed').length;
+  return {...stats,fromBacklog,sameDay:stats.closed-fromBacklog};
+}
+
+function dailyHandling(rows,day) {
+  const records=[];
+  let unverifiedClosures=0;
+  for (const row of rows) {
+    if (!row.escalated || row.escalated>day) continue;
+    if (row.status==='Open') {
+      records.push(row);
+    } else if (row.status==='Closed') {
+      if (!row.closed || row.closed<row.escalated) unverifiedClosures++;
+      else if (row.closed===day) records.push({...row,carryIn:row.escalated<day});
+    }
+  }
+  return {date:day,records,stats:handlingTotals(records),unverifiedClosures};
+}
+
+function progressMatrix(rows,circles) {
+  const known=rows.filter(row=>row.status==='Open' || row.status==='Closed');
+  const groups=Map.groupBy(known,row=>row.priority || 'Unclassified');
+  const counts=records=>{
+    const byStatus=Map.groupBy(records,row=>row.status);
+    return ['Open','Closed'].flatMap(status=>{
+      const selected=byStatus.get(status)||[];
+      const byCircle=countBy(selected,row=>row.circle);
+      return [...circles.map(circle=>byCircle.get(circle)||0),selected.length];
+    });
+  };
+  const sections=['P1','P2','Unclassified'].filter(priority=>groups.has(priority)).map(priority=>{
+    const records=groups.get(priority);
+    const issues=Map.groupBy(records,row=>JSON.stringify([row.rca || 'Unclassified RCA',row.subRca]));
+    const detail=[...issues].map(([key,items])=>{
+      const [rca,sub]=JSON.parse(key);
+      return {label:sub?rca+' – '+sub:rca,values:counts(items),...tally(items)};
+    }).sort((a,b)=>b.open-a.open || b.closed-a.closed || a.label.localeCompare(b.label));
+    return {priority,detail,subtotal:counts(records)};
+  });
+  return {sections,total:counts(known)};
+}
+
+function progressModel(rows,day,firstDay) {
+  const comparisonDays=[-2,-1,0].map(offset=>dateShift(day,offset)).filter(date=>date>=firstDay);
+  const snapshots=comparisonDays.map(date=>dailyHandling(rows,date));
+  const {records,stats,unverifiedClosures}=snapshots.at(-1);
+  const circles=circleNames(snapshots.flatMap(snapshot=>snapshot.records));
+  const history=circles.map(name=>({
+    name,values:snapshots.map(snapshot=>handlingTotals(snapshot.records.filter(row=>row.circle===name)))
+  }));
+  const rca=[...Map.groupBy(records.filter(row=>row.status!=='Other'),row=>row.rca||'Unclassified RCA')]
+    .map(([name,cases])=>({name,...tally(cases)}))
+    .sort((a,b)=>b.open-a.open || b.closed-a.closed || a.name.localeCompare(b.name));
+  return {
+    day,stats,snapshots,history,rca,circles,matrix:progressMatrix(records,circles),
+    priority:priorities.map(priority=>handlingTotals(records.filter(row=>row.priority===priority))),
+    unverifiedClosures,
+    undated:rows.filter(row=>!row.escalated).length
+  };
+}
+
+function progressScorecards(model) {
+  const {stats,priority,day}=model;
+  const [p1,p2]=priority;
+  const pct=(part,total)=>total ? percent(Math.round(part/total*1000)/10) : '—';
+  const reportDate=progressDayLabel(day);
+  return [
+    [int(stats.total),'Total TT','P1 '+int(p1.total)+' · P2 '+int(p2.total),'#1c315b','',int(stats.open)+' currently open + '+int(stats.closed)+' closed on '+reportDate],
+    [int(stats.open),'Open','Through '+reportDate+' · '+pct(stats.open,stats.total),'#ffd466','#4d3300','Currently open at the latest sync, escalated on or before '+reportDate],
+    [int(stats.closed),'Closed',reportDate+' · '+pct(stats.closed,stats.total),'#087b70','',int(stats.fromBacklog)+' from backlog · '+int(stats.sameDay)+' same-day closures'],
+    [pct(p1.closed,p1.total),'P1 Closed',int(p1.closed)+' of '+int(p1.total)+' TT','#b31c75','','','Open '+int(p1.open)+' · '+pct(p1.open,p1.total)],
+    [pct(p2.closed,p2.total),'P2 Closed',int(p2.closed)+' of '+int(p2.total)+' TT','#77286f','','','Open '+int(p2.open)+' · '+pct(p2.open,p2.total)]
+  ];
+}
+
+function progressMetrics(model) {
+  return '<div class="progress-metrics">'+progressScorecards(model).map(([value,label,detail,bg,ink,tip,openDetail])=>
+    '<div class="progress-metric" style="--metric-bg:'+bg+(ink?';--metric-ink:'+ink:'')+'"'+
+    (tip?' title="'+esc(tip)+'"':'')+'><strong>'+value+'</strong><span>'+label+'</span><small>'+esc(detail)+'</small>'+
+    (openDetail?'<small>'+esc(openDetail)+'</small>':'')+'</div>'
+  ).join('')+'</div>';
+}
+
+function progressCircleChart(model) {
+  const peak=Math.max(1,...model.history.flatMap(circle=>circle.values.flatMap(value=>[value.open,value.closed])));
+  const palette=compareColors.slice(-model.snapshots.length);
+  const legend=model.snapshots.map(({date},i)=>'<span><i style="background:'+palette[i]+'"></i>'+progressDayLabel(date)+'</span>').join('');
+  const history=model.history.map(circle=>{
+    const current=circle.values.at(-1);
+    const bars=field=>circle.values.map((counts,i)=>{
+      const label=progressDayLabel(model.snapshots[i].date)+' · '+int(counts[field])+' '+(field==='open'?'Current Open through date':'Closed on date');
+      return '<div class="progress-bar-row" title="'+esc(label)+'"><span class="progress-bar" aria-hidden="true"><i style="width:'+100*counts[field]/peak+'%;background:'+palette[i]+'"></i></span><strong>'+int(counts[field])+'</strong></div>';
+    }).join('');
+    const rate=current.total?percent(closeRate(current))+' closed':'—';
+    return '<div class="progress-circle"><div class="progress-circle-label"><strong>'+esc(circle.name)+'</strong><small>'+rate+'</small></div><div>'+bars('open')+'</div><div>'+bars('closed')+'</div></div>';
+  }).join('');
+  return '<div class="progress-subhead"><h4>Status by Circle</h4><div class="progress-legend">'+legend+'</div></div>'+
+    '<div class="progress-circle progress-circle-head"><span>Circle</span><span>Current Open through Date</span><span>Closed on Date</span></div>'+history;
+}
+
+function progressRCAChart(rows) {
+  const selected=rows.slice(0,8);
+  const peak=Math.max(1,...selected.map(row=>row.total));
+  return '<div class="progress-subhead"><h4>Status by RCA</h4><div class="progress-legend"><span><i style="background:#ffd466"></i>Current Open</span><span><i style="background:#087b70"></i>Closed on Date</span></div></div>'+
+    (selected.length ? selected.map(row=>'<div class="progress-rca-row"><span>'+esc(row.name)+'</span><span class="progress-bar" aria-hidden="true"><i style="width:'+100*row.open/peak+'%;background:#ffd466"></i><i style="width:'+100*row.closed/peak+'%;background:#087b70"></i></span><strong class="count-open">'+int(row.open)+' <span class="count-closed">/ '+int(row.closed)+'</span></strong></div>').join('') :
+      '<p class="sub">No RCA counts available for this date.</p>')+
+    (rows.length>selected.length?'<p class="sub">Showing '+selected.length+' RCA categories. The matrix lists all categories.</p>':'');
+}
+
+const shortCircle = circle => ({KALISUMAPA:'KSMP',SUMATERA:'SMTR','Unassigned Circle':'N/A'}[circle] || circle.slice(0,6));
+const progressHeatMaxima = matrix => matrix.total.map((_,i)=>Math.max(1,...matrix.sections.flatMap(section=>section.detail.map(row=>row.values[i]))));
+const progressHeatColor = (value,maximum,open) => 'rgba('+(open?'255,191,42':'36,150,143')+','+(.12+.4*value/maximum)+')';
+
+function progressCoverage(model) {
+  const top=model.rca.slice(0,4).reduce((sum,row)=>sum+row.open,0);
+  const topCount=Math.min(4,model.rca.filter(row=>row.open>0).length);
+  return model.stats.open?int(top)+' of '+int(model.stats.open)+' open tickets in the top '+topCount+' RCA categories':'No currently open tickets escalated through this date';
+}
+
+function progressRCATable(model) {
+  const {matrix,circles}=model;
+  const count=circles.length+1;
+  const headers=()=>circles.map(circle=>'<th scope="col" title="'+esc(circle)+'">'+esc(shortCircle(circle))+'</th>').join('')+'<th scope="col">Total</th>';
+  const maxima=progressHeatMaxima(matrix);
+  const cells=(values,shaded=false)=>values.map((value,i)=>{
+    const total=i%count===count-1;
+    const style=shaded && value ? ' style="background:'+progressHeatColor(value,maxima[i],i<count)+'"' : '';
+    return '<td'+(total?' class="total"':'')+style+'>'+(value||!shaded||total?int(value):'')+'</td>';
+  }).join('');
+  const body=matrix.sections.map(({priority,detail,subtotal})=>'<tbody>'+detail.map((row,i)=>
+    '<tr>'+(i===0?'<th class="priority-tag" data-priority="'+esc(priority)+'" rowspan="'+detail.length+'" scope="rowgroup">'+esc(priority)+'</th>':'')+
+    '<th scope="row">'+esc(row.label)+'</th>'+cells(row.values,true)+'</tr>'
+  ).join('')+'<tr class="subtotal"><th colspan="2" scope="row">Subtotal '+esc(priority)+'</th>'+cells(subtotal)+'</tr></tbody>').join('');
+  return '<article class="progress-panel progress-matrix"><div class="progress-panel-head"><h3>RCA Detail</h3><span>'+esc(progressCoverage(model))+'</span></div><div class="progress-matrix-scroll">'+
+    '<table class="progress-table" aria-label="RCA and Sub RCA detail by priority and Circle"><thead><tr><th rowspan="2" scope="col">Priority</th><th rowspan="2" scope="col">RCA / Sub RCA</th>'+
+    '<th class="open-group" colspan="'+count+'" scope="colgroup">Current Open through '+progressDayLabel(model.day)+'</th><th class="closed-group" colspan="'+count+'" scope="colgroup">Closed on '+progressDayLabel(model.day)+'</th></tr><tr>'+headers()+headers()+'</tr></thead>'+body+
+    '<tfoot><tr><th colspan="2" scope="row">Grand Total</th>'+cells(matrix.total)+'</tr></tfoot></table></div></article>';
+}
+
+function renderProgress() {
+  const rows=rowsFor('tt');
+  const today=dayKey(new Date());
+  const min=rows.map(row=>row.escalated).filter(day=>day && day<=today).sort()[0] || '';
+  const input=$('progress-date');
+  const yesterday=dateShift(today,-1);
+  input.min=min;
+  input.max=today;
+  input.disabled=$('progress-yesterday').disabled=!min;
+  $('progress-download').disabled=progressExporting || !min;
+  if (!min) {
+    progressReport=null;
+    $('progress-prev').disabled=$('progress-next').disabled=true;
+    $('progress-asof').textContent='Daily ticket handling · WIB';
+    $('progress-body').innerHTML='<div class="progress-panel empty">No tickets with a valid escalation date.</div>';
+    $('progress-note').textContent='';
+    return;
+  }
+  const selected=input.value || (yesterday<min?min:yesterday);
+  input.value=selected<min?min:selected>today?today:selected;
+  $('progress-prev').disabled=input.value===min;
+  $('progress-next').disabled=input.value===today;
+  $('progress-yesterday').disabled=yesterday<min;
+  const model=progressModel(rows,input.value,min);
+  const subtitle=progressDayLabel(input.value)+' '+input.value.slice(0,4)+' · Reporting Date (WIB) · '+feedLabel();
+  $('progress-asof').textContent=subtitle;
+  const {stats}=model;
+  $('progress-body').innerHTML='<article class="progress-panel"><div class="progress-panel-head"><h3>Handling Progress</h3><span>'+
+    int(stats.closed)+' of '+int(stats.total)+' TT closed'+(stats.total?' ('+percent(closeRate(stats))+')':'')+'</span></div><div class="progress-panel-body">'+
+    progressMetrics(model)+progressCircleChart(model)+progressRCAChart(model.rca)+'</div></article>'+progressRCATable(model);
+  const note=[
+    'Total TT combines tickets currently open and escalated through the reporting date with tickets closed on that exact date. Open counts use the latest sync.',
+    model.undated ? int(model.undated)+(model.undated===1?' ticket without an escalation date is excluded.':' tickets without an escalation date are excluded.') : '',
+    model.unverifiedClosures ? int(model.unverifiedClosures)+(model.unverifiedClosures===1?' closed record has':' closed records have')+' no valid Closed Date and '+(model.unverifiedClosures===1?'is':'are')+' excluded from this report.' : '',
+    activeData('tt')?.missingSoc ? 'Priority classification is unavailable because Finding SOC is missing.' : ''
+  ].filter(Boolean).join(' ');
+  $('progress-note').textContent=note;
+  progressReport={model,subtitle,note};
+}
+
 function modelFor(key) {
   const data = activeData(key);
   const rows = data?.rows ?? [];
@@ -361,18 +567,23 @@ function modelFor(key) {
     return {name,color,label,values:days.map(day=>values.get(day)||0)};
   };
   const picture = {
-    daily:{kind:'combo',title:'Daily Ticket Status & Backlog',sub:'Closed and Total TT are grouped by escalation date. Backlog carries forward outstanding tickets.',labels:days,series:[
+    daily:{kind:'combo',title:'Daily Ticket Status & Backlog',sub:'Uses the latest ticket status. Closed and Total TT are grouped by escalation date.',labels:days,series:[
       ...[['closed','Closed'],['backlog','Backlog'],['newOpen','New Open']].map(([field,name])=>({
         name,color:colors[field==='newOpen'?'open':field],values:daily.map(day=>day[field])
       })),
       {name:'Total TT',color:colors.total,line:true,values:daily.map(day=>day.total)}
-    ],note:['New Open counts only tickets escalated today that remain open.',datesNote,missingDates ? int(missingDates)+' tickets without an escalation date are excluded from the trend.' : ''].filter(Boolean).join(' ')},
+    ],note:['Backlog reflects the latest sync. Use Dashboard to compare current open tickets with closures on a selected date.','New Open counts open tickets escalated today.',datesNote,missingDates ? int(missingDates)+' tickets without an escalation date are excluded from the trend.' : ''].filter(Boolean).join(' ')},
     circle:{kind:'stack',title:'Open Tickets by Circle',sub:'Currently open tickets grouped by escalation date.',labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>r.escalated,int(c.open)+' Open',inPeriod.filter(r=>r.circle===c.name))),note:datesNote},
     totals:{kind:'table',title:'Status by Circle and Assigned Team',sub:'Assigned team detail for open tickets.',rows:circles,stats,showClosed:closedTotals[key]}
   };
-  if (key==='tt') {
-    picture.rca = {kind:'rank',title:'Root Causes of Open Tickets',sub:'Open tickets grouped by RCA and Sub RCA.',items:rcaBreakdown(open)};
-  } else {
+  const selectedCircle=circles.find(circle=>circle.name===rcaCircles[key])?.name || '';
+  const rcaTickets=selectedCircle ? open.filter(row=>row.circle===selectedCircle) : open;
+  picture.rca = {
+    kind:'rank',title:'Root Causes of Open Tickets',
+    sub:(selectedCircle || 'All Circles')+' · '+int(rcaTickets.length)+(rcaTickets.length===1?' open ticket':' open tickets')+' · RCA and Sub RCA',
+    items:rcaBreakdown(rcaTickets),circles:circles.map(circle=>circle.name),selectedCircle
+  };
+  if (key==='ra') {
     picture.closedCircle={kind:'stack',title:'Closed Tickets by Circle',sub:'Currently closed tickets grouped by escalation date.',
       labels:days,series:circles.map((c,i)=>dateSeries(c.name,groupColors(i),r=>r.escalated,int(c.closed)+' Closed',rows.filter(r=>r.status==='Closed'&&r.circle===c.name))),
       note:datesNote};
@@ -542,7 +753,9 @@ function circleTable(model,key) {
 
 function chartCard(key,id,chart) {
   const toggle=chart.kind==='table' && !chart.unavailable ? '<button class="btn closed-toggle" data-closed-totals="'+key+'" aria-expanded="'+chart.showClosed+'" aria-controls="circle-breakdown-'+key+'">'+(chart.showClosed?'Hide Closed':'Show Closed')+'</button>' : '';
-  return '<article class="card"><div class="card-heading"><div><h3>'+esc(chart.title)+'</h3><p class="sub">'+esc(chart.sub)+'</p></div>'+toggle+'</div>'+
+  const filter=id==='rca' ? '<label class="rca-filter">Circle<select id="rca-circle-'+key+'" data-rca-circle="'+key+'" aria-label="RCA Circle for '+esc(sources[key].name)+'"'+(chart.unavailable?' disabled':'')+'><option value="">All Circles</option>'+
+    chart.circles.map(circle=>'<option value="'+esc(circle)+'"'+(circle===chart.selectedCircle?' selected':'')+'>'+esc(circle)+'</option>').join('')+'</select></label>' : '';
+  return '<article class="card"><div class="card-heading"><div><h3>'+esc(chart.title)+'</h3><p class="sub">'+esc(chart.sub)+'</p></div>'+toggle+filter+'</div>'+
     (chart.kind==='table' ? circleTable(chart,key) : '<div class="legend">'+legendHtml(chart.series)+'</div><div class="chart-scroll'+(chart.kind==='rank'?' rca-scroll':'')+'"><canvas class="chart" id="chart-'+key+'-'+id+'" role="img" aria-label="'+esc(chart.title+(chart.items?.length ? ' · '+chart.items.map(([n,v])=>n+' '+v).join(', ') : ''))+'"></canvas></div>')+
     (chart.note && !chart.unavailable ? '<div class="chart-actions">'+esc(chart.note)+'</div>' : '')+'</article>';
 }
@@ -569,7 +782,7 @@ function drawScreenCharts() {
 
 function managementColumns(key) {
   return key==='tt' ? [['daily','circle','rca'],['totals']] :
-    [['daily','circle','closedCircle'],['totals','balance']];
+    [['daily','circle','closedCircle'],['totals','rca','balance']];
 }
 
 function renderSection(key) {
@@ -629,7 +842,8 @@ function render() {
   drawScreenCharts();
   renderTable();
   const any=keys.some(k=>!!activeData(k));
-  $('capture').disabled=$('wag').disabled=$('excel').disabled=!any;
+  $('capture').disabled=$('wag').disabled=$('excel').disabled=$('progress').disabled=!any;
+  if ($('progress-dialog').open) renderProgress();
 }
 
 function setTab(key) {
@@ -883,6 +1097,193 @@ function capture() {
   }
 }
 
+function wrapPngText(ctx,text,width,size=13,weight=500) {
+  ctx.font=weight+' '+size+'px "Segoe UI",Arial,sans-serif';
+  const lines=[];
+  let remaining=text;
+  while (ctx.measureText(remaining).width>width) {
+    let end=remaining.length-1;
+    while (end>1 && ctx.measureText(remaining.slice(0,end)).width>width) end--;
+    const space=remaining.lastIndexOf(' ',end);
+    if (space>0) end=space;
+    lines.push(remaining.slice(0,end).trimEnd());
+    remaining=remaining.slice(end).trimStart();
+  }
+  return [...lines,remaining];
+}
+
+function drawProgressPng(canvas,{model,subtitle,note}) {
+  const ctx=canvas.getContext('2d');
+  const {matrix,circles,history,snapshots,stats}=model;
+  const pad=24, gap=14, leftWidth=630, priorityWidth=68, issueWidth=274, cellWidth=51;
+  const count=circles.length+1;
+  const rightWidth=priorityWidth+issueWidth+count*2*cellWidth;
+  const rightX=pad+leftWidth+gap;
+  const width=rightX+rightWidth+pad;
+  const top=102, panelHeader=48;
+  const circleHeight=22+snapshots.length*16;
+  const issues=model.rca.slice(0,8);
+  const leftHeight=panelHeader+184+history.length*circleHeight+72+Math.max(1,issues.length)*29+24;
+  const groups=matrix.sections.map(section=>({
+    ...section,
+    detail:section.detail.map(row=>{
+      const lines=wrapPngText(ctx,row.label,issueWidth-20);
+      return {...row,lines,height:24+(lines.length-1)*16};
+    })
+  }));
+  const rightHeight=panelHeader+51+groups.reduce((sum,group)=>sum+29+group.detail.reduce((n,row)=>n+row.height,0),0)+31;
+  const noteLines=wrapPngText(ctx,note,width-2*pad-20,12);
+  const noteTop=top+Math.max(leftHeight,rightHeight)+gap;
+  const height=noteTop+noteLines.length*16+38;
+  const scale=Math.min(2.25,Math.sqrt(16500000/(width*height)),8192/Math.max(width,height));
+  canvas.width=Math.floor(width*scale);
+  canvas.height=Math.floor(height*scale);
+  ctx.scale(scale,scale);
+  ctx.fillStyle='#eef3f9';ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#122549';ctx.fillRect(0,0,width,84);
+  ctx.fillStyle='#32a6d0';ctx.fillRect(0,81,width,3);
+  paintText(ctx,'Handling Progress Dashboard',pad,29,{size:28,weight:800,color:'#fff'});
+  paintText(ctx,subtitle,pad,60,{size:14,color:'#dbe9f6'});
+
+  const closeSummary=int(stats.closed)+' of '+int(stats.total)+' TT closed'+(stats.total?' ('+percent(closeRate(stats))+')':'');
+  for (const [x,w,h,heading,detail,bg] of [
+    [pad,leftWidth,leftHeight,'Handling Progress',closeSummary,'#1b315b'],
+    [rightX,rightWidth,rightHeight,'RCA Detail',progressCoverage(model),'#83176b']
+  ]) {
+    rounded(ctx,x,top,w,h,8,'#fff','#dce5ee');
+    rounded(ctx,x,top,w,panelHeader,6,bg);
+    paintText(ctx,heading,x+13,top+14,{size:17,weight:800,color:'#fff'});
+    paintText(ctx,fit(ctx,detail,w-26,12,500),x+13,top+34,{size:12,color:'#fff'});
+  }
+
+  const cards=progressScorecards(model);
+  const left=pad+13, innerWidth=leftWidth-26;
+  const cardWidth=(innerWidth-5*(cards.length-1))/cards.length;
+  cards.forEach(([value,label,detail,bg,ink,,openDetail],i)=>{
+    const x=left+i*(cardWidth+5), mid=x+cardWidth/2, y=top+panelHeader+12;
+    const color=ink||'#fff';
+    rounded(ctx,x,y,cardWidth,95,5,bg);
+    paintText(ctx,value,mid,y+23,{size:26,weight:800,align:'center',color});
+    paintText(ctx,label,mid,y+49,{size:13,weight:750,align:'center',color});
+    paintText(ctx,fit(ctx,detail,cardWidth-8,10,500),mid,y+67,{size:10,align:'center',color});
+    if (openDetail) paintText(ctx,openDetail,mid,y+82,{size:10,align:'center',color});
+  });
+  const circleY=top+panelHeader+133;
+  const palette=compareColors.slice(-snapshots.length);
+  paintText(ctx,'Status by Circle',left,circleY,{size:17,weight:800});
+  snapshots.forEach(({date},i)=>{
+    const x=left+i*79;
+    rounded(ctx,x,circleY+19,9,9,2,palette[i]);
+    paintText(ctx,progressDayLabel(date),x+14,circleY+24,{size:12,color:'#405871'});
+  });
+  const barsX=left+132, colWidth=(innerWidth-132-8)/2;
+  paintText(ctx,'Current Open through Date',barsX,circleY+44,{size:12,weight:800});
+  paintText(ctx,'Closed on Date',barsX+colWidth+8,circleY+44,{size:12,weight:800});
+  const peak=Math.max(1,...history.flatMap(circle=>circle.values.flatMap(values=>[values.open,values.closed])));
+  function bar(x,y,barWidth,parts,max) {
+    ctx.fillStyle='#eaf0f6';ctx.fillRect(x,y,barWidth,9);
+    for (const [value,color] of parts) {
+      const length=barWidth*value/max;
+      ctx.fillStyle=color;ctx.fillRect(x,y,length,9);x+=length;
+    }
+  }
+  history.forEach((circle,i)=>{
+    const y=circleY+55+i*circleHeight;
+    const last=circle.values.at(-1);
+    ctx.fillStyle='#e5edf5';ctx.fillRect(left,y,innerWidth,1);
+    paintText(ctx,fit(ctx,circle.name,124),left,y+15,{weight:800});
+    if (last.total) paintText(ctx,percent(closeRate(last))+' closed',left,y+32,{size:11,color:'#405871'});
+    for (const [col,field] of ['open','closed'].entries()) circle.values.forEach((value,index)=>{
+      const x=barsX+col*(colWidth+8), barY=y+9+index*16;
+      bar(x,barY,colWidth-33,[[value[field],palette[index]]],peak);
+      paintText(ctx,int(value[field]),x+colWidth,barY+4,{size:11,weight:700,align:'right'});
+    });
+  });
+  const rcaY=circleY+55+history.length*circleHeight+13;
+  paintText(ctx,'Status by RCA',left,rcaY,{size:17,weight:800});
+  [['Current Open','#ffd466'],['Closed on Date','#087b70']].forEach(([label,color],i)=>{
+    const x=left+i*110;
+    rounded(ctx,x,rcaY+15,9,9,2,color);
+    paintText(ctx,label,x+14,rcaY+20,{size:11,color:'#405871'});
+  });
+  const rcaPeak=Math.max(1,...issues.map(row=>row.total));
+  issues.forEach((row,i)=>{
+    const y=rcaY+43+i*29;
+    paintText(ctx,fit(ctx,row.name,142),left,y+4,{size:13,weight:650});
+    bar(left+150,y,innerWidth-232,[[row.open,'#ffd466'],[row.closed,'#087b70']],rcaPeak);
+    paintText(ctx,int(row.open)+' / '+int(row.closed),left+innerWidth,y+4,{size:12,weight:700,align:'right'});
+  });
+  if (!issues.length) paintText(ctx,'No RCA counts available for this date.',left,rcaY+43,{size:12});
+
+  const numberX=rightX+priorityWidth+issueWidth;
+  const matrixY=top+panelHeader;
+  const numberHeader=['Current Open through '+progressDayLabel(model.day),'Closed on '+progressDayLabel(model.day)];
+  ctx.fillStyle='#e7edf6';ctx.fillRect(rightX,matrixY,rightWidth,51);
+  paintText(ctx,'Priority',rightX+priorityWidth/2,matrixY+25,{size:12,weight:750,align:'center'});
+  paintText(ctx,'RCA / Sub RCA',rightX+priorityWidth+10,matrixY+25,{size:13,weight:750});
+  numberHeader.forEach((label,i)=>{
+    const groupWidth=count*cellWidth, x=numberX+i*groupWidth;
+    ctx.fillStyle=i?'#087b70':'#ffd466';ctx.fillRect(x,matrixY,groupWidth,26);
+    paintText(ctx,label,x+groupWidth/2,matrixY+13,{size:13,weight:750,align:'center',color:i?'#fff':'#4d3300'});
+    [...circles.map(shortCircle),'Total'].forEach((text,j)=>
+      paintText(ctx,text,x+(j+.5)*cellWidth,matrixY+39,{size:11,weight:750,align:'center'}));
+  });
+  const maxima=progressHeatMaxima(matrix);
+  function matrixRow(values,y,h,shaded,bg) {
+    ctx.fillStyle=bg;ctx.fillRect(rightX,y,rightWidth,h);
+    values.forEach((value,i)=>{
+      const x=numberX+i*cellWidth, total=i%count===count-1;
+      if (shaded && value) {
+        ctx.fillStyle=progressHeatColor(value,maxima[i],i<count);ctx.fillRect(x,y,cellWidth,h);
+      }
+      if (!shaded || value || total) paintText(ctx,int(value),x+cellWidth/2,y+h/2,{size:13,weight:total||!shaded?800:500,align:'center'});
+    });
+    ctx.fillStyle='#e1e8f0';ctx.fillRect(rightX,y+h-1,rightWidth,1);
+  }
+  let y=matrixY+51;
+  for (const group of groups) {
+    const start=y;
+    for (const row of group.detail) {
+      matrixRow(row.values,y,row.height,true,'#fff');
+      row.lines.forEach((line,i)=>paintText(ctx,line,rightX+priorityWidth+10,y+12+i*16,{size:13}));
+      y+=row.height;
+    }
+    ctx.fillStyle=group.priority==='P1'?'#bc1e78':group.priority==='P2'?'#76276e':'#536a83';
+    ctx.fillRect(rightX,start,priorityWidth,y-start);
+    paintText(ctx,fit(ctx,group.priority,priorityWidth-8,12,800),rightX+priorityWidth/2,(start+y)/2,{size:12,weight:800,align:'center',color:'#fff'});
+    matrixRow(group.subtotal,y,29,false,'#e7edf6');
+    paintText(ctx,'Subtotal '+group.priority,rightX+10,y+14,{size:13,weight:800});y+=29;
+  }
+  matrixRow(matrix.total,y,31,false,'#d9e5f3');
+  paintText(ctx,'Grand Total',rightX+10,y+15,{size:14,weight:800});
+  rounded(ctx,pad,noteTop,width-2*pad,noteLines.length*16+17,5,'#fff');
+  noteLines.forEach((line,i)=>paintText(ctx,line,pad+10,noteTop+15+i*16,{size:12,color:'#405871'}));
+}
+
+function captureProgress() {
+  if (!progressReport || progressExporting) return;
+  const report=progressReport;
+  const filename='Komdigi-Handling-Progress-'+(demo?'DEMO-':'')+report.model.day+'.png';
+  const button=$('progress-download'), status=$('progress-export-status');
+  progressExporting=true;
+  button.disabled=true;button.textContent='Preparing PNG…';status.textContent='';
+  function finish(message) {
+    progressExporting=false;
+    button.disabled=!progressReport;button.textContent='↓ Download PNG';status.textContent=message;
+  }
+  try {
+    const canvas=document.createElement('canvas');
+    drawProgressPng(canvas,report);
+    canvas.toBlob(blob=>{
+      try {
+        if (!blob) throw new Error('The image could not be encoded.');
+        save(blob,filename);
+        finish('PNG downloaded.');
+      } catch (error) { finish('PNG export failed. '+error.message); }
+    },'image/png');
+  } catch (error) { finish('PNG export failed. '+error.message); }
+}
+
 const xml = s => String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/_x[\dA-Fa-f]{4}_/g,m=>'_x005F_'+m.slice(1)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const xmlHeader='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const sheetNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
@@ -988,6 +1389,23 @@ $('excel').addEventListener('click',()=>{
   toast(activeData('ra') ? 'Excel workbook downloaded.' : 'Excel downloaded. P1 classification is unavailable.');
 });
 $('wag').addEventListener('click',()=>{ $('wag-text').value=createReport(); $('wag-dialog').showModal(); });
+$('progress').addEventListener('click',()=>{
+  renderProgress();
+  $('progress-dialog').showModal();
+});
+$('progress-date').addEventListener('change',renderProgress);
+$('progress-download').addEventListener('click',captureProgress);
+for (const [id,offset] of [['progress-prev',-1],['progress-next',1]]) {
+  $(id).addEventListener('click',()=>{
+    const date=$('progress-date');
+    date.value=dateShift(date.value,offset);
+    renderProgress();
+  });
+}
+$('progress-yesterday').addEventListener('click',()=>{
+  $('progress-date').value=dateShift(dayKey(new Date()),-1);
+  renderProgress();
+});
 $('copy').addEventListener('click',copyReport);
 $('report-download').addEventListener('click',()=>save(new Blob([$('wag-text').value],{type:'text/plain;charset=utf-8'}),'Komdigi-WAG-'+fileTag()+'.txt'));
 $('sources').addEventListener('click',()=>{ $('source-result').textContent=''; sourceFields(); $('source-dialog').showModal(); });
@@ -1030,7 +1448,13 @@ document.addEventListener('click',event=>{
   }
 });
 document.addEventListener('change',async event=>{
-  const {import:key,format}=event.target.dataset;
+  const {import:key,format,rcaCircle}=event.target.dataset;
+  if (rcaCircle) {
+    rcaCircles[rcaCircle]=event.target.value;
+    renderSection(rcaCircle);
+    drawScreenCharts();
+    $('rca-circle-'+rcaCircle).focus();
+  }
   if (format) {
     const s=state[format];
     s.dateOrder=event.target.value;
